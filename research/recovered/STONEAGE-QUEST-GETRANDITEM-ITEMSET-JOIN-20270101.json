@@ -1,0 +1,662 @@
+{
+  "schema": "stoneage.quest.getranditem-source-itemset-join.r1",
+  "date": "2027-01-01",
+  "source": {
+    "npc_zip": {
+      "name": "StoneAge-CHAR01-mixed25-all-npc-original-private.zip",
+      "bytes": 995176,
+      "sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
+      "members": 2205,
+      "all_crc_passed": true
+    },
+    "item_catalog_zip": {
+      "name": "StoneAge-ITEM01-private-two-itemsets-832-original-RD-icon-observer.zip",
+      "bytes": 5868386,
+      "sha256": "cb88d0a837686edae507910bdc11fcf6abb35df9aa43819fd80c741c51b755aa",
+      "members": 838,
+      "all_crc_passed": true
+    },
+    "selected_item_table": {
+      "path": "gmsv/data/itemset.txt",
+      "bytes": 3392473,
+      "sha256": "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688",
+      "rows": 13254
+    },
+    "alternate_item_table": {
+      "path": "gmsv/data/itemset0710.txt",
+      "bytes": 3668487,
+      "sha256": "6d6d63fda59c6bda2f239fe18c9361b5c9da18c84f678b7cc95bde24544292fb",
+      "rows": 13915
+    },
+    "setup_cf_sha256": "b4936c103efb7b3cad359e5c85c7965187306883a68c0be712ece6c374e3b12d",
+    "setup_selection": {
+      "itemset3file": "data/itemset.txt",
+      "itemset4file": "data/itemset.txt",
+      "itemset5file": "data/itemset.txt",
+      "itemset6file": "data/itemset.txt"
+    },
+    "private_catalogue": {
+      "archive_name": "StoneAge-ITEM01-private-two-itemsets-832-original-RD-icon-observer.zip",
+      "archive_bytes": 5868386,
+      "archive_sha256": "cb88d0a837686edae507910bdc11fcf6abb35df9aa43819fd80c741c51b755aa",
+      "archive_members": 838,
+      "all_crc_verified_this_turn": true,
+      "embedded_catalogue_name": "private-full-catalog.json",
+      "embedded_catalogue_bytes": 32057594,
+      "embedded_catalogue_sha256": "0438c4fc9bf945223d46c24e9d374de436f2ac981c23fa282776281c2e772e60"
+    },
+    "raw_itemset_member_reextracted_this_turn": false,
+    "itemset_source_hash_basis": "prior accepted ITEM05 original RAR member receipt plus the current private catalog row pins; not a new raw RAR member extraction in this turn",
+    "source_zip_path_prefix": "npc/"
+  },
+  "census": {
+    "source_sections": 55,
+    "types": {
+      "ACCEPT": 51,
+      "MESSAGE": 4
+    },
+    "numeric_candidate_occurrences": 1040,
+    "unique_candidate_item_ids": 369,
+    "candidate_ids_sha256": "68886d6878d5f241ddef9ba9b74440775cd390a40a8f0f00305d69ac359ed19e",
+    "candidate_table_row_pins_sha256": "c23c7c299899c3c07a684c4e957e0cba497e29d67293f18e0e0c734760aa8501",
+    "matched_numeric_occurrences": 1040,
+    "unmatched_numeric_occurrences": 0,
+    "empty_tokens": 1,
+    "nonnumeric_tokens": 0,
+    "by_type": {
+      "ACCEPT": {
+        "sections": 51,
+        "numeric_occurrences": 1000,
+        "unique_ids": 359
+      },
+      "MESSAGE": {
+        "sections": 4,
+        "numeric_occurrences": 40,
+        "unique_ids": 16
+      }
+    },
+    "unique_ids_overlap_between_types": 6,
+    "source_sections_sha256": "c5712f62c9f900f3eea36d30d056d1aa4c35e33078318b13f8323451eebaf1cd"
+  },
+  "malformed_or_incomplete_source_token": {
+    "script": "quiz/equiz_03",
+    "ordinal": 0,
+    "type": "ACCEPT",
+    "event_number": -1,
+    "source_file_sha256": "0145c8ecf3fab4136fbd1814991291b2586b0b2c5c1a1be585033394b4d623b9",
+    "raw_section_sha256": "4349fcbdcac662a7070ddb5999579c0bea08a83d636b872cbd55b3ec74d6bd4b",
+    "condition_sha256": "fc6b6ec3908577f9cbfda7b6201ed8a262afe5e149ce80b19f88bd901373e937",
+    "operand_sha256": "3c6790f9a479fca0ff5ee524c6b428fb34edd2d14891f0ee2d60872659b716f6",
+    "empty_candidate_token_count": 1,
+    "interpretation": "one empty comma-delimited token retained as malformed/unresolved; not treated as an item ID",
+    "source_zip_path": "npc/quiz/equiz_03"
+  },
+  "relation_to_service_stops": {
+    "observed_random_item_service_stop_groups": 76,
+    "source_ACCEPT_sections_with_GetRandItem": 51,
+    "source_MESSAGE_sections_with_GetRandItem": 4,
+    "exact_76_group_to_55_section_join_verified": false,
+    "service_return_observed": false,
+    "random_candidate_selected": false,
+    "item_created": false,
+    "player_inventory_write_observed": false
+  },
+  "limits": {
+    "itemset_source_membership_verified": true,
+    "final_random_choice_verified": false,
+    "later_public_source_randitem_semantics_not_same_build_proof": true,
+    "official_early_deployment_proven": false
+  },
+  "source_sections": [
+    [
+      "extra/event/M_1000",
+      4,
+      "ACCEPT",
+      -1,
+      "e691c8f34937c378a2fede8e201a2185f6660dcba4ea40af9be8f8ae4b41d40f",
+      "c265a0a038ecfccc64dec261637b576dbb898f4f60f88e4797e473b38c1eaf63",
+      13,
+      0
+    ],
+    [
+      "extra/event/M_4000",
+      4,
+      "ACCEPT",
+      -1,
+      "f087979ddb9662f71dd60835fa0f0c496e11b37850d0ba634be74659ab4b4acc",
+      "c265a0a038ecfccc64dec261637b576dbb898f4f60f88e4797e473b38c1eaf63",
+      13,
+      0
+    ],
+    [
+      "extra/event/marju",
+      1,
+      "ACCEPT",
+      38,
+      "28750cca6b262298ae64e4ccdc6e960c2c6948d84c7e193ef926fbda89bcc0d5",
+      "4c0443f0f3b71f7cb24d0c30782d2cc953e3afda35912a32ceb4cb0ba58fb1b7",
+      3,
+      0
+    ],
+    [
+      "extra/event/marju02",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "c50df28bb03717b66c1470c080c710a0c815db2d6ca0786d105857f96e61cd3d",
+      36,
+      0
+    ],
+    [
+      "extra/event/marju02a",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "c50df28bb03717b66c1470c080c710a0c815db2d6ca0786d105857f96e61cd3d",
+      36,
+      0
+    ],
+    [
+      "extra/event/marju03",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "54f194fef9875bb94196d1bee6c20945b38b470e9b32cd3a992b8102390524a6",
+      49,
+      0
+    ],
+    [
+      "extra/event/marju03a",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "54f194fef9875bb94196d1bee6c20945b38b470e9b32cd3a992b8102390524a6",
+      49,
+      0
+    ],
+    [
+      "extra/event/marju04",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "c50df28bb03717b66c1470c080c710a0c815db2d6ca0786d105857f96e61cd3d",
+      36,
+      0
+    ],
+    [
+      "extra/event/marju04a",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "c50df28bb03717b66c1470c080c710a0c815db2d6ca0786d105857f96e61cd3d",
+      36,
+      0
+    ],
+    [
+      "extra/event/marju05",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "c50df28bb03717b66c1470c080c710a0c815db2d6ca0786d105857f96e61cd3d",
+      36,
+      0
+    ],
+    [
+      "extra/event/marju05a",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "c50df28bb03717b66c1470c080c710a0c815db2d6ca0786d105857f96e61cd3d",
+      49,
+      0
+    ],
+    [
+      "extra/event/marju06",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "54f194fef9875bb94196d1bee6c20945b38b470e9b32cd3a992b8102390524a6",
+      49,
+      0
+    ],
+    [
+      "extra/event/marju06a",
+      0,
+      "ACCEPT",
+      -1,
+      "4adfad94824521364e9bad203d51d02998982ca93ff08a68d0901cddb9a105cd",
+      "54f194fef9875bb94196d1bee6c20945b38b470e9b32cd3a992b8102390524a6",
+      49,
+      0
+    ],
+    [
+      "extra/event/omikuji",
+      1,
+      "ACCEPT",
+      -1,
+      "76ebf7cb33a4996d8d74e135869d1e11fc27f21e7c811ee5e9ef24e96db46c0a",
+      "d41f7aae5adae56768750882c00c68f7850fe8a1aebb1185220b1e8273a6e9d6",
+      15,
+      0
+    ],
+    [
+      "extra/event/omikuji2",
+      1,
+      "ACCEPT",
+      -1,
+      "76ebf7cb33a4996d8d74e135869d1e11fc27f21e7c811ee5e9ef24e96db46c0a",
+      "d41f7aae5adae56768750882c00c68f7850fe8a1aebb1185220b1e8273a6e9d6",
+      15,
+      0
+    ],
+    [
+      "extra/event/takara",
+      0,
+      "ACCEPT",
+      -1,
+      "451cd0e111a856b32922c0c5eca525b50832b2da5744bb90dc952838355f201c",
+      "40aa5bd7f4cffa9fff06f937afd67abd76f238352bbeb6f35b30bb13a81ebeac",
+      16,
+      0
+    ],
+    [
+      "extra/event/takara",
+      1,
+      "ACCEPT",
+      -1,
+      "63b60fe011fbce6098afcd8df4211fd7575b9996bd064244643347af9ba7e695",
+      "865355aef4423449b0b1a54a888caeffe02c3960613f35ac90025433888e4eca",
+      22,
+      0
+    ],
+    [
+      "extra/event/takara",
+      2,
+      "ACCEPT",
+      -1,
+      "560ee2df77296615f0e9d4bacf97fa85a3acc9f55ebd762bfc0743c7ec7d9275",
+      "3b6bfccfcf4aab1f2b2a2df60c2144d2fc5631e8139ab15197c768dcc0e14174",
+      13,
+      0
+    ],
+    [
+      "giiru/event/nev1_5",
+      0,
+      "ACCEPT",
+      -1,
+      "0577fc2fab02985d9207ae2220879158a2fc5fa9a279f956260481f5b6a799da",
+      "3978199d1ded1b4615bd576577a0aaf4e25ef1ed526297f7b636f4509790aa8a",
+      16,
+      0
+    ],
+    [
+      "giiru/event/sink/sink06",
+      3,
+      "ACCEPT",
+      -1,
+      "2a7cccaf01e52cf6bde4c27854cd65029df4019fdc20bcca469e6e7b16bc26ba",
+      "cc239f6dbd459db8e9df48e7d40c1ea700b957c8820384957436985422e29d53",
+      3,
+      0
+    ],
+    [
+      "giiru/event/sink/sink06",
+      4,
+      "ACCEPT",
+      -1,
+      "e030dd6d8d1ad4537e540cf9e6a6dc251cc59da5146a87ff33d55dab05804e9c",
+      "e19cb615c4d2d83817921e943a9dac08949ccaab6f8ff0678ac16d89bdbe48b7",
+      3,
+      0
+    ],
+    [
+      "giiru/event/sink/sink06",
+      5,
+      "ACCEPT",
+      -1,
+      "84212632b4fce9d2ef30aea9f650315b1bef44d9b4ba566dcac39a8be608fbfa",
+      "896dc1f66e6911486cb3a434f16a72af5b91b8b62e5221a85ca8a410a1390485",
+      4,
+      0
+    ],
+    [
+      "giiru/event/sink/sink06",
+      6,
+      "ACCEPT",
+      -1,
+      "ce4449ec2c277374b4d399e2630ba191a2e53cbb574a7dcb8565f621382bce30",
+      "d62693ea3b5d435692894532d4713cc00667f5d8a831072b3f889e1ee5398019",
+      4,
+      0
+    ],
+    [
+      "giiru/event/sink/sink06",
+      7,
+      "ACCEPT",
+      -1,
+      "c12361dce22b57b26d5a252f16bd4ed928f145d0d145ede8b992f11fcf435e4d",
+      "1561243ab239e140022dec9c0a685aec67b9ae6c5be505d47a89085595cf53df",
+      4,
+      0
+    ],
+    [
+      "giiru/event/sink/sink06",
+      8,
+      "ACCEPT",
+      -1,
+      "abc0432faee53f274e3df7fb5e59331cecd4ff5ed6e3843356a63a4ecc8016ed",
+      "586dbe02bf149d7f6f201fb05f71f61c7630d4d05a49ff83b4c27853227b9a1a",
+      5,
+      0
+    ],
+    [
+      "giiru/event/sink/sink06",
+      9,
+      "ACCEPT",
+      -1,
+      "d1d6e40906caf034e647e2b4ce5bea349430e77ebb4de6223e9033c54bceb8bf",
+      "bccb24ea162d84ce82422180e6ef8c95c9261afebb77956a87a618e3ad14ee58",
+      6,
+      0
+    ],
+    [
+      "jaruga/event/event20_4",
+      1,
+      "ACCEPT",
+      22,
+      "e89c3ef564886ee1da32b823937ab2b3769f4a4cc0acfd05fe0d91f186c13ed9",
+      "45bdd7ef7e9c9b68de4efdfe512fa7cfc553749eaa178b0e7a292f9e4d98df07",
+      5,
+      0
+    ],
+    [
+      "jaruga/event/hekisei05",
+      0,
+      "ACCEPT",
+      -1,
+      "d62feb815b6a7f6324a305b292723d8af242a383e54fc29cb496b9d0a76b0f3d",
+      "97cb6e9cef1fb38becd94d5ae0e97354f6355eb4e3f91308900e78edfa022482",
+      36,
+      0
+    ],
+    [
+      "jaruga/event/hekisei06",
+      0,
+      "ACCEPT",
+      -1,
+      "d62feb815b6a7f6324a305b292723d8af242a383e54fc29cb496b9d0a76b0f3d",
+      "7a47195ed905983ba2a3c4d49581cc34e533ced76d3d941e2f068f5a0a79e03e",
+      36,
+      0
+    ],
+    [
+      "jaruga/event/kikukuev",
+      0,
+      "ACCEPT",
+      -1,
+      "4ce09970cc5d8bc2a34889f581e81d2a5645d60dcb5ec15480eeb1daa7e4023b",
+      "9c170ac2814fedd4d7c4ab9d3a2dad7bf880e6518c0c31d403169f66889c8b4f",
+      4,
+      0
+    ],
+    [
+      "jaruga/event/oev_0",
+      2,
+      "ACCEPT",
+      -1,
+      "bcd44ceef46cc4b166971443ef4532ab834440907d66cd452cddb09b7851b196",
+      "e4b17f81e5fe74fe35b5a24d6a5ef779a65cd70eab76281b6e9f64821c1bbf88",
+      5,
+      0
+    ],
+    [
+      "jaruga/event/oev_ed1",
+      0,
+      "MESSAGE",
+      -1,
+      "3d437e04aa54a8fbb45b35b7f2f3ccf5ca29f308dd35a4283d67b47fd7111c9a",
+      "97dde8e1154e39dcabe338baecb3a1c757aaba56dad6cc34c5200ba13070c062",
+      10,
+      0
+    ],
+    [
+      "jaruga/event/oev_ed1",
+      2,
+      "ACCEPT",
+      -1,
+      "bcd44ceef46cc4b166971443ef4532ab834440907d66cd452cddb09b7851b196",
+      "e4b17f81e5fe74fe35b5a24d6a5ef779a65cd70eab76281b6e9f64821c1bbf88",
+      5,
+      0
+    ],
+    [
+      "jaruga/event/oev_edb",
+      0,
+      "MESSAGE",
+      -1,
+      "f7502209b61ea1e633463a05349a2897ea83fd00819e7282d41031c1060eabaa",
+      "2bfccb667a4f3327105f092f5420db8e94a2b3970d6e28260869d484292d7326",
+      10,
+      0
+    ],
+    [
+      "jaruga/event/oev_edb",
+      1,
+      "ACCEPT",
+      -1,
+      "bcd44ceef46cc4b166971443ef4532ab834440907d66cd452cddb09b7851b196",
+      "4a5427527990e46b056562c164b13e8551f103705459fce703ba33a7bea1e9bd",
+      5,
+      0
+    ],
+    [
+      "jaruga/event/ruri05",
+      0,
+      "ACCEPT",
+      -1,
+      "061147ab2959b67a1d817f14f879b7c54d95b352446b82e187f23c662c790722",
+      "66ec6e483ba30d0c3b97c150287008f59ae559df6b8743e8ab1b23e5117ddec9",
+      85,
+      0
+    ],
+    [
+      "jaruga/event/ruri06",
+      0,
+      "ACCEPT",
+      -1,
+      "061147ab2959b67a1d817f14f879b7c54d95b352446b82e187f23c662c790722",
+      "febfb37af8f3cd1a66806a6f2c3cb518656913d0e16758c6acb6853181902988",
+      85,
+      0
+    ],
+    [
+      "king/event69_14",
+      3,
+      "ACCEPT",
+      -1,
+      "2e929770c89d8f813043023352d837cf150312c7ccf2db3942d2be9e07714f6a",
+      "040e3f6c792a21bd8ae41633acd621fefa2ff0b74957862f4cd890de0b93cd1d",
+      4,
+      0
+    ],
+    [
+      "king/event69_7",
+      7,
+      "ACCEPT",
+      -1,
+      "83bc81c35f64970fe8bced5ffcbe3b9340f77359cee68013642836227e1d9aed",
+      "1b4f37edef8d73e1f7902bbae672bd471f50663cae3adc1c4613647dffd783dc",
+      9,
+      0
+    ],
+    [
+      "king/event69_7",
+      8,
+      "ACCEPT",
+      -1,
+      "dd8fed321b625862bbda8f7d648ba8da5be9fe11491b8239a64542626fdf2bca",
+      "e0adc2a8837c3c656c6a0dc7e0bb323ac1a0df4eb460bfe866caab46beb60e90",
+      9,
+      0
+    ],
+    [
+      "king/event69_7",
+      9,
+      "ACCEPT",
+      -1,
+      "3837d1b2ebc79757a843c29794ae3ea20a943f1e7047287c292be17fa856b0b0",
+      "bf25f2f3700f02067eac3fec98170991ae8e941d1ec39ab548fb510d20706f1f",
+      9,
+      0
+    ],
+    [
+      "king/event69_7",
+      10,
+      "ACCEPT",
+      -1,
+      "f4babb099a85786e9bfa976c81212cafa75507ad447ed5b1a7617c8fb5d4c1a2",
+      "d6ef3e744f05b2a1c2a0054c9c4935d2abd6daa98ebf4c30c16b6fc0f80447cd",
+      9,
+      0
+    ],
+    [
+      "quiz/equiz_03",
+      0,
+      "ACCEPT",
+      -1,
+      "fc6b6ec3908577f9cbfda7b6201ed8a262afe5e149ce80b19f88bd901373e937",
+      "3c6790f9a479fca0ff5ee524c6b428fb34edd2d14891f0ee2d60872659b716f6",
+      12,
+      1
+    ],
+    [
+      "quiz/equiz_03",
+      1,
+      "ACCEPT",
+      -1,
+      "45b9941437098796e4f753f989ff643c3ed62cd99202d7c28281dcbdb632809e",
+      "d45cc4bd3a493dbe08e21e567c65579fcdd345e5d5497d8da4d7ad2d0da61ec4",
+      20,
+      0
+    ],
+    [
+      "quiz/equiz_03",
+      2,
+      "ACCEPT",
+      -1,
+      "fdfe4e076edf2cc2f13974375df6b89ef8be502017e71b2615a3fbf5af56a8f0",
+      "6e4d3ebeb7e761b89ae3d15d3609953cda275bef7ccb0c7e4b8b146cd602cd0e",
+      17,
+      0
+    ],
+    [
+      "sainasu/event/event15_1",
+      0,
+      "ACCEPT",
+      15,
+      "e9e3d6463f6f789b390cf5e40f3cad1a85d129b94f84c25a39d41a4f03d48620",
+      "756bcf99acdae78b97ef54f6cb3b1276ac17ef8b287169e95b6ff01ac3d0fd82",
+      8,
+      0
+    ],
+    [
+      "sainasu/event/genou_2",
+      0,
+      "ACCEPT",
+      -1,
+      "bd0d6f9211d0682bf29cd73fb7c10cb623a1931495aa02ef60afc565790599f2",
+      "c65d3de905eae201f1cbf7ac2e5a3ce5c830a428b45c632425f9f0a22525e973",
+      8,
+      0
+    ],
+    [
+      "sainasu/event/genou_2",
+      1,
+      "ACCEPT",
+      -1,
+      "f1af14a9fa4aa840a547d3071647c8fd5c6c7db0bbf3870dcc92d39c4a62ebee",
+      "869c10b8048a623f3f1a69dacfcb3cfc22c408397457c65f0842816fdeda3adc",
+      13,
+      0
+    ],
+    [
+      "sainasu/event/genou_2",
+      2,
+      "ACCEPT",
+      -1,
+      "8b5d3b9a98dfe47038a206178792c507f8116f51f88cf0ea725b5464bdde4c3f",
+      "39fd9cc535b66b923779ece2e57fbb6f007e46bbac3fba99baf9f635fba589b2",
+      14,
+      0
+    ],
+    [
+      "sainasu/event/oev_0cd",
+      2,
+      "ACCEPT",
+      -1,
+      "cc5ade8aa27d5cd881d6f00d85e4e0b4c6b35dd69f8b3dccb11a4d8b8410b9d7",
+      "e4b17f81e5fe74fe35b5a24d6a5ef779a65cd70eab76281b6e9f64821c1bbf88",
+      5,
+      0
+    ],
+    [
+      "sainasu/event/oev_edc",
+      0,
+      "MESSAGE",
+      -1,
+      "105d7d0c9622b0372eef4fbc82477974bfdd7628f98cb92037f08873c0906817",
+      "97dde8e1154e39dcabe338baecb3a1c757aaba56dad6cc34c5200ba13070c062",
+      10,
+      0
+    ],
+    [
+      "sainasu/event/oev_edc",
+      2,
+      "ACCEPT",
+      -1,
+      "cc5ade8aa27d5cd881d6f00d85e4e0b4c6b35dd69f8b3dccb11a4d8b8410b9d7",
+      "e4b17f81e5fe74fe35b5a24d6a5ef779a65cd70eab76281b6e9f64821c1bbf88",
+      5,
+      0
+    ],
+    [
+      "sainasu/event/oev_edd",
+      1,
+      "MESSAGE",
+      -1,
+      "ebb3019b413f65f20a542eec507a19dee34a1828465c6b216622f8730ce005e9",
+      "2bfccb667a4f3327105f092f5420db8e94a2b3970d6e28260869d484292d7326",
+      10,
+      0
+    ],
+    [
+      "sainasu/event/oev_edd",
+      2,
+      "ACCEPT",
+      -1,
+      "cc5ade8aa27d5cd881d6f00d85e4e0b4c6b35dd69f8b3dccb11a4d8b8410b9d7",
+      "4a5427527990e46b056562c164b13e8551f103705459fce703ba33a7bea1e9bd",
+      5,
+      0
+    ],
+    [
+      "seimu/event/event01_2",
+      4,
+      "ACCEPT",
+      -1,
+      "d32808c86167152662d2e0184e6f1f79a62e830be9a120b180158b686c3d7dac",
+      "d45cc4bd3a493dbe08e21e567c65579fcdd345e5d5497d8da4d7ad2d0da61ec4",
+      20,
+      0
+    ]
+  ]
+}
