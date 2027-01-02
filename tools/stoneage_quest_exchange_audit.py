@@ -410,6 +410,38 @@ def detail_index(blocks, scripts, *, include_world27=False):
         if key not in index:
             index[key] = ("QUEST18", event, None, q18)
             counts["QUEST18"] += 1
+        # QUEST18's six sink44/sink55 siblings share one ordered candidate
+        # list across repeated NpcWarp occurrences in each original script.
+        q18_blob = "3924e900e265a957429aff2fbc7d51ac3dd5d937"
+        raw = (ROOT / REC / "STONEAGE-QUEST18-GIIRU-SINK-SOURCE-R1.json").read_bytes()
+        require(git_blob(raw) == q18_blob, "QUEST18 source report blob changed")
+        q18 = json.loads(raw)
+        for warp in q18["repeated_NpcWarp_lists"]:
+            path = warp["script"]
+            if not path.endswith(("sink044", "sink044a", "sink044b", "sink044c", "sink055", "sink055a")):
+                continue
+            source, = [r for r in q18["original_script_rows"] if r["path"] == path]
+            require(source["original_sha256"] == scripts[path]
+                    and warp["all_lists_in_this_script_equal"] is True,
+                    "QUEST18 sibling source identity changed: " + path)
+            candidates = warp["one_verified_repeated_candidate_list"]
+            require(len(candidates) >= 1 and all(len(v) == 3 for v in candidates),
+                    "QUEST18 sibling candidate tuple malformed: " + path)
+            matching = [(key, block) for key, block in blocks.items()
+                        if key[0] == path and block["raw_type"] == "ACCEPT"
+                        and block["source_operations"].get("NpcWarp") == 1]
+            require(len(matching) == warp["literal_NpcWarp_count"],
+                    "QUEST18 sibling NpcWarp occurrence count mismatch: " + path)
+            for key, block in matching:
+                if key in index:
+                    continue
+                commands = {"NpcWarp": [json.dumps(candidates, separators=(",", ":"))]}
+                event = dict(type="ACCEPT", event_number=block["event_number"],
+                             condition_sha256=block["condition_expression_decoded_cp950_UTF8_sha256"],
+                             section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                             commands=commands)
+                index[key] = ("QUEST18", event, None, q18)
+                counts["QUEST18"] += 1
     return index, dict(counts), dict(extra)
 
 
