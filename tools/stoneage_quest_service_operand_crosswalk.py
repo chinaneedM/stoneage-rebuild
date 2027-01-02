@@ -502,9 +502,9 @@ def report():
         source_match = (source is not None and source[2] == "ACCEPT"
                         and source[3] == row["event_number"]
                         and source[4] == row["condition_sha256"])
-        operand_match = source is not None and source[5] == row["operand_sha256"]
-        audit.require(source_match and operand_match,
-                      "GetRandItem source section or operand mismatch: " + repr({
+        section_match = source is not None and source[5] == row["section_sha256"]
+        audit.require(source_match and section_match,
+                      "GetRandItem source section identity mismatch: " + repr({
                           "key": (row["script"], row["ordinal"], row["group"]),
                           "source_present": source is not None,
                           "source_type": source[2] if source else None,
@@ -512,8 +512,9 @@ def report():
                           "row_event_number": row["event_number"],
                           "source_condition_sha256": source[4] if source else None,
                           "row_condition_sha256": row["condition_sha256"],
-                          "source_operand_sha256": source[5] if source else None,
-                          "row_operand_sha256": row["operand_sha256"],
+                          "source_section_sha256": source[5] if source else None,
+                          "row_section_sha256": row["section_sha256"],
+                          "operand_sha256": row["operand_sha256"],
                           "operand_shape": row["operand_shape"],
                       }))
         audit.require(source[7] == 0 or row["operand_shape"] == "UNPARSED",
