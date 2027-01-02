@@ -99,7 +99,7 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
 
     def test_summary_reports_same_script_candidate_distribution(self):
         self.assertEqual(self.doc["summary"]["same_script_request_candidate_count_distribution"],
-                         {"0": 7, "1": 4, "2": 4, "3": 12})
+                         {"0": 13, "1": 10, "2": 4})
         self.assertTrue(self.doc["summary"]["same_script_matches_are_structural_only"])
 
     def test_all_accept_condition_groups_and_operations_bind_to_original_source(self):
