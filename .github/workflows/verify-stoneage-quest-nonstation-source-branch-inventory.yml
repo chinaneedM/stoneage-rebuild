@@ -11,12 +11,14 @@ on:
       - 'tools/stoneage_quest_nonstation_request_accept_npc_source_bindings.py'
       - 'tools/stoneage_quest_nonstation_priority_request_accept_raw_conditions.py'
       - 'tools/stoneage_quest_nonstation_priority_condition_compatibility.py'
+      - 'tools/stoneage_quest_nonstation_predicate_reply_source_relation_crosswalk.py'
       - 'tests/test_stoneage_quest_nonstation_source_branch_inventory.py'
       - 'tests/test_stoneage_quest_nonstation_private_archive_source_recheck.py'
       - 'tests/test_stoneage_quest_nonstation_request_accept_source_relation_candidates.py'
       - 'tests/test_stoneage_quest_nonstation_request_accept_npc_source_bindings.py'
       - 'tests/test_stoneage_quest_nonstation_priority_request_accept_raw_conditions.py'
       - 'tests/test_stoneage_quest_nonstation_priority_condition_compatibility.py'
+      - 'tests/test_stoneage_quest_nonstation_predicate_reply_source_relation_crosswalk.py'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PENDING-SOURCE-TARGETS-20261227.json'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PRIVATE-ARCHIVE-SOURCE-RECHECK-20270102.json'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-SOURCE-RELATION-CANDIDATES-20270102.json'
@@ -80,3 +82,7 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_nonstation_priority_condition_compatibility -v
       - name: Print abstract condition compatibility witnesses with explicit non-runtime limits
         run: python -m tools.stoneage_quest_nonstation_priority_condition_compatibility
+      - name: Verify predicate-equivalent controlled replies against REQUEST/ACCEPT source candidates
+        run: python -m unittest tests.test_stoneage_quest_nonstation_predicate_reply_source_relation_crosswalk -v
+      - name: Print predicate-reply/source-relation crosswalk with historical-evidence limits
+        run: python -m tools.stoneage_quest_nonstation_predicate_reply_source_relation_crosswalk
