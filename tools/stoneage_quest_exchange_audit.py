@@ -258,6 +258,51 @@ def detail_index(blocks, scripts, *, include_world27=False):
                 index[key] = ("INTEGRATION64", event, condition, hougyoku)
                 counts["INTEGRATION64"] += 1
     
+        # QUEST19 lifecycle and WORLD09 GetRandItem evidence jointly bind
+        # the marju ACCEPT section. Keep the two source reports independently pinned.
+        q19_blob = "ea0dc007016e4857550b76a1073cdbbd7975f00c"
+        w09_blob = "0c0841b43cfb6b3964b7f1f2753fc8405b004bfb"
+        q19_raw = (ROOT / REC / "STONEAGE-QUEST19-MARJU-POST-TREASUREBAG-SOURCE-R1.json").read_bytes()
+        w09_raw = (ROOT / REC / "STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-09-GETRANDITEM-SOURCE-SLOTS-R1.json").read_bytes()
+        require(git_blob(q19_raw) == q19_blob and git_blob(w09_raw) == w09_blob,
+                "QUEST19/WORLD09 source report blob changed")
+        q19, w09 = json.loads(q19_raw), json.loads(w09_raw)
+        path = "extra/event/marju"
+        require(q19["script_lifecycle_literal"]["promised_reward"] == {
+            "script": path, "EventNo": 38, "predicates": ["ENDEV=37", "LV>49"],
+            "GetRandItem_pool": "MAIL", "EndSetFlg": 38
+        }, "QUEST19 promised reward lifecycle changed")
+        source = next(s for s in q19["original_scripts"] if s["path"] == path)
+        require(source["sha256"] == scripts[path] and source["source_event_block_count"] == 3,
+                "QUEST19 marju source identity changed")
+        random_row, = [r for r in w09["original_getranditem_blocks"]
+                       if r["script_path"] == path and r["block_ordinal"] == 1]
+        require(random_row["source_file_sha256"] == scripts[path]
+                and random_row["source_type"] == "ACCEPT"
+                and random_row["source_section_sha256"] ==
+                    blocks[path, 1]["source_section_decoded_cp950_normalized_UTF8_sha256"]
+                and random_row["original_item_candidates_ordered"] == [2688, 2689, 2690],
+                "WORLD09 marju reward block identity changed")
+        block = blocks[path, 1]
+        condition = "&".join(q19["script_lifecycle_literal"]["promised_reward"]["predicates"])
+        require(block["raw_type"] == "ACCEPT" and block["event_number"] == 38
+                and sha256(condition.encode()).hexdigest() ==
+                    block["condition_expression_decoded_cp950_UTF8_sha256"],
+                "QUEST19 marju condition/catalogue identity mismatch")
+        commands = {"EVENT": [condition], "GetRandItem": ["2688,2689,2690"],
+                    "EndSetFlg": ["38"]}
+        derived_counts = {k: len(v) for k, v in commands.items()}
+        inventory_counts = {**derived_counts, "EventNo": 1, "TYPE": 1}
+        require(all(inventory_counts.get(k) == v for k, v in block["source_operations"].items()),
+                "QUEST19 marju command inventory mismatch")
+        extra.update(k for k in inventory_counts if k not in block["source_operations"])
+        event = dict(type="ACCEPT", event_number=38, condition_literal=condition,
+                     section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                     commands=commands)
+        key = (path, 1)
+        if key not in index:
+            index[key] = ("QUEST19+WORLD09", event, condition, q19)
+            counts["QUEST19+WORLD09"] += 1
     return index, dict(counts), dict(extra)
 
 
