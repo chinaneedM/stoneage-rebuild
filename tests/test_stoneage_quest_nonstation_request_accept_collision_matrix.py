@@ -80,12 +80,14 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
                 self.assertIsNone(row["accept_writes_request_reads"])
             else:
                 self.assertIsInstance(row["request_flag_tests"], list)
+                self.assertTrue(all(type(flag) is int for flag in row["request_flag_tests"]))
                 self.assertIsInstance(row["accept_writes_request_reads"], list)
             if row["accept_condition_source_status"] == "literal_not_in_prior_condition_ledger":
                 self.assertIsNone(row["accept_flag_tests"])
                 self.assertIsNone(row["request_writes_accept_reads"])
             else:
                 self.assertIsInstance(row["accept_flag_tests"], list)
+                self.assertTrue(all(type(flag) is int for flag in row["accept_flag_tests"]))
                 self.assertIsInstance(row["request_writes_accept_reads"], list)
             self.assertFalse(row["candidate_is_unique_identity"])
             self.assertFalse(row["direct_reply_witness"])
