@@ -345,3 +345,13 @@ REQUEST侧唯一EndSetFlg写入为extra/event/marju01的EventNo38、EndSetFlg37�
 
 2027-01-02最终CI复验：来源专项HEAD `ef5c59132573d2a9b4afcd08438c6a2050b48364` 的 source inventory run `53307679708`、R2治理run `53307679688` 均 completed/success。来源专项24/24步骤成功，包含精确字节重建、旗标分类、Seimu 32→33→34 ENDEV链及受控回复交叉表。过程中发现Seimu复核器漏载其固定ITEM_NAMES来源导致NameError，已补充精确Git blob读取/验证并由本轮CI重新通过；该修复只补齐验证器依赖，不改变源数据或研究结论。
 
+### 旗标写入观察索引交叉核对与R3回执治理修复
+
+将全量脚本旗标普查与既有 `stoneage_quest_request_flag_writers` 观察索引交叉绑定。该索引覆盖76个写入段、79个操作数、61个不同目标旗标；52个目标对应正编号REQUEST，1个REQUEST编号173没有声明写入。观察边界分布：33 returned_delta、3 roster_controls、12 service_stop、4 opening_only、5 conflicting_return、6 declined、5 foreign_opening、2 auxiliary_return、6 auxiliary_unverified。该索引不是穷尽性历史执行记录，不能把每个写入声明视为已发生调用。
+
+唯一REQUEST写旗标的37号样本，来源为 `extra/event/marju01` 的EventNo38/EndSetFlg37。既有隔离观察将其标为 `conflicting_return`：后态同时保留输入中预置的NOWEVENT37，并新增ENDEVENT37。**这不表示EndSetFlg把NOWEVENT37写入**；固定后期比较模型下，正EventNo38对应切换NOWEVENT38，另将目标37写入ENDEVENT。该解释与既有观察索引相容，但混合25原生helper函数体在相关探针中并未执行，不能提升为真实服务器状态变化或玩家历史回复。
+
+新增机器记录中的 `flag_writer_observation_crosswalk` 固定了既有工具/测试blob、观察边界和37号跨域重叠，来源专项回归通过。
+
+R3治理专项曾再次出现 `receipt too large`。根因是R2启动回执把完整活动入口与其他验证元数据合并后超过4,096字节。已将R2活动入口压缩至987字节，保留QUEST_STORY唯一写者、模块冻结、证据状态、下一工作包及回退门禁；完整研究细节仍留在本连续性记录与专项报告。最新R2治理run `53308183487` 11/11成功，修复后不再触发容量错误。该治理修复只压缩启动回执，不删减历史证据或放宽项目门禁。
+
