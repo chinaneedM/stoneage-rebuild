@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from tools import stoneage_exchangeman_mutation_model as mutation
+from tools import stoneage_quest_request_cleanup as cleanup
 from tools import stoneage_quest_two_station_evidence as two_station
 from tools.stoneage_quest_exchange_audit import git_blob, require
 from tools.stoneage_quest_request_probe import digest
@@ -80,7 +81,13 @@ def _sp_bit_crosswalk(q26):
         and _file_blob("tests/test_stoneage_quest_request_branching.py")
         == "59849bc63ddd8b9c27903d5c4fc092a5de81d798"
         and _file_blob("research/recovered/STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json")
-        == "121965f3fd5809768e6d864d2a801220d6ecf303",
+        == "121965f3fd5809768e6d864d2a801220d6ecf303"
+        and _file_blob("tools/stoneage_quest_request_cleanup.py")
+        == "c6434bd82b256e24e48a788e346ca16c42c5c362"
+        and _file_blob("tests/test_stoneage_quest_request_cleanup.py")
+        == "ea440b4b852e7e3a7215fd1f4377f254e5ecc9e3"
+        and _file_blob("research/recovered/STONEAGE-QUEST-REQUEST-CLEANUP-20261226.json")
+        == "c9bc6d5c2319f23aae750312a2abf44daec1d600",
         "fixed-descendant, preserved-carrier or controlled-fixture source blob changed",
     )
     fixture = two_station.audit()
@@ -233,6 +240,51 @@ def _flag_mutation_crosswalk(q13, q26):
     )
     # The source ACCEPT predicates themselves require NOWEV=N before EndSetFlg:N.
     # This synthetic transition checks the fixed-descendant mutation model only.
+    cleanup_receipt = cleanup.report()
+    cleanup_rows = []
+    for script in ("sainasu/event/event02_1", "sainasu/event/event02_2"):
+        row = next(
+            item for item in cleanup_receipt["entries"]
+            if item["script"] == script and item["ordinal"] == 0
+        )
+        target_field30 = 1 if script.endswith("event02_1") else 2
+        case = next(
+            item for item in row["cases"]
+            if item["field30"] == target_field30 and item["guarded"] is False
+        )
+        confirm = case["phases"]["confirm"]
+        require(
+            row["status"] == "clear_call_stop"
+            and confirm[4] == cleanup.CLEAR
+            and confirm[5] == 2
+            and confirm[6] == [],
+            "QUEST26 CLEAN no longer stops at the same-carrier clear helper entry",
+        )
+        cleanup_rows.append(dict(
+            script=script, ordinal=0, field30=target_field30,
+            stop=confirm[4], operand=confirm[5], pre_stop_changes=confirm[6],
+            callee_body_executed=False,
+        ))
+    route_rows = []
+    for mask in (1, 2):
+        route = two_station.branch.load_report()["observations"]["2"]["routes"][str(mask)]
+        require(
+            route[1]["changes"] == [[2, [["remove"], ["create"], ["insert"],
+                                        ["clear", 2], ["finish", 2]]]],
+            "QUEST26 ACCEPT callback trace changed",
+        )
+        route_rows.append(dict(
+            field30=mask, issued_item=route[0]["requested"][0],
+            accepted_item=route[1]["post"][0][0][1],
+            accept_callback_sequence=route[1]["changes"][0][1],
+            clear_helper="_NPC_NowEventSetFlgCls",
+            finish_helper="_NPC_EventSetFlg",
+            helper_bodies_executed=False,
+        ))
+    require(
+        cleanup_receipt["limits"] == cleanup.LIMITS,
+        "CLEAN boundary limits changed",
+    )
     q26_end = mutation.apply_flag_mutations(
         now_flags=(2,), end_flags=(), event_no=2, end_set=(2,)
     )
@@ -304,6 +356,16 @@ def _flag_mutation_crosswalk(q13, q26):
             EndSetFlg="toggle NOWEVENT at EventNo when EventNo != -1, then set each ENDEVENT bit",
             CleanFlg="conditionally clear each requested bit from both NOWEVENT and ENDEVENT",
             scope="FIXED_DESCENDANT_MUTATION_CORE_NOT_AUTHENTICATED_MIXED25_DEPLOYMENT",
+        ),
+        same_GMSV_call_boundary=dict(
+            carrier_exe_sha256=birth_receipt["carrier_sha256"],
+            branch_accept_routes=route_rows,
+            clean_helper_entry_stops=cleanup_rows,
+            cleanup_report_git_blob="c9bc6d5c2319f23aae750312a2abf44daec1d600",
+            cleanup_tool_git_blob="c6434bd82b256e24e48a788e346ca16c42c5c362",
+            cleanup_test_git_blob="ea440b4b852e7e3a7215fd1f4377f254e5ecc9e3",
+            limits=dict(clean_helper_body_executed=False, accept_helper_bodies_executed=False,
+                        flag_mutations_observed=False, state_persistence_verified=False),
         ),
         source_observations=dict(
             quest26_accept_conditions=["NOWEV=2&ITEM=2415", "NOWEV=2&ITEM=2414"],
