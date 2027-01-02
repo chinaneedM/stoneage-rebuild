@@ -205,3 +205,25 @@ R3启动回执容量修复验收：将R2活动入口压缩到约940字符并保�
 ## 2027-01-02｜标志读写按OR分支及字段操作符拆分（专项CI待验收）
 
 候选矩阵新增 `flag_group_comparisons`：对每一组 REQUEST 条件分支×ACCEPT 条件分支，分别保留 ENDEV/NOWEV 的读取三元组（字段、比较符、标志号），并分别比较 REQUEST/ACCEPT 两侧 EndSetFlg 写入编号与对侧 ENDEV/NOWEV 读取编号。这样不会把 `ENDEV=7` 与 `ENDEV!=7` 混成同一种关系，也不会把不同OR分支合并。任一侧条件文字未提取时，分支级比较保持NULL。新增摘要统计和逐分支回归测试，检查摘要与分支明细一致。此项仍是静态数值引用比较，不推断执行先后或运行时状态。
+
+
+## 2027-01-02｜QUEST13/QUEST26互补REQUEST/ACCEPT结构复原（专项CI待验收）
+
+逐条读取原任务家族报告中的脚本事件，而非只比较物品ID，发现两组更完整的静态结构：
+
+**QUEST26（sainasu/event/event02_1 与 event02_2）**
+
+- `event02_1` REQUEST：`LV>0&SP=1,LV>0&SP=2`，`GetItem 2414`；其 ACCEPT：`NOWEV=2&ITEM=2415`，`GetItem 2414`、`DelItem 2415`、`EndSetFlg 2`。
+- `event02_2` REQUEST：`LV>0&SP=0,LV>0&SP=3`，`GetItem 2415`；其 ACCEPT：`NOWEV=2&ITEM=2414`，`GetItem 2415`、`DelItem 2414`、`EndSetFlg 2`。
+- 两侧 CLEAN 前置条件也互补：event02_1 在 `ENDEV=2`、`ITEM!=2414` 且 SP=0/3 时清标志2；event02_2 在 `ENDEV=2`、`ITEM!=2415` 且 SP=1/2 时清标志2。
+
+因此静态脚本表现为双向物品引用结构：A侧REQUEST发放2414，对侧ACCEPT要求并扣除2414、再发放2415；反方向亦然。SP分组和CLEAN条件为结构性线索，但SP语义、参与者身份及运行时调用关系尚未由当前版本处理器/客户端实测认证。不得写成已经完成的双人交换。
+
+**QUEST13（jaruga/event/event07_1 与 event07_2）**
+
+- event07_1 的 event7 REQUEST 发放2425；event07_2 的 event7 ACCEPT 条件要求2414、2424、2425，扣除2425与2424并写入标志7。
+- event07_2 的 event8 REQUEST 要求 `LV>0&ENDEV=7&ITEM=2414`，发放2426；event07_1 的 event8 ACCEPT 要求 `NOWEV=8&ITEM=2414&ITEM=2426`，发放1206、扣除2426并写入标志8。
+
+这给出一个静态两阶段候选：event7的标志写入编号7，与event8 REQUEST读取的ENDEV=7同号；event8 REQUEST发放的2426又出现在event8 ACCEPT条件与扣除动作中。仍缺客户端实测、处理器/返回证据和状态持久化验证，不能认定真实顺序已经发生。
+
+新增 `tools/stoneage_quest_reciprocal_request_accept_source_structure.py` 与回归测试，绑定四份脚本文件SHA及各事件段SHA，检查条件、物品操作、标志和SP原文，并接入专项CI。该报告只表达静态来源结构，不提升为运行配对、物品转移、服务返回或任务完成。
