@@ -25,6 +25,9 @@ on:
       - 'research/recovered/STONEAGE-QUEST-SWITCHED-REPLIES-20270101.json'
       - 'research/recovered/STONEAGE-QUEST-CHANGED-MESSAGES-20270101.json'
       - 'tools/stoneage_quest_redirect_evidence.py'
+      - 'tools/stoneage_quest_delivery_return_evidence.py'
+      - 'tests/test_stoneage_quest_delivery_return_evidence.py'
+      - 'docs/continuity/STONEAGE-QUEST-DELIVERY-RETURNS-20270101.md'
       - 'tests/test_stoneage_quest_redirect_evidence.py'
       - 'tools/stoneage_quest_switched_evidence.py'
       - 'tools/stoneage_quest_condition_responses.py'
@@ -1186,3 +1189,5 @@ jobs:
           python -m tools.stoneage_quest_request_room_volume
           python -m tools.stoneage_quest_request_room_contact
           python -m tools.stoneage_quest_request_room_review
+      - name: Verify returned delivery groups and observed effects
+        run: python -m unittest tests.test_stoneage_quest_delivery_return_evidence -v
