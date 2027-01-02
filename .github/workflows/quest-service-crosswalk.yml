@@ -1,0 +1,88 @@
+name: Verify QUEST 241 service source operand crosswalk
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/quest-service-crosswalk.yml'
+      - 'tools/stoneage_quest_service_operand_crosswalk.py'
+      - 'tests/test_stoneage_quest_service_operand_crosswalk.py'
+      - 'tests/test_stoneage_quest_quiz_2753_first_issue_source.py'
+      - 'tests/test_stoneage_quest_later_source_randitem_warpnpc.py'
+      - 'tools/stoneage_quest_request_*.py'
+      - 'tools/stoneage_quest_exchange_*.py'
+      - 'tools/stoneage_character_npc_*.py'
+      - 'tools/stoneage_quest_delivery_service_evidence.py'
+      - 'tools/stoneage_quest_request_service_decisions.py'
+      - 'tools/stoneage_quest_request_message_openings.py'
+      - 'tools/stoneage_quest_exchange_audit.py'
+      - 'tools/stoneage_character_npc_exchange_reference.py'
+      - 'tools/stoneage_character_npc_world_census.py'
+      - 'tools/stoneage_character_npc_visual_layer.py'
+      - 'tools/stoneage_quest32_module_audit.py'
+      - 'tools/stoneage_quest_request_probe.py'
+      - 'tools/stoneage_quest_request_relay.py'
+      - 'research/recovered/STONEAGE-CHARACTER-NPC-MODULE-01-FULL-SOURCE-ROWS-R1.json'
+      - 'research/recovered/STONEAGE-QUEST*.json'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-SERVICE-DECISIONS-20261226.json'
+      - 'research/recovered/STONEAGE-QUEST-GETPET-INSTANCE-TABLE-JOIN-20270101.json'
+      - 'research/recovered/STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json'
+      - 'research/recovered/STONEAGE-QUEST-GETPET-NATIVE-FUNCTION-STATIC-20270101.json'
+      - 'research/recovered/STONEAGE-STAGE-A-WORLD37-R2A-ORIGINAL-COMPILED-CAPTURE-TAIL-STATIC-R1.json'
+      - 'research/recovered/STONEAGE-QUEST-MESSAGE-GETPET-SERVICE-STOPS-20270101.json'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-MESSAGE-DEBITS-20261226.json'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-MESSAGE-OPENINGS-20261226.json'
+      - 'research/pets/PET-HIGH-FIRST-54-EGG-ROLE-AND-FUNCTION-ACCEPTED-R1.json'
+      - 'research/recovered/STONEAGE-QUEST-REQUEST-*.json'
+permissions:
+  contents: read
+jobs:
+  crosswalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned static-audit dependencies
+        run: python -m pip install --quiet Pillow==12.3.0 rarfile==4.2
+      - name: Verify all 241 source groups and prior compiled stop joins
+        run: python -m unittest tests.test_stoneage_quest_service_operand_crosswalk
+      - name: Verify original 2753 member-certificate source chain
+        run: python -m unittest tests.test_stoneage_quest_quiz_2753_first_issue_source
+      - name: Verify later-source RandItem and WarpNpc semantic boundaries
+        run: python -m unittest tests.test_stoneage_quest_later_source_randitem_warpnpc
+      - name: Emit bounded crosswalk receipt
+        run: |
+          python - <<'PY'
+          import json
+          from tools.stoneage_quest_service_operand_crosswalk import report
+          r = report()
+          print(json.dumps({
+              "schema": r["schema"],
+              "target_groups": r["target_groups"],
+              "services": r["services"],
+              "message_getpet_summary": r["message_getpet_summary"],
+              "getranditem_source_join": r["getranditem_source_join"],
+              "transfer_prefix_overlap": r["transfer_prefix_overlap"],
+              "transfer_prefix_unmatched": r["transfer_prefix_unmatched"],
+              "prior_compiled_stop_overlap": r["prior_compiled_stop_overlap"],
+              "message_getpet_receipt_git_blob": r["message_getpet_receipt_git_blob"],
+              "prior_debit_observations": r["prior_debit_observations"],
+              "operand_shapes": r["operand_shapes"],
+              "operand_inventory": r["operand_inventory"],
+              "warp_point_candidates": r["warp_point_candidates"],
+              "warp_candidate_floor_ids": r["operand_inventory"]["transfer"]["unique_floor_ids"],
+              "warp_candidate_point_occurrences": r["operand_inventory"]["transfer"]["point_occurrences"],
+              "pet_service_candidates": [
+                  {"script": x["script"], "ordinal": x["ordinal"], "group": x["group"],
+                   "candidate_id_lists": x["candidate_id_lists"], "pet_instance_candidates": x["pet_instance_candidates"]}
+                  for x in r["rows"] if x["service"] == "add_pet"
+              ],
+              "rows_sha256": r["rows_sha256"],
+              "service_returns": r["limits"]["service_returns"],
+              "task_completions": r["limits"]["completed_tasks"],
+          }, sort_keys=True))
+          PY
