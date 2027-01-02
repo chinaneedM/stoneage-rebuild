@@ -118,3 +118,13 @@ QUEST26两侧原条件如下：
 仍不可提升为：该 GMSV 就是官方早期版本部署、就是原任务归档所用服务实例、真实服务器已启动、真实玩家存档已产生、两名玩家完成互送、或该流程在台湾1.0/JSS1999/大陆1.82中存在。载体身份与部署身份仍分开记录。
 
 配套锁定已加入交叉表：GMSV 文件及 PE 节哈希、两个原生函数、16种field30矩阵、四个隔离草稿、原任务来源段和受控回执的 Git blob。专项CI须对当前 HEAD 重新执行这些断言后，才将新交叉表标记为验收通过。
+
+## 同一GMSV的旗标helper调用边界（不等于helper实际变更）
+
+现有原生请求回放还保存了接受路径的helper调用回调顺序：两侧REQUEST/ACCEPT受控路线在接受阶段均记录 `remove → create → insert → clear(2) → finish(2)`；探针将 `clear(2)` 绑定到 `_NPC_NowEventSetFlgCls`，将 `finish(2)` 绑定到 `_NPC_EventSetFlg`。这是**到达并记录helper调用**，helper函数体在该探针中由回调截获，没有执行。
+
+另有独立CLEAN停点报告 `STONEAGE-QUEST-REQUEST-CLEANUP-20261226.json`（Git blob `c9bc6d5c2319f23aae750312a2abf44daec1d600`）：对 `event02_1` / `event02_2` 两个CLEAN段，分别在受控field30=1/2条件下确认流程到达 `_NPC_NowEndEventSetFlgCls`，操作数均为2，且调用前没有任何状态变化。探针明确停止在callee入口，**没有执行清理函数体**。
+
+这让证据分成三层：原脚本的 EndSetFlg/CleanFlg 字面；同一保存GMSV中的helper调用名、参数及调用顺序；固定后期源码中helper函数体的位操作语义。前两层来自保存GMSV受控回放，第三层来自固定后期源码。不能把第三层的函数体语义直接套成第一层/第二层的实测结果。
+
+专项测试现已同时核对接受helper回调顺序、两侧CLEAN入口停点、flag=2操作数和无前置变更；报告边界仍明确 `accept_helper_bodies_executed=False`、`clean_helper_body_executed=False`、`flag_mutations_observed=False`。
