@@ -62,8 +62,12 @@ def report():
                 accept_flag_writers=sorted(accept_flags),
                 shared_written_flags=sorted(request_flags & accept_flags),
                 accept_flag_tests=[
-                    term for term in sorted(accept_terms)
-                    if term[0] in ("ENDEV", "NOWEV")
+                    list(term) for term in sorted(
+                        (term for term in accept_terms if term[0] in ("ENDEV", "NOWEV")),
+                        key=lambda term: (term[0], term[1], term[2],
+                                          -1 if term[3] is None else term[3],
+                                          -1 if term[4] is None else term[4]),
+                    )
                 ],
                 candidate_is_unique_identity=False,
                 direct_reply_witness=False,
