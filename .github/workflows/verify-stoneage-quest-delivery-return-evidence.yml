@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install source-audit dependencies
+        run: python -m pip install Pillow==12.3.0 rarfile==4.2
       - name: Recompute 367 returned delivery groups
         run: python -m tools.stoneage_quest_delivery_return_evidence
       - name: Verify return outcomes, distinct inputs and evidence limits
