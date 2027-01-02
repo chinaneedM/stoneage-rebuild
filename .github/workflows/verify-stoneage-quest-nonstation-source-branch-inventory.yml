@@ -12,6 +12,7 @@ on:
       - 'tools/stoneage_quest_nonstation_priority_request_accept_raw_conditions.py'
       - 'tools/stoneage_quest_nonstation_priority_condition_compatibility.py'
       - 'tools/stoneage_quest_source_observer_exact_byte_flag_write_census.py'
+      - 'tools/stoneage_quest_nonstation_seimu_event01_endev_chain.py'
       - 'tools/stoneage_quest_nonstation_predicate_reply_source_relation_crosswalk.py'
       - 'tests/test_stoneage_quest_nonstation_source_branch_inventory.py'
       - 'tests/test_stoneage_quest_nonstation_private_archive_source_recheck.py'
@@ -20,6 +21,7 @@ on:
       - 'tests/test_stoneage_quest_nonstation_priority_request_accept_raw_conditions.py'
       - 'tests/test_stoneage_quest_nonstation_priority_condition_compatibility.py'
       - 'tests/test_stoneage_quest_source_observer_exact_byte_flag_write_census.py'
+      - 'tests/test_stoneage_quest_nonstation_seimu_event01_endev_chain.py'
       - 'tests/test_stoneage_quest_nonstation_predicate_reply_source_relation_crosswalk.py'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PENDING-SOURCE-TARGETS-20261227.json'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PRIVATE-ARCHIVE-SOURCE-RECHECK-20270102.json'
@@ -28,6 +30,7 @@ on:
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PRIORITY-REQUEST-ACCEPT-RAW-CONDITIONS-20270102.json'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PRIORITY-CONDITION-COMPATIBILITY-20270102.json'
       - 'research/recovered/STONEAGE-QUEST-SOURCE-OBSERVER-EXACT-BYTE-AND-FLAG-WRITE-CENSUS-20270102.json'
+      - 'research/recovered/STONEAGE-QUEST-NONSTATION-SEIMU-EVENT01-THREE-STAGE-ENDEV-CHAIN-20270102.json'
       - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json'
   pull_request:
     branches: [main]
@@ -89,6 +92,10 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_source_observer_exact_byte_flag_write_census -v
       - name: Print exact-byte observer reconstruction and complete EndSetFlg census
         run: python -m tools.stoneage_quest_source_observer_exact_byte_flag_write_census
+      - name: Verify Seimu event01 three-stage ENDEV dependency chain
+        run: python -m unittest tests.test_stoneage_quest_nonstation_seimu_event01_endev_chain -v
+      - name: Print Seimu event01 three-stage ENDEV dependency chain
+        run: python -m tools.stoneage_quest_nonstation_seimu_event01_endev_chain
       - name: Verify predicate-equivalent controlled replies against REQUEST/ACCEPT source candidates
         run: python -m unittest tests.test_stoneage_quest_nonstation_predicate_reply_source_relation_crosswalk -v
       - name: Print predicate-reply/source-relation crosswalk with historical-evidence limits
