@@ -242,3 +242,14 @@ R3启动回执容量修复验收：将R2活动入口压缩到约940字符并保�
 - 与原 QUEST26 CREATE、NPC、脚本和双站受控输入回执交叉核对。由此可说**该精确保存GMSV载体中的两个原生函数**支持位索引解释；不能说该GMSV已被认证为官方早期部署或实际服务实例。
 
 工具/测试新增固定文件 blob 绑定，交叉表见 `STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md`。当前HEAD新增后必须由最新专项CI验收，未验收前不把新交叉表列为通过。历史固定后期源码对照仍保留为独立证据层，不覆盖原生回放结论。
+
+## 2027-01-02｜QUEST26接受与清理旗标helper调用边界复核
+
+同一保存 GMSV 的隔离探针补充了两类受控调用边界：
+
+- 两侧 ACCEPT 受控路线均记录物品移除、创建、插入，随后到达 `_NPC_NowEventSetFlgCls(2)` 与 `_NPC_EventSetFlg(2)` 的helper回调。原始探针回调把前者记作 `clear(2)`，但这只是回调标签，不代表已经清除旗标；两个helper函数体均未执行。
+- 两侧 CLEAN 在受控 field30=1/2 下均到达 `_NPC_NowEndEventSetFlgCls(2)` 入口，调用前无状态变化，探针在callee入口停止，没有执行清理。
+
+固定后期源码比较显示：`NPC_NowEventSetFlgCls` 对 NOWEVENT 位作盲切换（XOR），`NPC_EventSetFlg` 设置 ENDEVENT 位，`NPC_NowEndEventSetFlgCls` 才条件性清理 NOWEVENT/ENDEVENT 位。**这只是固定后期源码中的函数体语义，不是保存GMSV helper函数体的直接回放。** 当前可证的是同一保存载体中helper调用名、参数和顺序；旗标实际变化、存档持久化与任务完成仍未证。
+
+交叉表：`docs/continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md`。专项测试现加入回归，明确区分原始回调标签、helper身份和函数体语义来源；以最新 HEAD 的 QUEST_STORY 专项 Actions 后验为准。
