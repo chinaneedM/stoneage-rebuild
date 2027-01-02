@@ -130,12 +130,22 @@ The payload-free recovered-data probe confirms that several mutation quirks are 
 - `GetStone` appears in 100 blocks and `DelStone` in 17, but **zero blocks** contain both, so the independent non-net gold precheck is dormant in this specimen;
 - `GetPet` appears in 26 blocks, including **4 random-candidate blocks**; random-candidate `GetEgg` blocks are zero;
 - `DelPet` appears in 59 blocks;
-- `EndSetFlg` appears in 80 blocks: 79 ACCEPT and 1 REQUEST;
+- `EndSetFlg` appears in **76 event blocks**: 75 ACCEPT and 1 REQUEST. Those blocks contain **79 numeric flag operands**; three ACCEPT blocks carry two comma-separated flags each (`king/event69_11` `[122,123]`, `sainasu/event/event10` `[10,12]`, `sainasu/event/event11` `[11,12]`). The earlier 80-block/79-ACCEPT count conflated operands with blocks.
 - `NpcWarp` appears in 56 blocks.
 
 The same report identifies no ambiguous ExChangeMan create reference: the one ambiguous ExChangeMan template-name value is not used by the 315 measured ExChangeMan refs.
 
 The general secondary-argument queue probe also confirms that ExChangeMan's 315 refs are all file-backed and that the next high-volume, state-changing unresolved class is NPCEnemy at 279 file-backed refs. Queue run `35378662585` completed successfully.
+
+## 2027-01-02｜全量原脚本观察包精确字节复核
+
+重新读取个人Library中的 `StoneAge-QUEST01-private-original-source-observer.zip`（100,574B，SHA-256 `920e431fd972c58b2f94aba2997ce9415f77d71baf14d6e07fd26914b9729818`），ZIP CRC测试通过；其HTML成员577,177B，SHA-256 `b69d1275ca1596fe4c0e7aab7af61d222996afeb754b2f2246894a996847b15d`。将295条嵌入脚本文本重新编码为CP950，295/295文件大小与原SHA-256完全匹配；再按原EventNo/TYPE/EventEnd边界核对，1,349/1,349事件段SHA、条件SHA、TYPE与EventNo均匹配，0差异。唯一无独立EventEnd终止行的来源异常按原目录的EOF边界保留，未强行修复。
+
+精确复核后，1,349个事件段类型为REQUEST81、ACCEPT494、MESSAGE769、CLEAN5。EndSetFlg写入共76段（REQUEST1、ACCEPT75），实际数字操作数79个。三段双旗标CSV均为有效数字，不是非数字参数；现有目录的标量解析器将它们放入has_noninteger_operation_arguments，已在独立复核表中纠正，不改写原目录历史证据。唯一REQUEST侧写入仍为extra/event/marju01的EventNo38、EndSetFlg37，相关跨NPC源链已由QUEST19报告保存。
+
+10组高优先级REQUEST/ACCEPT配对中，REQUEST均无EndSetFlg，ACCEPT均写入与自身EventNo相同的EndSetFlg；其中8组条件显式要求NOWEV=EventNo，另2组读取ENDEV标志。该模式只是原脚本结构。不得据此推断混合25运行时自动设置NOWEVENT/ENDEVENT的时机。
+
+新增精确复核报告：`research/recovered/STONEAGE-QUEST-SOURCE-OBSERVER-EXACT-BYTE-AND-FLAG-WRITE-CENSUS-20270102.json`；对应工具/测试已纳入来源专项CI。该次读取的是社区观察包而非重新提取父RAR，也未重新取得/验证完整GMSV原二进制；仍不构成官方部署认证或真实服务运行证据。
 
 ## Evidence status
 
