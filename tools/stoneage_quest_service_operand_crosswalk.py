@@ -55,7 +55,7 @@ def report():
         seen.add(group_key)
         block = blocks.get(key)
         detail = details.get(key)
-        audit.require(block is not None and detail is not None, "missing exact source section")
+        audit.require(block is not None and detail is not None, f"missing exact source section: script={key[0]} ordinal={key[1]} block={block is not None} detail={detail is not None}")
         q, event, condition, source_report = detail
         command = SERVICE_COMMAND[stop["service"]]
         operands = _action_operands(q, event, command)
