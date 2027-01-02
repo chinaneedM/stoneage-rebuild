@@ -109,7 +109,7 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
             self.assertEqual([len(group) for group in groups], row["group_sizes"])
             self.assertIsInstance(row["accept_item_refs"], dict)
             self.assertIsInstance(row["accept_end_flags"], list)
-            self.assertIsInstance(row["accept_operations"], list)
+            self.assertIsInstance(row["accept_operations"], dict)
             selected = row["request_pair"]["selected_accept_condition"]
             if selected is not None:
                 self.assertEqual(selected, groups[row["group"] - 1])
