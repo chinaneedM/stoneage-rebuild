@@ -124,7 +124,7 @@ def bindings(catalogue, npc):
     return sites, dict(counts), pending
 
 
-def detail_index(blocks, scripts):
+def detail_index(blocks, scripts, *, include_world27=False):
     """Match earlier byte blocks and later normalized sections without equating hashes."""
     index, counts, extra = {}, Counter(), Counter()
     for q, name, field in SPECS:
@@ -167,56 +167,58 @@ def detail_index(blocks, scripts):
                             "unexpected repeated section")
                     counts["repeated"] += 1
                 index[key] = q, event, condition, report
-    # WORLD27 independently preserves exact line-hashed ACCEPT controls for
-    # older handover scripts absent from the QUEST08-31 detail-report family.
-    world27_path = "STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-27-PET-HANDOVER-QUEST-BRANCHES-R1.json"
-    world27_blob = "0a058e859d08c2a3ee72933193e2983cdf7fec4e"
-    catalog_blob = "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2"
-    raw = (ROOT / REC / world27_path).read_bytes()
-    require(git_blob(raw) == world27_blob, "WORLD27 source report blob changed")
-    world27 = json.loads(raw)
-    require(world27["input_git_blobs"].get(
-        "research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json"
-    ) == catalog_blob, "WORLD27 catalogue binding changed")
-    for source in world27["source_scripts"]:
-        path = source["path"]
-        if path not in scripts:
-            continue
-        require(source["source_sha256"] == scripts[path], "WORLD27 source file SHA mismatch")
-        for branch in source["branches"]:
-            first = branch["scope_first_line"]
-            matches = [b for (p, _), b in blocks.items()
-                       if p == path and b["source_eventno_line"] == first]
-            require(len(matches) == 1, "WORLD27 branch has no unique catalogue section")
-            block = matches[0]
-            fields = branch["ordered_control_fields"]
-            values = {field["key"]: field["value"] for field in fields}
-            condition = branch["event_predicate_literal"]
-            require(branch["type_literal"] == block["raw_type"] == values.get("TYPE")
-                    and int(values["EventNo"]) == block["event_number"]
-                    and condition == values.get("EVENT")
-                    and sha256(condition.encode()).hexdigest() ==
-                        block["condition_expression_decoded_cp950_UTF8_sha256"],
-                    "WORLD27 branch/catalogue control mismatch")
-            commands = {}
-            for field in fields:
-                if field["key"] not in ("EventNo", "TYPE", "EVENT"):
-                    commands.setdefault(field["key"], []).append(field["value"])
-            derived_counts = {k: len(v) for k, v in commands.items()}
-            inventory_counts = {**derived_counts, "EventNo": 1, "TYPE": 1, "EVENT": 1}
-            require(all(inventory_counts.get(k) == v for k, v in block["source_operations"].items()),
-                    "WORLD27 catalogue operation subset mismatch: " + path + " line=" + str(first)
-                    + " derived=" + str(inventory_counts) + " catalogue=" + str(block["source_operations"]))
-            extra.update(k for k in inventory_counts if k not in block["source_operations"])
-            event = dict(type=branch["type_literal"], event_number=int(values["EventNo"]),
-                         condition_literal=condition,
-                         section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
-                         commands=commands)
-            key = (path, block["script_block_ordinal"])
-            if key in index:
+    if include_world27:
+        # WORLD27 independently preserves exact line-hashed ACCEPT controls for
+        # older handover scripts absent from the QUEST08-31 detail-report family.
+        world27_path = "STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-27-PET-HANDOVER-QUEST-BRANCHES-R1.json"
+        world27_blob = "0a058e859d08c2a3ee72933193e2983cdf7fec4e"
+        catalog_blob = "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2"
+        raw = (ROOT / REC / world27_path).read_bytes()
+        require(git_blob(raw) == world27_blob, "WORLD27 source report blob changed")
+        world27 = json.loads(raw)
+        require(world27["input_git_blobs"].get(
+            "research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json"
+        ) == catalog_blob, "WORLD27 catalogue binding changed")
+        for source in world27["source_scripts"]:
+            path = source["path"]
+            if path not in scripts:
                 continue
-            index[key] = ("WORLD27", event, condition, world27)
-            counts["WORLD27"] += 1
+            require(source["source_sha256"] == scripts[path], "WORLD27 source file SHA mismatch")
+            for branch in source["branches"]:
+                first = branch["scope_first_line"]
+                matches = [b for (p, _), b in blocks.items()
+                           if p == path and b["source_eventno_line"] == first]
+                require(len(matches) == 1, "WORLD27 branch has no unique catalogue section")
+                block = matches[0]
+                fields = branch["ordered_control_fields"]
+                values = {field["key"]: field["value"] for field in fields}
+                condition = branch["event_predicate_literal"]
+                require(branch["type_literal"] == block["raw_type"] == values.get("TYPE")
+                        and int(values["EventNo"]) == block["event_number"]
+                        and condition == values.get("EVENT")
+                        and sha256(condition.encode()).hexdigest() ==
+                            block["condition_expression_decoded_cp950_UTF8_sha256"],
+                        "WORLD27 branch/catalogue control mismatch")
+                commands = {}
+                for field in fields:
+                    if field["key"] not in ("EventNo", "TYPE", "EVENT"):
+                        commands.setdefault(field["key"], []).append(field["value"])
+                derived_counts = {k: len(v) for k, v in commands.items()}
+                inventory_counts = {**derived_counts, "EventNo": 1, "TYPE": 1, "EVENT": 1}
+                require(all(inventory_counts.get(k) == v for k, v in block["source_operations"].items()),
+                        "WORLD27 catalogue operation subset mismatch: " + path + " line=" + str(first)
+                        + " derived=" + str(inventory_counts) + " catalogue=" + str(block["source_operations"]))
+                extra.update(k for k in inventory_counts if k not in block["source_operations"])
+                event = dict(type=branch["type_literal"], event_number=int(values["EventNo"]),
+                             condition_literal=condition,
+                             section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                             commands=commands)
+                key = (path, block["script_block_ordinal"])
+                if key in index:
+                    continue
+                index[key] = ("WORLD27", event, condition, world27)
+                counts["WORLD27"] += 1
+    
     return index, dict(counts), dict(extra)
 
 
