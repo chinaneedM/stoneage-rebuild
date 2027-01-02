@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/quest-service-operand-crosswalk.yml'
       - 'tools/stoneage_quest_service_operand_crosswalk.py'
+      - 'tools/stoneage_quest_exchange_audit.py'
       - 'tools/stoneage_quest_delivery_service_evidence.py'
       - 'tests/test_stoneage_quest_service_operand_crosswalk.py'
       - 'research/recovered/STONEAGE-QUEST-DELIVERY-SERVICES-20270101.json'
