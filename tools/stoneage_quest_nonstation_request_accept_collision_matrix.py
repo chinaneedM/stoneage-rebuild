@@ -45,7 +45,12 @@ def report():
                     if candidate["path"] == opening["script"] else None,
                 request_condition_terms=len(request_terms),
                 accept_condition_terms=len(accept_terms),
-                exact_shared_condition_terms=[list(term) for term in sorted(request_terms & accept_terms)],
+                exact_shared_condition_terms=[list(term) for term in sorted(
+                    request_terms & accept_terms,
+                    key=lambda term: (term[0], term[1], term[2],
+                                      -1 if term[3] is None else term[3],
+                                      -1 if term[4] is None else term[4]),
+                )],
                 request_getitem_ids=sorted(request_getitem),
                 request_predicate_item_ids=sorted(request_predicate),
                 accept_getitem_ids=sorted(accept_getitem),
