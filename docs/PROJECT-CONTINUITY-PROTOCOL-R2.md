@@ -4,7 +4,7 @@ QUEST_STORY唯一活动模块；仅写入 chinaneedM/stoneage-rebuild main。PC�
 
 2027-01-02：241停点原脚本/参数交叉索引已验收，241组映射246条观察引用（区分历史offset/index）。27个未决ACCEPT已精确绑定原始段SHA、条件SHA及操作数；12个编号组唯一候选、15个编号碰撞组。碰撞矩阵含15开窗/26条逐开窗候选比较；7个不同编号组去重后28个笛卡尔候选，重复累计68。另核对27个ACCEPT及38条REQUEST候选的原任务家族文件SHA；27个开窗的家族分支连接已由专项CI完整通过，仅证明静态来源与CREATE引用。QUEST13/24与QUEST26/47出现物品引用交集，仅作候选线索，不证明配对、回复、服务返回、转移或完成；文字未提取时保留NULL。详情及精确来源见任务连续性记录。
 
-下一步专项验收当前HEAD的OR分支条件/标志读写矩阵、QUEST13/26物品原始行身份及互补REQUEST/ACCEPT结构报告；失败按原始来源修复。仅在独立来源/观测支持时调整候选，不能以同号、同路径或操作数重合认定配对。再查新的非冻结PC证据；不重复搜索已确认缺失handler的混合25载体。保护原件与存档，保留历史和回退；PET后续源码只作比较，不填假返回。
+下一步先验收当前HEAD的OR分支条件/标志读写矩阵、QUEST13/26物品原始行身份、互补REQUEST/ACCEPT结构，以及QUEST26同一保存GMSV的NPC_ExChangeManEventCheck与_NPC_SavePointCheck隔离原函数回放交叉表（报告：docs/continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md）。失败按原始来源修复。已区分精确载体函数行为与官方部署身份；不把隔离回放写成真实服务器、真实玩家存档或实机交付。验收后继续查27个未决开窗的直接回复/服务返回证据，并按工作包回到有独立来源的任务剧情批量复原；不能以同号、同路径或操作数重合认定配对。再查新的非冻结PC证据；不重复搜索已确认缺失handler的混合25载体。保护原件与存档，保留历史和回退；PET后续源码只作比较，不填假返回。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
