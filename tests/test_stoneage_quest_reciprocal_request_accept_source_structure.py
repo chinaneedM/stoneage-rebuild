@@ -85,6 +85,27 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
                 },
             ],
         )
+        parser = row["pinned_preserved_gmsv_condition_probe"]
+        self.assertEqual(parser["native_function"], "NPC_ExChangeManEventCheck")
+        self.assertEqual(parser["archive_sha256"],
+                         "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5")
+        self.assertEqual(parser["field30_masks_tested"], list(range(16)))
+        expected_matrix = []
+        for mask in range(16):
+            side_results = []
+            for indices in ([1, 2], [0, 3]):
+                group = next(
+                    (i for i, bit in enumerate(indices, 1) if mask & (1 << bit)),
+                    None,
+                )
+                side_results.append(
+                    [[2, group], [0, 12, 234], "return", True]
+                    if group is not None else [[-1, -1], None, "_rand", True]
+                )
+            expected_matrix.append(
+                {"field30_mask": mask, "side_a": side_results[0], "side_b": side_results[1]}
+            )
+        self.assertEqual(parser["matrix_rows"], expected_matrix)
         carrier = row["pinned_preserved_gmsv_field30_bitcheck"]
         self.assertEqual(
             carrier["carrier_sha256"],
