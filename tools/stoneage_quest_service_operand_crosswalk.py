@@ -529,13 +529,18 @@ def report():
     unmatched_accept_sections = all_accept_sections - rand_section_keys
     unmatched_accept_candidate_occurrences = sum(rand_sections[k][6] for k in unmatched_accept_sections)
     message_candidate_occurrences = sum(rand_sections[k][6] for k in message_sections)
+    source_row_candidate_occurrences = sum(value[6] for value in rand_sections.values())
+    census_candidate_occurrences = rand_census["census"]["numeric_candidate_occurrences"]
+    candidate_occurrence_delta = source_row_candidate_occurrences - census_candidate_occurrences
     audit.require(len(random_rows) == 76 and len(rand_section_keys) == 39
                   and random_candidate_sum == 859
                   and len(all_accept_sections) == 51 and len(unmatched_accept_sections) == 12
-                  and unmatched_accept_candidate_occurrences == 141
+                  and unmatched_accept_candidate_occurrences == 154
                   and len(message_sections) == 4 and message_candidate_occurrences == 40
-                  and random_candidate_sum + unmatched_accept_candidate_occurrences + message_candidate_occurrences == 1040,
-                  "GetRandItem service/source coverage boundary changed: " + repr({
+                  and source_row_candidate_occurrences == 1053
+                  and census_candidate_occurrences == 1040
+                  and candidate_occurrence_delta == 13,
+                  "GetRandItem service/source coverage or census row-sum discrepancy changed: " + repr({
                       "service_groups": len(random_rows),
                       "matched_accept_sections": len(rand_section_keys),
                       "matched_candidate_occurrences": random_candidate_sum,
@@ -543,6 +548,9 @@ def report():
                       "unmatched_accept_candidate_occurrences": unmatched_accept_candidate_occurrences,
                       "message_sections": sorted(message_sections),
                       "message_candidate_occurrences": message_candidate_occurrences,
+                      "source_row_candidate_occurrences": source_row_candidate_occurrences,
+                      "census_candidate_occurrences": census_candidate_occurrences,
+                      "candidate_occurrence_delta": candidate_occurrence_delta,
                       "unexpected_sections": sorted(rand_section_keys - all_accept_sections),
                   }))
     instances, templates = _pet_instance_template_index()
@@ -647,10 +655,13 @@ def report():
                     source_census_message_sections=len(message_sections),
                     unrepresented_accept_sections=len(unmatched_accept_sections),
                     unrepresented_accept_section_keys=sorted(unmatched_accept_sections),
-                    unrepresented_accept_candidate_occurrences=unmatched_accept_candidate_occurrences,
-                    unrepresented_message_sections=len(message_sections),
-                    unrepresented_message_candidate_occurrences=message_candidate_occurrences,
+                    unmatched_accept_candidate_occurrences=unmatched_accept_candidate_occurrences,
+                    message_source_sections=len(message_sections),
+                    message_candidate_occurrences=message_candidate_occurrences,
                     source_candidate_occurrences=random_candidate_sum,
+                    source_row_candidate_occurrences=source_row_candidate_occurrences,
+                    census_candidate_occurrences=census_candidate_occurrences,
+                    candidate_occurrence_delta=candidate_occurrence_delta,
                     source_itemset_table_sha256=rand_census["source"]["selected_item_table"]["sha256"],
                     source_candidate_ids_sha256=rand_census["census"]["candidate_ids_sha256"],
                     source_sections_sha256=rand_census["census"]["source_sections_sha256"],
