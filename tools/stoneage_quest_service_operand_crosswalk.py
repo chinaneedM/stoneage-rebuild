@@ -523,10 +523,17 @@ def report():
         row["itemset_source_table_sha256"] = rand_census["source"]["selected_item_table"]["sha256"]
         row["itemset_source_section_candidate_occurrences"] = source[6]
         rand_section_keys.add((row["script"], row["ordinal"]))
-    audit.require(len([r for r in rows if r["service"] == "random_item"]) == 76
-                  and len(rand_section_keys) == 51
-                  and sum(rand_sections[k][6] for k in rand_section_keys) == 1000,
-                  "GetRandItem service-group/source-section join changed")
+    random_rows = [r for r in rows if r["service"] == "random_item"]
+    random_candidate_sum = sum(rand_sections[k][6] for k in rand_section_keys)
+    audit.require(len(random_rows) == 76 and len(rand_section_keys) == 51
+                  and random_candidate_sum == 1000,
+                  "GetRandItem service-group/source-section join changed: " + repr({
+                      "service_groups": len(random_rows),
+                      "unique_sections": len(rand_section_keys),
+                      "candidate_occurrences": random_candidate_sum,
+                      "missing_sections": sorted(set(rand_sections) - rand_section_keys),
+                      "unexpected_sections": sorted(rand_section_keys - set(rand_sections)),
+                  }))
     instances, templates = _pet_instance_template_index()
     for row in rows:
         if row["service"] != "add_pet":
