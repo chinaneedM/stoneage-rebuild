@@ -106,14 +106,23 @@ def report():
         ]
         source_block = source_blocks[key]
         condition_record = condition_details.get(key)
-        require(condition_record is not None and condition_record[0] is not None
-                and sha256(condition_record[1].encode()).hexdigest() == source["condition"],
-                "ACCEPT condition expression does not bind to the exact source section")
-        accept_condition_groups = request_index._terms(condition_record[1])
-        require(len(accept_condition_groups) == len(source["group_sizes"])
-                and all(len(group) == size for group, size in
-                        zip(accept_condition_groups, source["group_sizes"], strict=True)),
-                "ACCEPT condition group shape mismatch")
+        require(source_block["condition_expression_decoded_cp950_UTF8_sha256"] == source["condition"],
+                "ACCEPT condition digest does not bind to the exact source section")
+        if condition_record is not None and condition_record[0] is not None:
+            require(sha256(condition_record[1].encode()).hexdigest() == source["condition"],
+                    "extracted ACCEPT condition does not bind to the exact source section")
+            accept_condition_groups = request_index._terms(condition_record[1])
+            require(len(accept_condition_groups) == len(source["group_sizes"])
+                    and all(len(group) == size for group, size in
+                            zip(accept_condition_groups, source["group_sizes"], strict=True)),
+                    "ACCEPT condition group shape mismatch")
+            accept_condition_source_status = "extracted_and_hash_bound"
+        else:
+            # The ACCEPT index retains source syntax shape and condition digest,
+            # but its prior literal-condition ledger does not cover every section.
+            # Preserve that gap; never synthesize the missing expression.
+            accept_condition_groups = None
+            accept_condition_source_status = "literal_not_in_prior_condition_ledger"
         rows.append(dict(
             opening_index=opening["index"], number=opening["number"],
             script=key[0], ordinal=key[1], group=group,
@@ -121,6 +130,7 @@ def report():
             section_sha256=source["section"], condition_sha256=source["condition"],
             syntax=source["syntax"], group_sizes=source["group_sizes"],
             accept_condition_groups=accept_condition_groups,
+            accept_condition_source_status=accept_condition_source_status,
             accept_item_refs=source_block["item_numeric_refs"],
             accept_end_flags=source_block["end_set_flags"],
             accept_operations=source_block["source_operations"],
