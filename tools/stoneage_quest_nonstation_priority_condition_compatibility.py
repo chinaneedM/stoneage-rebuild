@@ -55,44 +55,48 @@ def _solve(request_expression, accept_expression, request_get):
             request_items_yes, request_items_no = set(), set()
             accept_items_yes, accept_items_no = set(), set()
             conflict = False
-            for field, op, value in request_terms + accept_terms:
-                if field == "LV":
-                    if op == ">":
-                        lv_min = max(lv_min, value + 1)
-                    elif op == "<":
-                        lv_max = min(lv_max, value - 1)
-                    elif op == "=":
-                        if lv_eq is not None and lv_eq != value:
+            def apply(terms, role):
+                nonlocal lv_min, lv_max, lv_eq, sp_eq, conflict
+                for field, op, value in terms:
+                    if field == "LV":
+                        if op == ">":
+                            lv_min = max(lv_min, value + 1)
+                        elif op == "<":
+                            lv_max = min(lv_max, value - 1)
+                        elif op == "=":
+                            if lv_eq is not None and lv_eq != value:
+                                conflict = True
+                            lv_eq = value
+                        else:
+                            lv_not.add(value)
+                    elif field == "SP":
+                        if op == "=":
+                            if sp_eq is not None and sp_eq != value:
+                                conflict = True
+                            sp_eq = value
+                        elif op == "!=":
+                            sp_not.add(value)
+                        else:
                             conflict = True
-                        lv_eq = value
-                    else:
-                        lv_not.add(value)
-                elif field == "SP":
-                    if op == "=":
-                        if sp_eq is not None and sp_eq != value:
+                    elif field in ("ENDEV", "NOWEV"):
+                        if op == "=":
+                            flags[field]["yes"].add(value)
+                        elif op == "!=":
+                            flags[field]["no"].add(value)
+                        else:
                             conflict = True
-                        sp_eq = value
-                    elif op == "!=":
-                        sp_not.add(value)
-                    else:
-                        conflict = True
-                elif field in ("ENDEV", "NOWEV"):
-                    if op == "=":
-                        flags[field]["yes"].add(value)
-                    elif op == "!=":
-                        flags[field]["no"].add(value)
-                    else:
-                        conflict = True
-                elif field == "ITEM":
-                    yes, no = ((request_items_yes, request_items_no)
-                               if (field, op, value) in request_terms else
-                               (accept_items_yes, accept_items_no))
-                    if op == "=":
-                        yes.add(value)
-                    elif op == "!=":
-                        no.add(value)
-                    else:
-                        conflict = True
+                    elif field == "ITEM":
+                        yes, no = ((request_items_yes, request_items_no)
+                                   if role == "request" else
+                                   (accept_items_yes, accept_items_no))
+                        if op == "=":
+                            yes.add(value)
+                        elif op == "!=":
+                            no.add(value)
+                        else:
+                            conflict = True
+            apply(request_terms, "request")
+            apply(accept_terms, "accept")
             if conflict:
                 continue
             if lv_eq is not None:
