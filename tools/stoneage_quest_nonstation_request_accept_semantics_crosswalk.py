@@ -155,6 +155,7 @@ def report():
                 request_candidates=[
                     dict(
                         path=candidate["path"], ordinal=candidate["ordinal"],
+                        source_file_sha256=candidate["script_sha256"],
                         section_sha256=candidate["section_sha256"],
                         condition_sha256=candidate["condition_sha256"],
                         conditions=candidate["conditions"], item_refs=candidate["item_refs"],
