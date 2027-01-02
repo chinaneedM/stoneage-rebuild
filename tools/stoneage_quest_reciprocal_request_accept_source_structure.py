@@ -210,11 +210,12 @@ def _sp_bit_crosswalk(q26):
         ),
         controlled_fixture_rows=rows,
         limits=dict(
-            field30_is_original_deployment_savepoint_mask_proven=False,
-            fixed_descendant_semantics_same_as_mixed25_server_proven=False,
+            official_early_release_deployment_identity_authenticated=False,
+            same_archive_actual_server_deployment_authenticated=False,
             pinned_GMSV_live_server_started=False,
-            real_player_birth_observed=False, live_flag_reads_verified=False,
-            original_client_or_server_execution_observed=False,
+            real_player_birth_observed=False, actual_player_save_observed=False,
+            live_flag_reads_verified=False,
+            original_client_or_server_process_started=False,
             gameplay_verified=False,
         ),
     )
