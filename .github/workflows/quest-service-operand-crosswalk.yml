@@ -9,6 +9,8 @@ on:
       - 'tools/stoneage_quest_request_accept_index.py'
       - 'tools/stoneage_quest_delivery_service_evidence.py'
       - 'tests/test_stoneage_quest_service_operand_crosswalk.py'
+      - 'tools/stoneage_quest_service_observation_multiplicity.py'
+      - 'tests/test_stoneage_quest_service_observation_multiplicity.py'
       - 'research/recovered/STONEAGE-QUEST-DELIVERY-SERVICES-20270101.json'
   pull_request:
     branches: [main]
@@ -37,3 +39,5 @@ jobs:
         run: python -m pip install Pillow==12.3.0 libarchive-c==5.3 rarfile==4.2 capstone==5.0.6 unicorn==2.1.4
       - name: Verify exact 241 source-section and operand bindings
         run: python -m unittest tests.test_stoneage_quest_service_operand_crosswalk
+      - name: Verify 241-stop observation multiplicity and source provenance
+        run: python -m unittest tests.test_stoneage_quest_service_observation_multiplicity -v
