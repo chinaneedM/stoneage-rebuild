@@ -447,3 +447,16 @@ quest-service-crosswalk-36381ff22d602544b56d201c40e3d0677d32cc07（55,669 B）�
 - observation-multiplicity.json：241组观察引用与多重性，收据SHA-256 6329f353b86004d530c543ab21d38e05140da81920f761ac240b746f79a9e3de。
 
 本阶段状态为 SOURCE/OBSERVATION_INDEX_ACCEPTED，不是GAMEPLAY_VERIFIED。没有启动服务端/客户端、没有读取或写入玩家存档，也没有证明任何任务完成。后续公共源码比较继续按其来源版本隔离。下一工作包按协议转向独立原任务家族的共用条件/动作语法批量复核；大陆1.82官方同版GMSV仍未认证。
+
+## 2027-01-03｜全量条件与动作语法盘点
+
+接续241组服务停点原脚本/操作数交叉索引，固定同一原目录Git Blob `52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2` 与保存载体SHA `d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5`，对295份脚本、1,349个事件段建立只读语法盘点。事件类型为REQUEST 81、ACCEPT 494、MESSAGE 769、CLEAN 5。
+
+条件表达式：支持AND 509、单原子225、OR 245、未支持4、缺少细节366。条件来源索引923段、细节来源1,039段；来源族绑定为1,228匹配、118仅细节、2仅条件、1处条件覆盖差异。识别字段ITEM/LV/ENDEV/NOWEV/SP/PET，比较符仅确认`=`、`!=`、`<`、`>`；解析器不求值。
+
+动作目录：DelItem 442、GetItem 420、GetStone 99、EndSetFlg 76、DelPet 55、GetRandItem 50、GetPet 25、NpcWarp 56，共1,223次。798组操作数形状已提取；109组有动作细节但未提取到操作数，316组缺少动作细节来源。另有Charm 5、CleanFlg 2、DelStone 1、NotDel 12项补充命令。
+
+下一步优先处理14个尚未纳入十组高优先级原条件核验的目标索引7、9、12、15、31、36、37、38、39、40、51、52、55、58；以64条REQUEST/ACCEPT候选关系、原条件/动作、脚本SHA、事件号及NPC CREATE绑定为交叉约束。4个未支持条件、366个缺条件细节段及425组动作细节/操作数缺口均保持OPEN。
+
+机器工具：`tools/stoneage_quest_condition_action_grammar_inventory.py`；测试：`tests/test_stoneage_quest_condition_action_grammar_inventory.py`。专项CI覆盖241组服务索引、2753首次发放源证、RandItem/WarpNpc语义边界、1,349段语法盘点与有界汇总。所有证据均为静态来源/语法，不证明NPC派发、服务返回、玩家写入、存档读写或任务完成。冻结模块和战斗门禁不变。
+

@@ -1,14 +1,14 @@
-QUEST_STORY唯一活动模块；主仓唯一写者，仅PC端游。NPC/PET/地图/装备冻结；发宠暂缓、战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
+QUEST_STORY唯一活动模块；主仓唯一写者，仅PC端。NPC/PET/地图/装备冻结，发宠暂缓，战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
 
-[任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)保存已验路线、服务停点及OPEN证据；[241组服务停点原脚本/操作数交叉索引](continuity/STONEAGE-QUEST-SERVICE-OPERAND-CROSSWALK-20270101.md)已通过精确HEAD专项CI，范围仅SOURCE/OBSERVATION_INDEX_ACCEPTED。
+[任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)；[241组服务停点索引](continuity/STONEAGE-QUEST-SERVICE-OPERAND-CROSSWALK-20270101.md)；[条件/动作语法盘点](continuity/STONEAGE-QUEST-CONDITION-ACTION-GRAMMAR-INVENTORY-20270103.md)；[2012/2026公开GMSV比较](continuity/STONEAGE-QUEST-2012-GMSV-SOURCE-CROSSCHECK-20270103.md)。
 
-[2012公开GMSV源码交叉核对](continuity/STONEAGE-QUEST-2012-GMSV-SOURCE-CROSSCHECK-20270103.md)与2026多版本兼容源码比较已记录；均不认证大陆1.82同版部署，原始1.82 GMSV仍OPEN。
+2027-01-03专项：241组历史服务停点已精确回连原脚本/操作数（78队伍检查、76随机物品、70 WarpNpc、17发宠）；仅SOURCE/OBSERVATION_INDEX_ACCEPTED，服务返回/任务完成均0。GetRandItem原始候选1,053与普查1,040差13，OPEN。
 
-2027-01-03专项复核：241/241组历史服务停点精确回连原脚本与操作数，覆盖78队伍检查、76随机物品、70 WarpNpc、17发宠；另补O70 23段、Hougyoku 1段及32脚本77个原始源段数值回执。观察多重性为241组/246条引用（236单观察、5双观察），重复source与trace均为0。GetRandItem候选原始行计数1,053与既有普查汇总1,040差13，保留OPEN，不擅自归因。服务返回、目的地、玩家写入、任务完成均为0。详见241组交叉索引与连续性记录。
+全量语法盘点：295脚本、1,349事件段；条件支持AND509/原子225/OR245，未支持4、缺细节366；动作1,223次，提取798组、缺操作数/细节425组。只作静态语法，不求值、不证明交付。
 
-2027-01-02专项精确复核：295/295脚本文件、1,349/1,349事件段/条件SHA匹配；EndSetFlg 76段、79操作数，含14个EventNo=-1、4个跨号及2个双目标段。唯一REQUEST写旗标为marju01 EventNo38→37。完整混合25 GMSV（1,897,867 B）及COFF符号表已验证；14份优先NPC脚本长度、CRC32、SHA-256逐项匹配。隔离Unicorn旗标helper探针及5个零返回调用点复验通过。混合25为社区保存载体，不等于官方大陆1.82部署认证。
+下一工作包核对14个待续REQUEST/ACCEPT目标：7、9、12、15、31、36、37、38、39、40、51、52、55、58；连同NPC CREATE绑定、物品/旗标顺序及条件动作来源。1.82原始GMSV仍未认证；2012/2026源码与mixed25均不替代官方部署证据。
 
-直接回复、服务返回、任务完成的历史证明仍为0；未启动完整服务端/客户端、未加载玩家存档、未验证真实持久化。下一工作包按协议推进独立任务家族的共享条件/动作语法、NPC绑定与状态读回；非阻塞的大陆1.82原件认证缺口继续OPEN。保护原件、存档与回退；PET继续冻结。
+直接回复、服务返回、任务完成证明仍为0；未启动完整客户端/服务端，未读写玩家存档，未验证持久化。保护原件、存档与回退；PET继续冻结。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
