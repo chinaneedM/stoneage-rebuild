@@ -55,6 +55,20 @@ class SourceObserverExactByteFlagWriteCensusTests(unittest.TestCase):
         self.assertEqual(summary["priority_accept_nowev_predicates"], 8)
         self.assertEqual(summary["priority_accept_endev_predicates"], 2)
 
+    def test_eventno_minus_one_and_cross_event_flag_write_classes(self):
+        classes = self.doc["flag_write_semantic_classes"]
+        self.assertEqual(classes["summary"], {
+            "total_blocks": 76, "total_numeric_operands": 79,
+            "eventno_minus_one_blocks": 14, "eventno_minus_one_operands": 15,
+            "positive_event_blocks": 62, "positive_event_operands": 64,
+            "same_number_operands": 58, "cross_number_operands": 21,
+            "positive_cross_only_blocks": 4, "positive_mixed_blocks": 2,
+        })
+        self.assertEqual(len(classes["event_number_minus_one"]), 14)
+        self.assertEqual(len(classes["positive_cross_only"]), 4)
+        self.assertEqual(len(classes["positive_mixed"]), 2)
+        self.assertFalse(classes["fixed_descendant_comparison"]["mixed25_deployment_semantics_proven"])
+
     def test_no_native_dispatch_or_runtime_promotion(self):
         limits = self.doc["limits"]
         self.assertFalse(limits["mixed25_native_request_dispatch_proven"])
