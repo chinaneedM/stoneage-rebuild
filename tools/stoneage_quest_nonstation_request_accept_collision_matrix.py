@@ -61,10 +61,10 @@ def report():
             request_flags = set(candidate["end_flags"])
             accept_flags = set(opening["accept_end_flags"])
             request_flag_tests = {
-                term[1] for term in request_terms if term[0] in ("ENDEV", "NOWEV")
+                term[2] for term in request_terms if term[0] in ("ENDEV", "NOWEV")
             }
             accept_flag_tests = {
-                term[1] for term in accept_terms if term[0] in ("ENDEV", "NOWEV")
+                term[2] for term in accept_terms if term[0] in ("ENDEV", "NOWEV")
             }
             rows.append(dict(
                 opening_index=opening["opening_index"],
