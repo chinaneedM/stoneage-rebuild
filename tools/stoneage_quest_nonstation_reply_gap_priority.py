@@ -74,7 +74,7 @@ PREDICATE_TARGETS = {
              family_blob=INTEGRATION112_BLOB,
              candidate_source="STONEAGE-QUEST-REQUEST-COLLECTIONS-20261226.json",
              candidate_blob="252243245f39e07a74147cf7f4c25893dc1d11d5",
-             positions=[["observations", "13", "matrix", 14]],
+             positions=[["observations", "13", "matrix", "14"]],
              ignored_fields=["level"]),
     58: dict(script="sainasu/event/genou_1", ordinal=0,
              condition="LV>0&ENDEV=41&ENDEV=4&ITEM=2736&NOWEV=42",
@@ -225,7 +225,7 @@ def _predicate_equivalent_controlled_replays(base, crosswalk):
             samples[key] = sample
         for position in pin["positions"]:
             sample = samples.get((pin["script"], tuple(position)))
-            require(sample is not None, "pinned controlled reply source position is absent")
+            require(sample is not None, "pinned controlled reply source position is absent for opening " + str(index) + ": " + repr(position))
             sample_path, module, source_position, before, field30, observation, label = sample
             require(observation.get("stop") == "return" and observation.get("replies"),
                     "predicate candidate is not a returned controlled response")
