@@ -28,6 +28,11 @@ def report():
             request_candidates.setdefault(row["event_number"], []).append(row)
     cat = frozen_catalogue()
     script_shas = {row["path"]: row["original_sha256"] for row in cat["source_scripts"]}
+    source_blocks = {
+        (row["script_path"], row["script_block_ordinal"]): row
+        for row in cat["source_event_blocks"]
+    }
+    condition_details = request_index._conditions(source_blocks, script_shas)
     owners = {}
     for row in cat["source_creation_references"]:
         owners.setdefault(row["original_script_path"], []).append(row)
@@ -92,12 +97,26 @@ def report():
         require(row_owners and all(row["original_script_sha"] == script_shas[key[0]]
                                    for row in row_owners),
                 "NPC CREATE references do not bind the same source script")
+        source_block = source_blocks[key]
+        condition_record = condition_details.get(key)
+        require(condition_record is not None and condition_record[0] is not None
+                and sha256(condition_record[1].encode()).hexdigest() == source["condition"],
+                "ACCEPT condition expression does not bind to the exact source section")
+        accept_condition_groups = request_index._terms(condition_record[1])
+        require(len(accept_condition_groups) == len(source["group_sizes"])
+                and all(len(group) == size for group, size in
+                        zip(accept_condition_groups, source["group_sizes"], strict=True)),
+                "ACCEPT condition group shape mismatch")
         rows.append(dict(
             opening_index=opening["index"], number=opening["number"],
             script=key[0], ordinal=key[1], group=group,
             source_file_sha256=script_shas[key[0]],
             section_sha256=source["section"], condition_sha256=source["condition"],
             syntax=source["syntax"], group_sizes=source["group_sizes"],
+            accept_condition_groups=accept_condition_groups,
+            accept_item_refs=source_block["item_numeric_refs"],
+            accept_end_flags=source_block["end_set_flags"],
+            accept_operations=source_block["source_operations"],
             accept_classification=source["classification"],
             declared_debit=source["declared_debit"],
             numeric_debit=source["numeric_debit"],
