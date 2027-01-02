@@ -94,6 +94,26 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
             self.assertFalse(row["service_return_observed"])
             self.assertFalse(row["task_completion_proven"])
 
+    def test_flag_read_write_unknowns_are_not_counted_as_nonmatches(self):
+        self.assertEqual(
+            self.doc["summary"]["request_writes_accept_reads_unavailable"],
+            sum(row["request_writes_accept_reads"] is None for row in self.rows),
+        )
+        self.assertEqual(
+            self.doc["summary"]["accept_writes_request_reads_unavailable"],
+            sum(row["accept_writes_request_reads"] is None for row in self.rows),
+        )
+        self.assertEqual(
+            self.doc["summary"]["request_writes_matching_accept_read_flags"],
+            sum(bool(row["request_writes_accept_reads"])
+                for row in self.rows if row["request_writes_accept_reads"] is not None),
+        )
+        self.assertEqual(
+            self.doc["summary"]["accept_writes_matching_request_read_flags"],
+            sum(bool(row["accept_writes_request_reads"])
+                for row in self.rows if row["accept_writes_request_reads"] is not None),
+        )
+
     def test_same_script_and_shared_metadata_are_not_runtime_proof(self):
         self.assertGreater(self.doc["summary"]["same_script_pairs"], 0)
         self.assertGreaterEqual(self.doc["summary"]["pairs_with_unavailable_condition_text"], 0)
