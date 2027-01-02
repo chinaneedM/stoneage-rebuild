@@ -44,7 +44,7 @@ def report():
     blocks = {(b["script_path"], b["script_block_ordinal"]): b
               for b in cat["source_event_blocks"]}
     scripts = {r["path"]: r["original_sha256"] for r in cat["source_scripts"]}
-    details, coverage, extra = audit.detail_index(blocks, scripts)
+    details, coverage, extra = audit.detail_index(blocks, scripts, include_world27=True)
     evidence = delivery.report()
     rows = []
     seen = set()
