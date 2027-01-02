@@ -35,6 +35,26 @@ def report():
                 else "accept_literal_not_extracted" if accept_groups is None
                 else "request_literal_not_extracted"
             )
+            condition_group_comparisons = None
+            if condition_comparison_status == "both_literal_extracted":
+                condition_group_comparisons = []
+                for request_group_index, request_group in enumerate(request_groups, 1):
+                    request_group_terms = {tuple(term) for term in request_group}
+                    for accept_group_index, accept_group in enumerate(accept_groups, 1):
+                        accept_group_terms = {tuple(term) for term in accept_group}
+                        shared = sorted(
+                            request_group_terms & accept_group_terms,
+                            key=lambda term: (term[0], term[1], term[2],
+                                              -1 if term[3] is None else term[3],
+                                              -1 if term[4] is None else term[4]),
+                        )
+                        condition_group_comparisons.append(dict(
+                            request_group=request_group_index,
+                            accept_group=accept_group_index,
+                            request_distinct_terms=len(request_group_terms),
+                            accept_distinct_terms=len(accept_group_terms),
+                            shared_terms=[list(term) for term in shared],
+                        ))
             request_getitem = set(candidate["item_refs"].get("GetItem", []))
             request_delitem = set(candidate["item_refs"].get("DelItem", []))
             request_predicate = set(candidate["item_refs"].get("predicate_ITEM", []))
@@ -67,6 +87,9 @@ def report():
                 ordinal_delta=opening["ordinal"] - candidate["ordinal"]
                     if candidate["path"] == opening["script"] else None,
                 condition_comparison_status=condition_comparison_status,
+                request_condition_group_count=len(request_groups) if request_groups is not None else None,
+                accept_condition_group_count=len(accept_groups) if accept_groups is not None else None,
+                condition_group_comparisons=condition_group_comparisons,
                 distinct_request_condition_terms=len(request_terms) if request_groups is not None else None,
                 distinct_accept_condition_terms=len(accept_terms) if accept_groups is not None else None,
                 request_condition_term_occurrences=(
