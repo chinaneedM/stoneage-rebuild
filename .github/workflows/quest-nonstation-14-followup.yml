@@ -1,0 +1,39 @@
+name: Verify 14 nonstation REQUEST ACCEPT candidates and NPC CREATE bindings
+
+on:
+  push:
+    paths:
+      - "tools/stoneage_quest_nonstation_14_target_followup.py"
+      - "tools/stoneage_quest_condition_action_grammar_inventory.py"
+      - "tests/test_stoneage_quest_nonstation_14_target_followup.py"
+      - "research/recovered/STONEAGE-QUEST*.json"
+      - ".github/workflows/quest-nonstation-14-followup.yml"
+  pull_request:
+    paths:
+      - "tools/stoneage_quest_nonstation_14_target_followup.py"
+      - "tools/stoneage_quest_condition_action_grammar_inventory.py"
+      - "tests/test_stoneage_quest_nonstation_14_target_followup.py"
+      - "research/recovered/STONEAGE-QUEST*.json"
+      - ".github/workflows/quest-nonstation-14-followup.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-followup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned static-audit dependencies
+        run: python -m pip install --quiet Pillow==12.3.0 rarfile==4.2
+      - name: Verify 14 target REQUEST ACCEPT candidate and CREATE binding matrix
+        run: python -m unittest tests.test_stoneage_quest_nonstation_14_target_followup
+      - name: Emit bounded candidate relation census
+        run: python -m tools.stoneage_quest_nonstation_14_target_followup

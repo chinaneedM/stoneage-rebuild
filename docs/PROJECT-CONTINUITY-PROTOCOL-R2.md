@@ -1,12 +1,12 @@
 QUEST_STORY唯一活动模块；主仓唯一写者，仅PC端。NPC/PET/地图/装备冻结，发宠暂缓，战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
 
-[任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)；[241组服务停点索引](continuity/STONEAGE-QUEST-SERVICE-OPERAND-CROSSWALK-20270101.md)；[条件/动作语法盘点](continuity/STONEAGE-QUEST-CONDITION-ACTION-GRAMMAR-INVENTORY-20270103.md)；[2012/2026公开GMSV比较](continuity/STONEAGE-QUEST-2012-GMSV-SOURCE-CROSSCHECK-20270103.md)。
+[任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)；[241组服务停点索引](continuity/STONEAGE-QUEST-SERVICE-OPERAND-CROSSWALK-20270101.md)；[条件/动作语法盘点](continuity/STONEAGE-QUEST-CONDITION-ACTION-GRAMMAR-INVENTORY-20270103.md)；[14目标REQUEST/ACCEPT与NPC CREATE绑定](continuity/STONEAGE-QUEST-NONSTATION-14-TARGET-REQUEST-ACCEPT-FOLLOWUP-20270103.md)；[2012/2026公开GMSV比较](continuity/STONEAGE-QUEST-2012-GMSV-SOURCE-CROSSCHECK-20270103.md)。
 
-2027-01-03专项：241组历史服务停点已精确回连原脚本/操作数（78队伍检查、76随机物品、70 WarpNpc、17发宠）；仅SOURCE/OBSERVATION_INDEX_ACCEPTED，服务返回/任务完成均0。GetRandItem原始候选1,053与普查1,040差13，OPEN。
+2027-01-03专项：241组历史服务停点已精确回连原脚本/操作数（78队伍检查、76随机物品、70 WarpNpc、17发宠）；仅SOURCE/OBSERVATION_INDEX_ACCEPTED，服务返回/任务完成均0。GetRandItem候选原始行1,053与普查1,040差13，OPEN。
 
-全量语法盘点：295脚本、1,349事件段；条件支持AND509/原子225/OR245，未支持4、缺细节366；动作1,223次，提取798组、缺操作数/细节425组。只作静态语法，不求值、不证明交付。
+全量语法：295脚本、1,349事件段；条件支持AND509/原子225/OR245，未支持4、缺细节366；动作1,223次，提取798组、缺操作数/细节425组。14个剩余目标已形成30条REQUEST/ACCEPT候选边，关联16份REQUEST脚本、12份ACCEPT脚本；30条均有PARTIAL NPC CREATE绑定，来源origin仍UNRESOLVED。候选关系不等于派发。
 
-下一工作包核对14个待续REQUEST/ACCEPT目标：7、9、12、15、31、36、37、38、39、40、51、52、55、58；连同NPC CREATE绑定、物品/旗标顺序及条件动作来源。1.82原始GMSV仍未认证；2012/2026源码与mixed25均不替代官方部署证据。
+下一工作包：核对14目标的原条件/动作字节、物品/旗标顺序与7条EventNo=-1候选；处理4个未支持条件token、366个缺条件细节段及425组动作细节/操作数缺口。1.82原始GMSV仍未认证；2012/2026源码与mixed25不替代官方部署证据。
 
 直接回复、服务返回、任务完成证明仍为0；未启动完整客户端/服务端，未读写玩家存档，未验证持久化。保护原件、存档与回退；PET继续冻结。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->

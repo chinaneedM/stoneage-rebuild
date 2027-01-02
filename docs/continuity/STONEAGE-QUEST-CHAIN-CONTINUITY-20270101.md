@@ -460,3 +460,15 @@ quest-service-crosswalk-36381ff22d602544b56d201c40e3d0677d32cc07（55,669 B）�
 
 机器工具：`tools/stoneage_quest_condition_action_grammar_inventory.py`；测试：`tests/test_stoneage_quest_condition_action_grammar_inventory.py`。专项CI覆盖241组服务索引、2753首次发放源证、RandItem/WarpNpc语义边界、1,349段语法盘点与有界汇总。所有证据均为静态来源/语法，不证明NPC派发、服务返回、玩家写入、存档读写或任务完成。冻结模块和战斗门禁不变。
 
+## 2027-01-03｜14个剩余非驻点 REQUEST/ACCEPT 候选目标
+
+从23个待接续目标中排除已纳入十组高优先级原条件核验的目标，剩余14个索引为7、9、12、15、31、36、37、38、39、40、51、52、55、58。候选关系报告给出30条边、16份REQUEST脚本、12份ACCEPT脚本；NPC绑定报告对这30条边均给出静态CREATE源引用。
+
+30条候选关系分类：同脚本同EventNo 10、跨脚本同EventNo 12、REQUEST EventNo=-1 7、其他1；8条边有物品数字引用交集。不得由同号、同脚本或物品数字交集选出唯一任务链。
+
+NPC CREATE：30/30条边均有CREATE文件/段SHA、楼层字段与坐标字段；均为PARTIAL_BINDING，origin_class仍UNRESOLVED。12个不同目标CREATE身份、16个REQUEST CREATE身份；11条关系边指向同一CREATE身份，12条同楼层、18条不同楼层、11条同出生坐标。目标39/40指向同一ACCEPT脚本段和同一CREATE身份，但保留两个目标索引。
+
+接续文件：[14目标REQUEST/ACCEPT与NPC CREATE绑定](STONEAGE-QUEST-NONSTATION-14-TARGET-REQUEST-ACCEPT-FOLLOWUP-20270103.md)。机器工具：`tools/stoneage_quest_nonstation_14_target_followup.py`；测试：`tests/test_stoneage_quest_nonstation_14_target_followup.py`。
+
+边界：这些关系是来源候选，不证明NPC派发、实际对话、玩家交付、服务返回、物品转移、存档读写或任务完成。下一步逐项核对14目标原条件与动作操作数，尤其保留7条EventNo=-1候选，不推断派发顺序。4个未支持条件token、366个缺条件细节段及425组动作细节/操作数缺口继续OPEN。
+
