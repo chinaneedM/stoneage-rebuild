@@ -32,6 +32,16 @@ def _action_operands(q, event, name):
         return [str(cmd["item_id"]) + (f"*{cmd['explicit_quantity']}"
                 if cmd.get("explicit_quantity") is not None else "")
                 for cmd in event["commands"] if cmd["name"] == name]
+    if q == "09":
+        if name in ("GetRandItem", "EndSetFlg"):
+            rows = [row for row in event.get("extra_controls", [])
+                    if row.get("name") == name]
+            if not rows:
+                return []
+            values = [value for row in rows for value in row.get("values_in_source_order", [])]
+            return [__import__("json").dumps(values, separators=(",", ":"))]
+        return [cmd["raw_operand"] for cmd in event.get("commands", [])
+                if cmd["name"] == name]
     if q == "11":
         return [cmd["raw_operand"] for cmd in event["commands"] if cmd["name"] == name]
     if q == "WORLD09":
