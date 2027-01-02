@@ -343,3 +343,5 @@ REQUEST侧唯一EndSetFlg写入为extra/event/marju01的EventNo38、EndSetFlg37�
 
 机器记录已扩展于 STONEAGE-QUEST-SOURCE-OBSERVER-EXACT-BYTE-AND-FLAG-WRITE-CENSUS-20270102.json；工具/测试增加EventNo=-1、跨号及多目标写入回归。
 
+2027-01-02最终CI复验：来源专项HEAD `ef5c59132573d2a9b4afcd08438c6a2050b48364` 的 source inventory run `53307679708`、R2治理run `53307679688` 均 completed/success。来源专项24/24步骤成功，包含精确字节重建、旗标分类、Seimu 32→33→34 ENDEV链及受控回复交叉表。过程中发现Seimu复核器漏载其固定ITEM_NAMES来源导致NameError，已补充精确Git blob读取/验证并由本轮CI重新通过；该修复只补齐验证器依赖，不改变源数据或研究结论。
+
