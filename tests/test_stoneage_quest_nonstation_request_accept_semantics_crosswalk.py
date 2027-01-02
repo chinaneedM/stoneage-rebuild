@@ -105,13 +105,19 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
     def test_all_accept_condition_groups_and_operations_bind_to_original_source(self):
         for row in self.rows.values():
             groups = row["accept_condition_groups"]
-            self.assertEqual(len(groups), len(row["group_sizes"]))
-            self.assertEqual([len(group) for group in groups], row["group_sizes"])
+            if groups is None:
+                self.assertEqual(row["accept_condition_source_status"],
+                                 "literal_not_in_prior_condition_ledger")
+            else:
+                self.assertEqual(row["accept_condition_source_status"],
+                                 "extracted_and_hash_bound")
+                self.assertEqual(len(groups), len(row["group_sizes"]))
+                self.assertEqual([len(group) for group in groups], row["group_sizes"])
             self.assertIsInstance(row["accept_item_refs"], dict)
             self.assertIsInstance(row["accept_end_flags"], list)
             self.assertIsInstance(row["accept_operations"], dict)
             selected = row["request_pair"]["selected_accept_condition"]
-            if selected is not None:
+            if selected is not None and groups is not None:
                 self.assertEqual(selected, groups[row["group"] - 1])
             self.assertEqual(row["direct_reply_witnesses"], 0)
             self.assertFalse(row["task_completion_proven"])
