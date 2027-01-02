@@ -50,6 +50,52 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
         self.assertFalse(row["endsetflg_endev_runtime_semantic_equivalence_verified"])
         self.assertFalse(row["runtime_sequence_observed"])
 
+    def test_SP_groups_crosswalk_to_fixed_descendant_savepoint_bit_semantics_only(self):
+        row = self.doc["sp_bit_crosswalk"]
+        fixed = row["fixed_descendant_semantics"]
+        self.assertEqual(fixed["SP_equal"], "save-point bit N is present")
+        self.assertEqual(fixed["SP_not_equal"], "save-point bit N is absent")
+        self.assertEqual(
+            row["quest26_source_bit_groups"],
+            {
+                "event02_1_request_SP": [1, 2],
+                "event02_2_request_SP": [0, 3],
+                "event02_1_clean_SP": [0, 3],
+                "event02_2_clean_SP": [1, 2],
+                "request_groups_partition_low_four_bits": True,
+                "clean_groups_are_opposite_request_groups": True,
+            },
+        )
+        self.assertEqual(
+            row["controlled_fixture_rows"],
+            [
+                {
+                    "birth": 1, "controlled_fixture_field30": 1,
+                    "source_condition_SP_index": 0, "corresponding_bit_mask": 1,
+                    "bit_present_in_controlled_fixture": True,
+                    "origin_station": 22, "target_station": 21,
+                    "issued_item": 2415, "returned_item": 2414,
+                },
+                {
+                    "birth": 2, "controlled_fixture_field30": 2,
+                    "source_condition_SP_index": 1, "corresponding_bit_mask": 2,
+                    "bit_present_in_controlled_fixture": True,
+                    "origin_station": 21, "target_station": 22,
+                    "issued_item": 2414, "returned_item": 2415,
+                },
+            ],
+        )
+        self.assertEqual(
+            row["controlled_fixture_source_pins"]["tool_git_blob"],
+            "c5fa8c8f4ed365b0f817653f9b51a12a553ca8a4",
+        )
+        self.assertEqual(
+            row["controlled_fixture_source_pins"]["test_git_blob"],
+            "e796250420851a05c0ce549c4748f5445cab45cd",
+        )
+        for value in row["limits"].values():
+            self.assertFalse(value)
+
     def test_all_events_retain_exact_file_and_section_sha(self):
         for family in ("quest13", "quest26"):
             for row in self.doc[family].values():
