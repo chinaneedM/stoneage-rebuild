@@ -24,7 +24,7 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         self.assertEqual(fn["lines"], [2890, 2949])
         self.assertIn("rand() % rand_j", fn["control_flow"][1])
         self.assertIn("replace it with rand_j", fn["control_flow"][1])
-        self.assertIn("destroy the created item", fn["control_flow"][5])
+        self.assertIn("destroy the created item", fn["control_flow"][4])
         self.assertIn("1..N", fn["selection_semantics"])
         self.assertFalse(self.doc["limits"]["original_mixed25_RandItemGet_body_static_verified"])
         self.assertFalse(self.doc["limits"]["actual_player_item_write_observed"])
@@ -42,7 +42,7 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         from tools import stoneage_quest_exchange_audit as audit
         path = ROOT / "research/recovered/STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "be4bcf65084e7035ea2876e4fc958cfb415d1f0a")
+        self.assertEqual(audit.git_blob(raw), "ddeefea0a7e55c3457bda84edd66b9ec44697de6")
         receipt = json.loads(raw)
         self.assertEqual(receipt["source"]["selected_item_table"]["sha256"],
                          "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688")
