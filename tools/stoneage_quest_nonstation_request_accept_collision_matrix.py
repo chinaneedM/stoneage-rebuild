@@ -30,6 +30,8 @@ def report():
         for candidate in group["request_candidates"]:
             request_groups = candidate["conditions"]
             request_terms = _terms(request_groups)
+            request_flags = set(candidate["end_flags"])
+            accept_flags = set(opening["accept_end_flags"])
             condition_comparison_status = (
                 "both_literal_extracted" if accept_groups is not None and request_groups is not None
                 else "accept_literal_not_extracted" if accept_groups is None
@@ -96,8 +98,6 @@ def report():
             request_getitem = set(candidate["item_refs"].get("GetItem", []))
             request_delitem = set(candidate["item_refs"].get("DelItem", []))
             request_predicate = set(candidate["item_refs"].get("predicate_ITEM", []))
-            request_flags = set(candidate["end_flags"])
-            accept_flags = set(opening["accept_end_flags"])
             request_endev_tests = {term[2] for term in request_terms if term[0] == "ENDEV"}
             request_nowev_tests = {term[2] for term in request_terms if term[0] == "NOWEV"}
             accept_endev_tests = {term[2] for term in accept_terms if term[0] == "ENDEV"}
