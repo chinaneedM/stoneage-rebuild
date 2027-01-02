@@ -26,8 +26,8 @@ class SeimuEvent01EndevChainTests(unittest.TestCase):
         rows = self.doc["prerequisite_flag_4_candidate_writers"]
         self.assertEqual({r["script"] for r in rows},
                          {"jaruga/event/event04_1", "my/chengren/chengren.arg"})
-        self.assertEqual({r["floor_id"] for r in rows[0:1]}, {10204})
-        self.assertEqual({r["floor_id"] for r in rows[1:2]}, {2000})
+        self.assertEqual({r["npc_create_bindings"][0]["floor_id"] for r in rows[0:1]}, {10204})
+        self.assertEqual({r["npc_create_bindings"][0]["floor_id"] for r in rows[1:2]}, {2000})
         self.assertTrue(self.doc["limits"]["endev4_writer_identity_unresolved"])
 
     def test_cross_sample_native_callback_pattern_is_not_direct_event32_evidence(self):
