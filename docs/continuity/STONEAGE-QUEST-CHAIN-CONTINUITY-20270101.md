@@ -420,3 +420,30 @@ NEXT：在隔离环境构造EventAddItem多项发放后续失败、AcceptDel内�
 - docs/continuity/STONEAGE-QUEST-MIXED25-GMSV-DELIVERY-RETURN-EDGE-UNICORN-20270102.md
 
 当前Library检索尚未找到可认证的大陆1.82同版GMSV原件。下一阶段优先做1.82版本来源认证与相同函数差异对照；在同版原件出现前，混合25结论保持独立版本事实。
+
+## 2027-01-03｜241个历史服务停点原脚本/操作数交叉索引与观察多重性验收
+
+基于当前main e2469ee34629e0bbe3e1d37c8082c2299510e1c0 的 PR #1610，最终head cd7ead4a341f68cf187eb393aa05412238fe9d8。精确HEAD专项CI全部成功：
+- 53330045896｜Verify QUEST 241 service source operand crosswalk：success。
+- 53330045871｜QUEST_STORY service operand crosswalk：success，导出并上传两份机器回执。
+- 治理、PET写权限、O11/O12专项均对同一head成功。
+
+### 241组服务停点来源索引
+
+241/241组以 script + ordinal + group 唯一键回连原脚本事件段，服务分型：roster_check 78、random_item 76、transfer/WarpNpc 70、add_pet/GetPet 17。固定295份原脚本、1,349个事件段的来源目录，并验证脚本SHA、事件序号、ACCEPT类型、EventNo、条件摘要、命令种类/次数、操作数及行级来源。补充接入O70的23个DelPet源段、Hougyoku EventNo45的1个WarpNpc段、32脚本77个原始源段数值回执；这些是来源补充，不是新服务执行。
+
+### GetRandItem覆盖边界与未决计数差异
+
+241组中的76个随机物品服务停点准确连接39个不同ACCEPT源段、859个候选操作数字面。全量原始普查仍为55段（51 ACCEPT、4 MESSAGE）；其中12个ACCEPT段、4个MESSAGE段未出现在这241个已观察服务停点中，不能冒称已连接到停点。原始55行第7列候选计数求和为1,053，而既有普查汇总字段报告1,040，差异13。本轮保留行级值与汇总值、固定回归测试，不擅自改写任何原始行或把差异解释成已查明原因。另保留一个空候选token，0个非数字token；所选原itemset表SHA-256 a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688。
+
+### 观察多重性及证据边界
+
+241个目标组对应246条观察引用：236组各1条、5组各2条；额外5条引用没有形成重复source或重复trace的独立实验。观察记录与原操作数交叉索引保持一一组键相等。service_returns=0、destinations=0、player_writes=0、completed_tasks=0。观察来源、服务前停点或重复引用不能解释为真实服务结果。
+
+### CI产物
+
+quest-service-crosswalk-36381ff22d602544b56d201c40e3d0677d32cc07（55,669 B）包含：
+- operand-crosswalk.json：241组原操作数交叉索引，rows SHA-256 b7ff8900d936334bd694da10ddf68b9feaab44e66422fb7b44100a570f0e73c0。
+- observation-multiplicity.json：241组观察引用与多重性，收据SHA-256 6329f353b86004d530c543ab21d38e05140da81920f761ac240b746f79a9e3de。
+
+本阶段状态为 SOURCE/OBSERVATION_INDEX_ACCEPTED，不是GAMEPLAY_VERIFIED。没有启动服务端/客户端、没有读取或写入玩家存档，也没有证明任何任务完成。后续公共源码比较继续按其来源版本隔离。下一工作包按协议转向独立原任务家族的共用条件/动作语法批量复核；大陆1.82官方同版GMSV仍未认证。
