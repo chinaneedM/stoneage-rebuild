@@ -22,6 +22,10 @@ def report():
     index = request_index.request_index()
     groups = {row["event_number"]: row for row in index["groups"]}
     pairs = {row["event_number"]: row for row in index["pairs"]}
+    request_candidates = {}
+    for row in index["requests"]:
+        if row["event_number"] is not None and row["event_number"] >= 0:
+            request_candidates.setdefault(row["event_number"], []).append(row)
     cat = frozen_catalogue()
     script_shas = {row["path"]: row["original_sha256"] for row in cat["source_scripts"]}
     owners = {}
@@ -108,6 +112,22 @@ def report():
                 status=group_record["status"] if group_record else "absent",
                 request_keys=group_record["request_keys"] if group_record else [],
                 accept_keys=group_record["accept_keys"] if group_record else [],
+                number_only_cartesian_candidate_count=(
+                    len(group_record["request_keys"]) * len(group_record["accept_keys"])
+                    if group_record else 0
+                ),
+                request_candidates=[
+                    dict(
+                        path=candidate["path"], ordinal=candidate["ordinal"],
+                        section_sha256=candidate["section_sha256"],
+                        condition_sha256=candidate["condition_sha256"],
+                        conditions=candidate["conditions"], item_refs=candidate["item_refs"],
+                        end_flags=candidate["end_flags"], operations=candidate["operations"],
+                        closed=candidate["closed"],
+                    )
+                    for candidate in request_candidates.get(opening["number"], [])
+                ],
+                number_only_candidates_are_not_identity_proof=True,
             ),
             request_pair=pair_summary,
             reply_gap_priority=dict(
