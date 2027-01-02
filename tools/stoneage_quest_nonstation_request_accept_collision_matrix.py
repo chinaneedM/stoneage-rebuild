@@ -1,0 +1,112 @@
+"""Build a candidate matrix for the 15 numbered REQUEST/ACCEPT collisions.
+
+The matrix compares source metadata only. Same-script, ordinal proximity, shared
+condition terms, item references and flag references are candidate clues, never
+proof of runtime pairing, reply, transfer or task completion.
+"""
+from collections import Counter
+
+from tools import stoneage_quest_nonstation_request_accept_semantics_crosswalk as crosswalk
+from tools.stoneage_quest_exchange_audit import require
+from tools.stoneage_quest_request_probe import digest
+
+
+def _terms(groups):
+    return {tuple(term) for group in (groups or []) for term in group}
+
+
+def report():
+    source = crosswalk.report()
+    rows = []
+    for opening in source["entries"]:
+        group = opening["numbered_request_group"]
+        if group["status"] != "multiple":
+            continue
+        accept_terms = _terms(opening["accept_condition_groups"])
+        accept_getitem = set(opening["accept_item_refs"].get("GetItem", []))
+        accept_predicate = set(opening["accept_item_refs"].get("predicate_ITEM", []))
+        accept_delitem = set(opening["accept_item_refs"].get("DelItem", []))
+        for candidate in group["request_candidates"]:
+            request_terms = _terms(candidate["conditions"])
+            request_getitem = set(candidate["item_refs"].get("GetItem", []))
+            request_predicate = set(candidate["item_refs"].get("predicate_ITEM", []))
+            request_flags = set(candidate["end_flags"])
+            accept_flags = set(opening["accept_end_flags"])
+            rows.append(dict(
+                opening_index=opening["opening_index"],
+                event_number=opening["number"],
+                accept_script=opening["script"],
+                accept_ordinal=opening["ordinal"],
+                accept_group=opening["group"],
+                request_script=candidate["path"],
+                request_ordinal=candidate["ordinal"],
+                same_script=candidate["path"] == opening["script"],
+                ordinal_delta=opening["ordinal"] - candidate["ordinal"]
+                    if candidate["path"] == opening["script"] else None,
+                request_condition_terms=len(request_terms),
+                accept_condition_terms=len(accept_terms),
+                exact_shared_condition_terms=[list(term) for term in sorted(request_terms & accept_terms)],
+                request_getitem_ids=sorted(request_getitem),
+                request_predicate_item_ids=sorted(request_predicate),
+                accept_getitem_ids=sorted(accept_getitem),
+                accept_predicate_item_ids=sorted(accept_predicate),
+                accept_delitem_ids=sorted(accept_delitem),
+                request_getitem_vs_accept_predicate_overlap=sorted(request_getitem & accept_predicate),
+                request_getitem_vs_accept_delitem_overlap=sorted(request_getitem & accept_delitem),
+                request_flag_writers=sorted(request_flags),
+                accept_flag_writers=sorted(accept_flags),
+                shared_written_flags=sorted(request_flags & accept_flags),
+                accept_flag_tests=[
+                    term for term in sorted(accept_terms)
+                    if term[0] in ("ENDEV", "NOWEV")
+                ],
+                candidate_is_unique_identity=False,
+                direct_reply_witness=False,
+                service_return_observed=False,
+                task_completion_proven=False,
+            ))
+    by_opening = Counter(row["opening_index"] for row in rows)
+    require(len(by_opening) == 15 and len(rows) == 52,
+            "collision matrix denominator changed")
+    require(all(not row["candidate_is_unique_identity"] and
+                not row["direct_reply_witness"] and
+                not row["service_return_observed"] and
+                not row["task_completion_proven"] for row in rows),
+            "candidate matrix promoted metadata to execution")
+    summary = dict(
+        collision_openings=len(by_opening),
+        request_accept_candidate_pairs=len(rows),
+        candidate_pairs_by_opening=dict(sorted(Counter(map(str, by_opening.values())).items())),
+        same_script_pairs=sum(row["same_script"] for row in rows),
+        pairs_with_exact_shared_condition_terms=sum(bool(row["exact_shared_condition_terms"]) for row in rows),
+        pairs_with_item_reference_overlap=sum(bool(row["request_getitem_vs_accept_predicate_overlap"] or
+                                                    row["request_getitem_vs_accept_delitem_overlap"])
+                                              for row in rows),
+        pairs_with_shared_written_flags=sum(bool(row["shared_written_flags"]) for row in rows),
+        direct_reply_witnesses=0,
+        service_returns=0,
+        task_completions=0,
+    )
+    document = dict(
+        schema="stoneage.quest.nonstation.request-accept-collision-matrix.r1",
+        source_crosswalk_sha256=source["sha256"],
+        summary=summary,
+        entries=rows,
+        limits=dict(
+            same_script_is_identity_proof=False,
+            ordinal_proximity_is_identity_proof=False,
+            shared_condition_is_execution_proof=False,
+            item_reference_is_transfer=False,
+            flag_reference_is_runtime_state=False,
+            direct_reply_witnesses_added=False,
+            service_return_observed=False,
+            task_completion_proven=False,
+        ),
+    )
+    document["sha256"] = digest(document)
+    return document
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(report(), ensure_ascii=False, sort_keys=True, indent=2))
