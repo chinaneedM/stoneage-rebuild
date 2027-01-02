@@ -74,7 +74,13 @@ def _sp_bit_crosswalk(q26):
         and _file_blob("tests/test_stoneage_quest_request_two_birth.py")
         == "80d41e768005288f9616a3c6cd3a0cdd43b55209"
         and _file_blob("tools/stoneage_quest_exchange_probe.py")
-        == "35a8b629b4b86ab694b71ced015434bc34fe5cc9",
+        == "35a8b629b4b86ab694b71ced015434bc34fe5cc9"
+        and _file_blob("tools/stoneage_quest_request_branching.py")
+        == "fb6cb44455b633ffbb0cd5fd6677335010944393"
+        and _file_blob("tests/test_stoneage_quest_request_branching.py")
+        == "59849bc63ddd8b9c27903d5c4fc092a5de81d798"
+        and _file_blob("research/recovered/STONEAGE-QUEST-REQUEST-BRANCHING-20261226.json")
+        == "121965f3fd5809768e6d864d2a801220d6ecf303",
         "fixed-descendant, preserved-carrier or controlled-fixture source blob changed",
     )
     fixture = two_station.audit()
@@ -85,6 +91,18 @@ def _sp_bit_crosswalk(q26):
         and birth_receipt["carrier_sha256"] == two_station.birth.EXE_EXPECTED_SHA,
         "preserved GMSV carrier identity changed",
     )
+    branch_receipt = two_station.branch.load_report()
+    two_station._matrix(branch_receipt["observations"]["2"])
+    require(
+        branch_receipt["carrier_sha256"] == two_station.branch.CARRIER
+        and branch_receipt["summary"]["field30_openings"] == 32,
+        "same-carrier ExChangeMan branch receipt changed",
+    )
+    matrix_rows = [
+        dict(field30_mask=value, side_a=branch_receipt["observations"]["2"]["matrix"][str(value)][0],
+             side_b=branch_receipt["observations"]["2"]["matrix"][str(value)][1])
+        for value in range(16)
+    ]
     carrier_rows = []
     for index, draft in enumerate(birth_receipt["drafts"]):
         expected_mask = 1 << index
@@ -166,6 +184,17 @@ def _sp_bit_crosswalk(q26):
         controlled_fixture_source_pins=dict(
             tool_git_blob="c5fa8c8f4ed365b0f817653f9b51a12a553ca8a4",
             test_git_blob="e796250420851a05c0ce549c4748f5445cab45cd",
+        ),
+        pinned_preserved_gmsv_condition_probe=dict(
+            carrier_exe_sha256=birth_receipt["carrier_sha256"],
+            archive_sha256=branch_receipt["carrier_sha256"],
+            branch_report_git_blob="121965f3fd5809768e6d864d2a801220d6ecf303",
+            branch_tool_git_blob="fb6cb44455b633ffbb0cd5fd6677335010944393",
+            branch_test_git_blob="59849bc63ddd8b9c27903d5c4fc092a5de81d798",
+            native_function="NPC_ExChangeManEventCheck",
+            field30_masks_tested=list(range(16)),
+            matrix_rows=matrix_rows,
+            execution_scope="EXACT_PINNED_GMSV_BYTES_IN_ISOLATED_UNICORN_WITH_CONTROLLED_FIELD30_INPUTS",
         ),
         pinned_preserved_gmsv_field30_bitcheck=dict(
             carrier_sha256=birth_receipt["carrier_sha256"],
