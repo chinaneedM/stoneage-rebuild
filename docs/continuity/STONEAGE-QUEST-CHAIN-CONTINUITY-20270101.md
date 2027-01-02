@@ -297,3 +297,23 @@ R3启动回执容量修复验收：将R2活动入口压缩到约940字符并保�
 
 下一步按高优先级候选逐组复核REQUEST与ACCEPT的原始条件、旗标读写和NPC位置；优先10组同事件号且有物品交集的边，再核其余只满足单一数值关系的候选。若无新取得的同版本GMSV原字节或历史玩家运行记录，只能把结论留在静态来源层，不以受控夹具代替直接回复/服务返回见证。
 
+## 2027-01-02｜10组高优先级REQUEST/ACCEPT原条件与假设状态兼容性复核
+
+从原NPC ZIP中逐字提取10组“同事件号＋物品引用交集”候选的REQUEST/ACCEPT条件、原始命令、文件SHA、段SHA和条件SHA；并与NPC CREATE来源绑定交叉核对。10组涉及9个目标开窗，12组NPC绑定对（其中seimu/event/event01_2的两个ACCEPT创建位置均保留），所有条件文本SHA与来源目录一致。
+
+10组的静态关系分层：
+- **7组**：REQUEST的GetItem物品属于ACCEPT显式ITEM条件所需物品；代表2414、2425、2699、2415、2603等交集。
+- **2组**：REQUEST给出的物品不在ACCEPT的显式ITEM条件内，但会被ACCEPT的DelItem额外扣除：20501ev1的2463、event13_1的2431。
+- **1组**：REQUEST给出的2414与同NPC ACCEPT的GetItem奖励2414相同，但不是ACCEPT要求的ITEM；QUEST26另一站event02_2的REQUEST给出2415，才是event02_1 ACCEPT所需并扣除的物品。
+
+另对10组条件执行OR/AND分支解析与抽象约束求解。结果为**10/10在假设REQUEST GetItem成功后，均存在使ACCEPT显式条件成立的抽象状态**。见证会预先设置ACCEPT所需的NOWEV/ENDEV旗标，并补足REQUEST没有提供的其他物品；REQUEST本身不负责写入这些预置旗标。此计算只证明条件在逻辑上不互相矛盾，且在假设发放后存在可满足状态；它不证明真实玩家曾处于该状态，不证明REQUEST派发、GetItem服务成功、旗标真实变化或后续ACCEPT实际收到。
+
+新增报告：
+- research/recovered/STONEAGE-QUEST-NONSTATION-PRIORITY-REQUEST-ACCEPT-RAW-CONDITIONS-20270102.json
+- research/recovered/STONEAGE-QUEST-NONSTATION-PRIORITY-CONDITION-COMPATIBILITY-20270102.json
+- 对应工具/测试：stoneage_quest_nonstation_priority_request_accept_raw_conditions、stoneage_quest_nonstation_priority_condition_compatibility。
+
+专项CI提交 HEAD d6b9c6d6ea94e40c0357722e488bedcc9b24f63a 的source inventory run 53301046338全部19/19成功；R3治理run 53301654363全部11/11成功。该阶段验收的是原始条件、来源段哈希、NPC绑定和抽象可满足性。**直接回复见证仍为0，服务返回仍为0，任务完成仍为0。** 未读写玩家存档、未启动游戏或服务端。
+
+下一步不再重复增加静态候选计数，而是转向REQUEST/ACCEPT的实际分派机制与旗标写入契约：优先核实原生REQUEST/ACCEPT入口是否会自动设置NOWEV/ENDEV、GetItem的真实返回/失败处理、ACCEPT分支调用顺序。当前个人Library本轮可重新读取的是NPC ZIP；没有重新取得父RAR或同版本GMSV原二进制字节。因此在新原件或可认证的历史运行记录出现前，相关结论继续保持OPEN，不把假设状态当作游戏实测。
+
