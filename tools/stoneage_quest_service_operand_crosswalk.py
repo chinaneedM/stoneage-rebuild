@@ -147,13 +147,24 @@ def _getranditem_source_census():
     doc = __import__("json").loads(raw)
     rows = doc["source_sections"]
     index = {(r[0], r[1]): r for r in rows}
-    audit.require(len(rows) == len(index) == 55
-                  and Counter(r[2] for r in rows) == Counter({"ACCEPT": 51, "MESSAGE": 4})
-                  and doc["census"]["matched_numeric_occurrences"] == 1040
-                  and doc["census"]["unmatched_numeric_occurrences"] == 0
-                  and sha256(__import__("json").dumps(rows, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-                      == doc["census"]["source_sections_sha256"],
-                  "GetRandItem source census denominator changed")
+    actual_sections_sha = sha256(__import__("json").dumps(
+        rows, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    checks = {
+        "row_count": len(rows) == 55,
+        "unique_source_sections": len(index) == 55,
+        "type_counts": Counter(r[2] for r in rows) == Counter({"ACCEPT": 51, "MESSAGE": 4}),
+        "matched_numeric_occurrences": doc["census"]["matched_numeric_occurrences"] == 1040,
+        "unmatched_numeric_occurrences": doc["census"]["unmatched_numeric_occurrences"] == 0,
+        "source_sections_sha256": actual_sections_sha == doc["census"]["source_sections_sha256"],
+    }
+    audit.require(all(checks.values()), "GetRandItem source census mismatch: " + repr({
+        "checks": checks, "actual_rows": len(rows), "unique_rows": len(index),
+        "type_counts": dict(Counter(r[2] for r in rows)),
+        "matched": doc["census"].get("matched_numeric_occurrences"),
+        "unmatched": doc["census"].get("unmatched_numeric_occurrences"),
+        "actual_sections_sha256": actual_sections_sha,
+        "expected_sections_sha256": doc["census"].get("source_sections_sha256"),
+    }))
     return doc, index
 
 
