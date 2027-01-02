@@ -2,9 +2,9 @@ QUEST_STORY唯一活动模块；主仓唯一写者，仅PC端。NPC/PET/地图/�
 
 [任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)保存已验路线、服务停点及OPEN证据。
 
-2027-01-02专项精确复核：295/295脚本文件、1,349/1,349事件段/条件SHA匹配；EndSetFlg 76段、79操作数，含14个EventNo=-1、4个跨号及2个双目标段。唯一REQUEST写旗标为marju01 EventNo38→37。详情见任务链与SOURCE-OBSERVER报告。
+2027-01-02专项精确复核：295/295脚本文件、1,349/1,349事件段/条件SHA匹配；EndSetFlg 76段、79操作数，含14个EventNo=-1、4个跨号及2个双目标段。唯一REQUEST写旗标为marju01 EventNo38→37。另从已验完整父RAR重新提取14份优先NPC脚本，逐份通过长度、RAR CRC32与SHA-256核对，复核10组REQUEST/ACCEPT关联的19个唯一事件段及命令顺序，见[原始脚本再提取收据](research/recovered/STONEAGE-QUEST-PRIORITY-RAW-SCRIPT-REEXTRACTION-20270102.json)；版本隔离的旗标位对照见[QUEST26 SP位语义交叉表](continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md)。详情亦见任务链与SOURCE-OBSERVER报告。
 
-直接回复、服务返回、任务完成的历史证明仍为0；未取得本轮完整父RAR/同版GMSV原字节，官方部署与真实玩家存档未证。下一工作包核查NOWEVENT/ENDEVENT生命周期和REQUEST写入顺序；固定后期语义只作比较。保护原件、存档与回退；PET继续冻结。
+直接回复、服务返回、任务完成的历史证明仍为0；完整父RAR已复验SHA-256，但其中GMSV成员仅提取1,835,008/1,897,867字节后发生RAR CRC错误；四个PE文件节SHA与既有完整GMSV收据一致，完整EXE、COFF符号表尾部及原生动态执行仍未验证。官方部署与真实玩家存档未证。下一工作包继续寻找可验证的完整GMSV，随后核查NOWEVENT/ENDEVENT生命周期、REQUEST写入顺序及GetItem失败分支；固定后期语义只作比较。保护原件、存档与回退；PET继续冻结。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
