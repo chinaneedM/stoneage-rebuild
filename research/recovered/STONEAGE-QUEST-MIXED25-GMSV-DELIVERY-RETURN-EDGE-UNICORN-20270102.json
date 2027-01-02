@@ -1,0 +1,163 @@
+{
+  "schema": "stoneage.quest.mixed25_gmsv_delivery_return_edge_probe.r1",
+  "carrier": {
+    "bytes": 1897867,
+    "sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "crc32": "6e31b63a",
+    "complete_member_verified": true
+  },
+  "engine": {
+    "name": "Unicorn",
+    "version": "2.1.4",
+    "architecture": "x86-32",
+    "controlled_callsite_windows_only": true
+  },
+  "results": {
+    "thanksmsg_request_eventadd_failure": {
+      "start": "0x4aea04",
+      "callee": "0x4ad1d0",
+      "caller_window": {
+        "raw_offset": "0xade04",
+        "bytes_hex": "e8c7e7ffff85c00f84f0fcffff897c24",
+        "sha256": "7cd6cc97cd056becf93f0ce28d089e2c92fbc9300a8645e0fae2d93aaf9c6d72"
+      },
+      "injected_callee_return": 0,
+      "observed_target": "0x4ae701",
+      "events": [
+        {
+          "event": "callee_return_injected",
+          "callee": "0x4ad1d0",
+          "eax": 0,
+          "return_to": "0x4aea09"
+        },
+        {
+          "event": "expected_continuation",
+          "address": "0x4ae701"
+        }
+      ],
+      "result": "pass"
+    },
+    "thanksmsg_accept_acceptdel_failure": {
+      "start": "0x4ae4b1",
+      "callee": "0x4b0960",
+      "caller_window": {
+        "raw_offset": "0xad8b1",
+        "bytes_hex": "e8aa24000085c00f84430200008d8de8",
+        "sha256": "635db0c63441c7d5736add84633c6deb8304405b091dfe6967a9938cc2683213"
+      },
+      "injected_callee_return": 0,
+      "observed_target": "0x4ae701",
+      "events": [
+        {
+          "event": "callee_return_injected",
+          "callee": "0x4b0960",
+          "eax": 0,
+          "return_to": "0x4ae4b6"
+        },
+        {
+          "event": "expected_continuation",
+          "address": "0x4ae701"
+        }
+      ],
+      "result": "pass"
+    },
+    "acceptmsg_eventadd_zero_return_unchecked": {
+      "start": "0x4af0e1",
+      "callee": "0x4ad1d0",
+      "caller_window": {
+        "raw_offset": "0xae4e1",
+        "bytes_hex": "e8eae0ffff897c24048b7d0c893c24e8",
+        "sha256": "c4f0a7cf3d08888c4807f4e02efadcd0a899cdd2da10cad57d22bfdc260d6655"
+      },
+      "injected_callee_return": 0,
+      "observed_target": "0x4af0e6",
+      "events": [
+        {
+          "event": "callee_return_injected",
+          "callee": "0x4ad1d0",
+          "eax": 0,
+          "return_to": "0x4af0e6"
+        },
+        {
+          "event": "immediate_post_call_continuation",
+          "address": "0x4af0e6",
+          "eax_after_return": 0
+        }
+      ],
+      "result": "pass"
+    },
+    "acceptdel_getitem_zero_return_unchecked": {
+      "start": "0x4b187a",
+      "callee": "0x4aa820",
+      "caller_window": {
+        "raw_offset": "0xb0c7a",
+        "bytes_hex": "e8a18fffffe9aef8ffffba48e259008d",
+        "sha256": "b98cecda8cfa50308e1c260bc862ea1ad4fc67e4bd244b0500f7056861e3a910"
+      },
+      "injected_callee_return": 0,
+      "observed_target": "0x4b1132",
+      "events": [
+        {
+          "event": "callee_return_injected",
+          "callee": "0x4aa820",
+          "eax": 0,
+          "return_to": "0x4b187f"
+        },
+        {
+          "event": "expected_continuation",
+          "address": "0x4b1132"
+        }
+      ],
+      "result": "pass"
+    },
+    "acceptdel_delitem_zero_return_unchecked": {
+      "start": "0x4b18be",
+      "callee": "0x4acb10",
+      "caller_window": {
+        "raw_offset": "0xb0cbe",
+        "bytes_hex": "e84db2ffffe9baf6ffff895c2410bb08",
+        "sha256": "009fee8308265d75c89e24b857dd406f9bd2d95fe135fdca23ce62e175ef1c92"
+      },
+      "injected_callee_return": 0,
+      "observed_target": "0x4b0f82",
+      "events": [
+        {
+          "event": "callee_return_injected",
+          "callee": "0x4acb10",
+          "eax": 0,
+          "return_to": "0x4b18c3"
+        },
+        {
+          "event": "expected_continuation",
+          "address": "0x4b0f82"
+        }
+      ],
+      "result": "pass"
+    }
+  },
+  "summary": {
+    "cases": 5,
+    "passed": 5,
+    "thanksmsg_eventadd_zero_blocks_flags": true,
+    "thanksmsg_acceptdel_zero_blocks_flags": true,
+    "acceptmsg_eventadd_zero_returns_to_unchecked_continuation": true,
+    "acceptdel_getitem_zero_continues": true,
+    "acceptdel_delitem_zero_continues": true
+  },
+  "limits": {
+    "full_NPC_MsgDisp_executed": false,
+    "full_NPC_EventAdd_executed": false,
+    "full_NPC_AcceptDel_executed": false,
+    "full_NPC_EventAddItem_executed": false,
+    "full_NPC_EventDelItem_executed": false,
+    "inventory_mutated": false,
+    "player_save_loaded": false,
+    "whole_server_started": false,
+    "original_client_started": false,
+    "GetItem_or_DelItem_failure_dynamically_triggered": false,
+    "gameplay_verified": false,
+    "official_1_82_deployment_authenticated": false
+  },
+  "method_boundary": "Real caller instructions from the exact GMSV callsites are executed. Only the callee return is injected as zero; the full callee, inventory transaction, and task script are not executed. This tests return propagation, not a real gameplay failure.",
+  "tool_sha256": "a2aa27674e1547df9bf27e1c2c5697ad376e3f620090965c1703906d638f9158"
+}
