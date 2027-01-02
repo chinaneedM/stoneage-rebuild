@@ -6,6 +6,7 @@ QUEST_STORY唯一活动模块；主仓唯一写者，仅PC端。NPC、PET、地�
 
 10组高优先级条件对在假设REQUEST GetItem成功、且ACCEPT所需旗标预先存在时均可满足；这是抽象状态，不是历史运行见证。历史直接回复、服务返回、任务完成证明仍为0；本轮未取得新同版GMSV原字节。官方早期部署、真实玩家存档及服务handler仍未证。不得重复搜索已确认缺失handler；出现新原件再复核。保护原件、存档与回退，PET继续冻结。
 下一工作包：核查混合25的NOWEVENT/ENDEVENT自动设置与清除入口、REQUEST返回前后旗标写入顺序，以及EndSetFlg对EventNo=-1/跨事件旗标的处理。固定后期源码语义只作比较，不升级为混合25实测。历史直接回复、服务返回、任务完成证明仍为0；未重新取得完整父RAR或同版GMSV原二进制。无原生调用链或历史运行见证时保持OPEN；保护原件、存档与回退，PET继续冻结。
+最新来源专项CI：HEAD f871195522d0d2fb32f542cc1117b7157046e7a8 的来源清单与新精确复核均通过（22/22步骤）；R2入口的下一工作包仍为事件旗标生命周期核验。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
