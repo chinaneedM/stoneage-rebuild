@@ -45,7 +45,7 @@ class PriorityConditionCompatibilityTests(unittest.TestCase):
         self.assertEqual(self.doc["summary"]["historical_dispatch_proven"], 0)
         self.assertEqual(self.doc["summary"]["service_returns"], 0)
         self.assertEqual(self.doc["summary"]["task_completions"], 0)
-        self.assertFalse(self.doc["limits"]["no_service_dispatch_or_return_proven"] is False)
+        self.assertTrue(self.doc["limits"]["no_service_dispatch_or_return_proven"])
         self.assertFalse(self.doc["limits"]["gameplay_enabled"])
 
 
