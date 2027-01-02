@@ -1,0 +1,528 @@
+{
+  "schema": "stoneage.quest.nonstation.priority-condition-compatibility.r1",
+  "date": "2027-01-02",
+  "source_raw_condition_report_git_blob": "87c69ca409e2415e0cdb092c6b2bd915dce338c5",
+  "summary": {
+    "priority_edges": 10,
+    "abstractly_compatible_pairs": 10,
+    "request_supplies_accept_predicate_item": 7,
+    "request_supplies_accept_debit_only_item": 2,
+    "request_supplies_accept_reward_item": 1,
+    "historical_dispatch_proven": 0,
+    "service_returns": 0,
+    "task_completions": 0
+  },
+  "entries": [
+    {
+      "target_index": 8,
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 3,
+      "accept_script": "giiru/event/garunaev3",
+      "accept_ordinal": 4,
+      "relation": "request_grants_accept_predicate_item",
+      "request_getitem_ids": [
+        2414
+      ],
+      "accept_predicate_item_ids": [
+        2414
+      ],
+      "accept_del_item_ids": [],
+      "accept_reward_item_ids": [],
+      "request_supplies_accept_predicate_item_ids": [
+        2414
+      ],
+      "request_supplies_accept_debit_only_item_ids": [],
+      "request_supplies_accept_reward_item_ids": [],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 31,
+          "endev": [],
+          "nowev": [
+            23
+          ],
+          "sp": null,
+          "inventory_item_ids": []
+        },
+        "assumed_successful_request_getitem_ids": [
+          2414
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2414
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    },
+    {
+      "target_index": 10,
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 3,
+      "accept_script": "giiru/event/garunaev6",
+      "accept_ordinal": 6,
+      "relation": "request_grants_accept_predicate_item",
+      "request_getitem_ids": [
+        2414
+      ],
+      "accept_predicate_item_ids": [
+        2414
+      ],
+      "accept_del_item_ids": [],
+      "accept_reward_item_ids": [],
+      "request_supplies_accept_predicate_item_ids": [
+        2414
+      ],
+      "request_supplies_accept_debit_only_item_ids": [],
+      "request_supplies_accept_reward_item_ids": [],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 31,
+          "endev": [],
+          "nowev": [
+            24
+          ],
+          "sp": null,
+          "inventory_item_ids": []
+        },
+        "assumed_successful_request_getitem_ids": [
+          2414
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2414
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    },
+    {
+      "target_index": 14,
+      "request_script": "jaruga/event/20501ev1",
+      "request_ordinal": 4,
+      "accept_script": "jaruga/event/20501ev1",
+      "accept_ordinal": 1,
+      "relation": "request_grants_accept_extra_debit_not_predicate",
+      "request_getitem_ids": [
+        2463
+      ],
+      "accept_predicate_item_ids": [
+        2464,
+        2466
+      ],
+      "accept_del_item_ids": [
+        2463,
+        2464,
+        2466
+      ],
+      "accept_reward_item_ids": [
+        2465
+      ],
+      "request_supplies_accept_predicate_item_ids": [],
+      "request_supplies_accept_debit_only_item_ids": [
+        2463
+      ],
+      "request_supplies_accept_reward_item_ids": [],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 1,
+          "endev": [],
+          "nowev": [
+            19
+          ],
+          "sp": null,
+          "inventory_item_ids": [
+            2464,
+            2466
+          ]
+        },
+        "assumed_successful_request_getitem_ids": [
+          2463
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2463,
+          2464,
+          2466
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    },
+    {
+      "target_index": 24,
+      "request_script": "jaruga/event/event07_1",
+      "request_ordinal": 1,
+      "accept_script": "jaruga/event/event07_2",
+      "accept_ordinal": 0,
+      "relation": "request_grants_accept_predicate_and_debit_item",
+      "request_getitem_ids": [
+        2425
+      ],
+      "accept_predicate_item_ids": [
+        2414,
+        2424,
+        2425
+      ],
+      "accept_del_item_ids": [
+        2424,
+        2425
+      ],
+      "accept_reward_item_ids": [],
+      "request_supplies_accept_predicate_item_ids": [
+        2425
+      ],
+      "request_supplies_accept_debit_only_item_ids": [],
+      "request_supplies_accept_reward_item_ids": [],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 1,
+          "endev": [],
+          "nowev": [
+            7
+          ],
+          "sp": null,
+          "inventory_item_ids": [
+            2414,
+            2424
+          ]
+        },
+        "assumed_successful_request_getitem_ids": [
+          2425
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2414,
+          2424,
+          2425
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    },
+    {
+      "target_index": 41,
+      "request_script": "jaruga/event/ruri02",
+      "request_ordinal": 1,
+      "accept_script": "jaruga/event/ruri01",
+      "accept_ordinal": 0,
+      "relation": "request_grants_accept_predicate_and_debit_item",
+      "request_getitem_ids": [
+        2699
+      ],
+      "accept_predicate_item_ids": [
+        2698,
+        2699
+      ],
+      "accept_del_item_ids": [
+        2698,
+        2699
+      ],
+      "accept_reward_item_ids": [
+        2701
+      ],
+      "request_supplies_accept_predicate_item_ids": [
+        2699
+      ],
+      "request_supplies_accept_debit_only_item_ids": [],
+      "request_supplies_accept_reward_item_ids": [],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 1,
+          "endev": [
+            4
+          ],
+          "nowev": [
+            39
+          ],
+          "sp": null,
+          "inventory_item_ids": [
+            2698
+          ]
+        },
+        "assumed_successful_request_getitem_ids": [
+          2699
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2698,
+          2699
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    },
+    {
+      "target_index": 47,
+      "request_script": "sainasu/event/event02_1",
+      "request_ordinal": 2,
+      "accept_script": "sainasu/event/event02_1",
+      "accept_ordinal": 1,
+      "relation": "request_grants_accept_reward_item",
+      "request_getitem_ids": [
+        2414
+      ],
+      "accept_predicate_item_ids": [
+        2415
+      ],
+      "accept_del_item_ids": [
+        2415
+      ],
+      "accept_reward_item_ids": [
+        2414
+      ],
+      "request_supplies_accept_predicate_item_ids": [],
+      "request_supplies_accept_debit_only_item_ids": [],
+      "request_supplies_accept_reward_item_ids": [
+        2414
+      ],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 1,
+          "endev": [],
+          "nowev": [
+            2
+          ],
+          "sp": 1,
+          "inventory_item_ids": [
+            2415
+          ]
+        },
+        "assumed_successful_request_getitem_ids": [
+          2414
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2414,
+          2415
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    },
+    {
+      "target_index": 47,
+      "request_script": "sainasu/event/event02_2",
+      "request_ordinal": 2,
+      "accept_script": "sainasu/event/event02_1",
+      "accept_ordinal": 1,
+      "relation": "request_grants_accept_predicate_and_debit_item",
+      "request_getitem_ids": [
+        2415
+      ],
+      "accept_predicate_item_ids": [
+        2415
+      ],
+      "accept_del_item_ids": [
+        2415
+      ],
+      "accept_reward_item_ids": [
+        2414
+      ],
+      "request_supplies_accept_predicate_item_ids": [
+        2415
+      ],
+      "request_supplies_accept_debit_only_item_ids": [],
+      "request_supplies_accept_reward_item_ids": [],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 1,
+          "endev": [],
+          "nowev": [
+            2
+          ],
+          "sp": 0,
+          "inventory_item_ids": []
+        },
+        "assumed_successful_request_getitem_ids": [
+          2415
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2415
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    },
+    {
+      "target_index": 57,
+      "request_script": "sainasu/event/event13_1",
+      "request_ordinal": 2,
+      "accept_script": "sainasu/event/event13_1",
+      "accept_ordinal": 0,
+      "relation": "request_grants_accept_extra_debit_not_predicate",
+      "request_getitem_ids": [
+        2431
+      ],
+      "accept_predicate_item_ids": [
+        2428,
+        2429,
+        2430
+      ],
+      "accept_del_item_ids": [
+        2428,
+        2429,
+        2430,
+        2431
+      ],
+      "accept_reward_item_ids": [
+        2450
+      ],
+      "request_supplies_accept_predicate_item_ids": [],
+      "request_supplies_accept_debit_only_item_ids": [
+        2431
+      ],
+      "request_supplies_accept_reward_item_ids": [],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 16,
+          "endev": [],
+          "nowev": [
+            13
+          ],
+          "sp": null,
+          "inventory_item_ids": [
+            2428,
+            2429,
+            2430
+          ]
+        },
+        "assumed_successful_request_getitem_ids": [
+          2431
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2428,
+          2429,
+          2430,
+          2431
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    },
+    {
+      "target_index": 59,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 0,
+      "accept_script": "seimu/event/event01_2",
+      "accept_ordinal": 1,
+      "relation": "request_grants_accept_predicate_and_debit_item",
+      "request_getitem_ids": [
+        2603
+      ],
+      "accept_predicate_item_ids": [
+        2603
+      ],
+      "accept_del_item_ids": [
+        2603
+      ],
+      "accept_reward_item_ids": [
+        2604
+      ],
+      "request_supplies_accept_predicate_item_ids": [
+        2603
+      ],
+      "request_supplies_accept_debit_only_item_ids": [],
+      "request_supplies_accept_reward_item_ids": [],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 1,
+          "endev": [
+            4,
+            32,
+            33
+          ],
+          "nowev": [],
+          "sp": null,
+          "inventory_item_ids": []
+        },
+        "assumed_successful_request_getitem_ids": [
+          2603
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2603
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    },
+    {
+      "target_index": 60,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 1,
+      "accept_script": "seimu/event/event01_2",
+      "accept_ordinal": 2,
+      "relation": "request_grants_accept_predicate_and_debit_item",
+      "request_getitem_ids": [
+        2603
+      ],
+      "accept_predicate_item_ids": [
+        2603
+      ],
+      "accept_del_item_ids": [
+        2603
+      ],
+      "accept_reward_item_ids": [
+        2605
+      ],
+      "request_supplies_accept_predicate_item_ids": [
+        2603
+      ],
+      "request_supplies_accept_debit_only_item_ids": [],
+      "request_supplies_accept_reward_item_ids": [],
+      "hypothetical_compatibility": {
+        "request_or_branch": 1,
+        "accept_or_branch": 1,
+        "hypothetical_pre_request_state": {
+          "level": 1,
+          "endev": [
+            4,
+            32
+          ],
+          "nowev": [],
+          "sp": null,
+          "inventory_item_ids": []
+        },
+        "assumed_successful_request_getitem_ids": [
+          2603
+        ],
+        "hypothetical_post_request_inventory_item_ids": [
+          2603
+        ],
+        "request_condition_satisfied_before_grant": true,
+        "accept_condition_satisfied_after_hypothetical_grant": true,
+        "accept_flags_are_preexisting_not_written_by_request": true
+      }
+    }
+  ],
+  "limits": {
+    "witness_is_abstract_state_not_observed_player_state": true,
+    "request_getitem_effect_is_assumed_not_verified": true,
+    "accept_required_flags_are_preexisting_not_set_by_request": true,
+    "no_service_dispatch_or_return_proven": true,
+    "no_historical_player_reply_proven": true,
+    "no_task_completion_proven": true,
+    "no_player_save_read_or_write": true,
+    "gameplay_enabled": false
+  }
+}
