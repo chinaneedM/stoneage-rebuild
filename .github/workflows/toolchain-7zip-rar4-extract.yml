@@ -1,0 +1,37 @@
+name: Temporary 7-Zip RAR4 extraction toolchain
+
+on:
+  push:
+    branches:
+      - agent/toolchain-7zip-rar4-extract-20270102
+    paths:
+      - ".github/workflows/toolchain-7zip-rar4-extract.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download pinned official 7-Zip Linux x64 release
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/ip7z/7zip/releases/download/26.07/7z2607-linux-x64.tar.xz \
+            --output /tmp/7z.tar.xz
+          echo "727abe35ce156da6eb45c369467e2d10ca22939b647fe5c011745d9556a55615  /tmp/7z.tar.xz" | sha256sum --check
+      - name: Extract 7-Zip CLI
+        run: |
+          mkdir -p /tmp/7z
+          tar -xJf /tmp/7z.tar.xz -C /tmp/7z
+          chmod +x /tmp/7z/7zz
+          /tmp/7z/7zz i
+          mkdir -p /tmp/package
+          cp /tmp/7z/7zz /tmp/package/7zz
+      - name: Upload temporary extraction tool
+        uses: actions/upload-artifact@v4
+        with:
+          name: 7zz-linux-x64-26.07
+          path: /tmp/package/7zz
+          if-no-files-found: error
+          retention-days: 1
