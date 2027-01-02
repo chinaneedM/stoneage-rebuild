@@ -1,0 +1,153 @@
+{
+  "schema": "stoneage.quest.priority_raw_script_reextraction.r1",
+  "date": "2027-01-02",
+  "source_archive": {
+    "name": "stoneage-preserved-mixed25-original.rar",
+    "bytes": 361255180,
+    "sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "hash_reverified": true
+  },
+  "source_report": {
+    "path": "research/recovered/STONEAGE-QUEST-NONSTATION-PRIORITY-REQUEST-ACCEPT-RAW-CONDITIONS-20270102.json",
+    "git_blob": "87c69ca409e2415e0cdb092c6b2bd915dce338c5"
+  },
+  "extraction": {
+    "extractor": "libarchive 3.7.4",
+    "format": "RAR4",
+    "locale": "C.UTF-8",
+    "unique_source_files": 14,
+    "all_reads_returned_zero": true,
+    "all_sha256_match_pinned_report": true,
+    "original_script_bytes_not_published": true
+  },
+  "source_files": [
+    {
+      "path": "giiru/event/garunaev2",
+      "bytes": 2606,
+      "sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "giiru/event/garunaev3",
+      "bytes": 3068,
+      "sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "giiru/event/garunaev5",
+      "bytes": 2601,
+      "sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "giiru/event/garunaev6",
+      "bytes": 3704,
+      "sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "jaruga/event/20501ev1",
+      "bytes": 2584,
+      "sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "jaruga/event/event07_1",
+      "bytes": 1331,
+      "sha256": "240b89e05ff0c40f36cae0200525560924b1693e1a08dc9bcc0aa1811df3c121",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "jaruga/event/event07_2",
+      "bytes": 982,
+      "sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "jaruga/event/ruri01",
+      "bytes": 2285,
+      "sha256": "c843bf8f2a57c3542ec922188f3ba0e380c298af87cc824b224fc62ccc58fa70",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "jaruga/event/ruri02",
+      "bytes": 1766,
+      "sha256": "833bbeb1e88a83f1b72f71f50586177577f4824a5b135128976ae2bdf24ef71d",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "sainasu/event/event02_1",
+      "bytes": 1185,
+      "sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "sainasu/event/event02_2",
+      "bytes": 1131,
+      "sha256": "eb3f9a9c9bbf1776de7533f57c529c1948c2cc8c1fb22945c49d61950f153e9b",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "sainasu/event/event13_1",
+      "bytes": 1724,
+      "sha256": "b876eb2967a97eaf82e68570c36aee123161febe31a45d7e65c28be9d205dd6b",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "seimu/event/event01_1",
+      "bytes": 4750,
+      "sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    },
+    {
+      "path": "seimu/event/event01_2",
+      "bytes": 3079,
+      "sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+      "archive_read_data_result": 0,
+      "sha256_matches_pinned_source_report": true
+    }
+  ],
+  "summary": {
+    "priority_edges": 10,
+    "unique_target_indices": 9,
+    "request_accept_edge_records": 20,
+    "request_records": 10,
+    "accept_records": 10,
+    "unique_event_blocks": 19,
+    "request_GetItem_last": 10,
+    "request_EndSetFlg": 0,
+    "accept_EndSetFlg_last": 10,
+    "accept_GetItem": 7,
+    "accept_DelItem": 8,
+    "accept_order_patterns": {
+      "GetItem>DelItem>EndSetFlg": 4,
+      "DelItem>GetItem>EndSetFlg": 3,
+      "DelItem>EndSetFlg": 1,
+      "EndSetFlg": 2
+    }
+  },
+  "limits": {
+    "script_declarations_reextracted": true,
+    "GetItem_return_value_observed": false,
+    "GetItem_failure_branch_observed": false,
+    "native_RequestMain_or_AcceptMain_reexecuted": false,
+    "automatic_NOWEVENT_write_proven": false,
+    "ENDEVENT_persistence_proven": false,
+    "task_completion_proven": false,
+    "official_deployment_proven": false
+  },
+  "next": "Obtain a complete CRC- and SHA-verified mixed25 GMSV and rerun read-only REQUEST/ACCEPT probes. Script declaration order is now independently reverified; native GetItem return/failure handling and automatic NOWEVENT/ENDEVENT lifecycle remain unresolved."
+}
