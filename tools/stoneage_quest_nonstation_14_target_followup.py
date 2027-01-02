@@ -9,7 +9,8 @@ from pathlib import Path
 import json
 
 from tools import stoneage_quest_condition_action_grammar_inventory as grammar
-from tools.stoneage_character_npc_exchange_reference import CATALOGUE_BLOB\nfrom tools.stoneage_quest_exchange_audit import frozen_catalogue, require
+from tools.stoneage_character_npc_exchange_reference import CATALOGUE_BLOB
+from tools.stoneage_quest_exchange_audit import frozen_catalogue, require
 
 ROOT = Path(__file__).resolve().parents[1] / "research" / "recovered"
 RELATION = ROOT / "STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-SOURCE-RELATION-CANDIDATES-20270102.json"
