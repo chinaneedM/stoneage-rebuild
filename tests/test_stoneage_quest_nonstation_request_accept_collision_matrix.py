@@ -41,7 +41,20 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
                 self.assertIsInstance(row["distinct_accept_condition_terms"], int)
                 self.assertIsInstance(row["request_condition_term_occurrences"], int)
                 self.assertIsInstance(row["accept_condition_term_occurrences"], int)
+                self.assertIsInstance(row["request_condition_group_count"], int)
+                self.assertIsInstance(row["accept_condition_group_count"], int)
+                self.assertEqual(
+                    len(row["condition_group_comparisons"]),
+                    row["request_condition_group_count"] * row["accept_condition_group_count"],
+                )
+                for comparison in row["condition_group_comparisons"]:
+                    self.assertGreaterEqual(comparison["request_group"], 1)
+                    self.assertGreaterEqual(comparison["accept_group"], 1)
+                    self.assertIsInstance(comparison["shared_terms"], list)
             else:
+                self.assertIsNone(row["condition_group_comparisons"])
+                self.assertIsNone(row["request_condition_group_count"])
+                self.assertIsNone(row["accept_condition_group_count"])
                 self.assertIsNone(row["exact_shared_condition_terms"])
                 self.assertIsNone(row["request_condition_term_occurrences"]
                                   if row["condition_comparison_status"] == "request_literal_not_extracted"
