@@ -147,8 +147,15 @@ def _getranditem_source_census():
     doc = __import__("json").loads(raw)
     rows = doc["source_sections"]
     index = {(r[0], r[1]): r for r in rows}
-    actual_sections_sha = sha256(__import__("json").dumps(
+    json_module = __import__("json")
+    actual_sections_sha = sha256(json_module.dumps(
         rows, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    candidate_section_shas = {
+        str(width): sha256(json_module.dumps(
+            [row[:width] for row in rows], ensure_ascii=False, sort_keys=True,
+            separators=(",", ":")).encode()).hexdigest()
+        for width in range(4, max(len(row) for row in rows) + 1)
+    }
     checks = {
         "row_count": len(rows) == 55,
         "unique_source_sections": len(index) == 55,
@@ -163,7 +170,7 @@ def _getranditem_source_census():
         "matched": doc["census"].get("matched_numeric_occurrences"),
         "unmatched": doc["census"].get("unmatched_numeric_occurrences"),
         "actual_sections_sha256": actual_sections_sha,
-        "expected_sections_sha256": doc["census"].get("source_sections_sha256"),
+        "expected_sections_sha256": doc["census"].get("source_sections_sha256"),\n        "candidate_prefix_hashes": candidate_section_shas,
     }))
     return doc, index
 
