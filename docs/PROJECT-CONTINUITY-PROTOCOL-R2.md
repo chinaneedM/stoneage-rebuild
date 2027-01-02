@@ -8,6 +8,8 @@ QUEST_STORY 唯一活动模块，写入仅限 chinaneedM/stoneage-rebuild main�
 
 另新增REQUEST候选原任务家族文件绑定审计，按既有 QUEST09/11/12/13/15/16/21/22/26/31 及 Integration112/65 来源报告，核对27个ACCEPT与全部38条REQUEST候选的原脚本文件SHA；其中15个编号碰撞开窗对应26条候选。该工具与测试已接入专项CI，尚待当前HEAD验收。文件家族同源只证明来源文件被该家族报告收录，不证明 REQUEST 与 ACCEPT 的运行配对、回复或任务完成。
 
+首轮双向物品引用复核已出现两个可区分的来源级候选：QUEST13 开窗24中，event07_1 REQUEST 的 GetItem:2425 与 event07_2 ACCEPT 的 DelItem:2425 重合；QUEST26 开窗47中，event02_2 REQUEST 的 GetItem:2415 与 event02_1 ACCEPT 的 ITEM/DelItem:2415 重合，而 event02_1 REQUEST 的 GetItem:2414 不重合。该结果只提高交叉引用候选的优先级；不证明原客户端实际请求/接受配对、服务执行或物品转移。已将这两项边界写入候选矩阵回归测试。
+
 下一步：先验收当前HEAD的241观察引用规范化、27开窗来源交叉表、26项双向物品引用候选矩阵及38条REQUEST候选家族文件绑定；修复失败后，对可区分的候选逐项复查原始条件、物品交换、标志读写和现有受控输入。来源一致性与操作数重合只能调整候选优先级，不能单独证明运行配对；没有直接回复见证仍维持OPEN。随后转查新的非冻结PC原始证据与服务处理器候选，不重复搜索已完整核验且缺失handler的混合25载体。继续只限PC，PET/地图/NPC/装备冻结、发宠和战斗锁定；PET后续源码仅作比较，不填假返回，保护原件与用户存档，保留历史与回退。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
