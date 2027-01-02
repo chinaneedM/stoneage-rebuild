@@ -74,6 +74,28 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
         self.assertEqual(self.doc["summary"]["service_returns"], 0)
         self.assertEqual(self.doc["summary"]["task_completions"], 0)
 
+    def test_item_reference_overlap_identifies_source_level_handoff_candidates_without_pairing(self):
+        q13 = [row for row in self.rows if row["opening_index"] == 24]
+        self.assertEqual(len(q13), 1)
+        self.assertEqual(q13[0]["request_script"], "jaruga/event/event07_1")
+        self.assertEqual(q13[0]["request_getitem_vs_accept_delitem_overlap"], [2425])
+        q26 = [row for row in self.rows if row["opening_index"] == 47]
+        self.assertEqual(len(q26), 2)
+        q26_by_request = {row["request_script"]: row for row in q26}
+        self.assertEqual(
+            q26_by_request["sainasu/event/event02_2"]["request_getitem_vs_accept_predicate_overlap"],
+            [2415],
+        )
+        self.assertEqual(
+            q26_by_request["sainasu/event/event02_2"]["request_getitem_vs_accept_delitem_overlap"],
+            [2415],
+        )
+        self.assertEqual(
+            q26_by_request["sainasu/event/event02_1"]["request_getitem_vs_accept_predicate_overlap"],
+            [],
+        )
+        self.assertTrue(all(not row["candidate_is_unique_identity"] for row in q26))
+
     def test_document_digest(self):
         body = {key: value for key, value in self.doc.items() if key != "sha256"}
         self.assertEqual(self.doc["sha256"], digest(body))
