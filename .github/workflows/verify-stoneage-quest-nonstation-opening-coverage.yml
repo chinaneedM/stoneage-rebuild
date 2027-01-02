@@ -1,5 +1,7 @@
 name: Verify StoneAge non-station quest opening coverage
 
+# Predicate-projection replay is verified inside the reply-gap matrix against pinned source positions.
+
 on:
   push:
     branches: [main]
