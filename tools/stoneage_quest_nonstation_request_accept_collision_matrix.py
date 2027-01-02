@@ -36,12 +36,22 @@ def report():
                 else "request_literal_not_extracted"
             )
             condition_group_comparisons = None
+            flag_group_comparisons = None
             if condition_comparison_status == "both_literal_extracted":
                 condition_group_comparisons = []
+                flag_group_comparisons = []
                 for request_group_index, request_group in enumerate(request_groups, 1):
                     request_group_terms = {tuple(term) for term in request_group}
+                    request_flag_terms = {
+                        tuple(term[:3]) for term in request_group
+                        if term[0] in ("ENDEV", "NOWEV")
+                    }
                     for accept_group_index, accept_group in enumerate(accept_groups, 1):
                         accept_group_terms = {tuple(term) for term in accept_group}
+                        accept_flag_terms = {
+                            tuple(term[:3]) for term in accept_group
+                            if term[0] in ("ENDEV", "NOWEV")
+                        }
                         shared = sorted(
                             request_group_terms & accept_group_terms,
                             key=lambda term: (term[0], term[1], term[2],
@@ -54,6 +64,34 @@ def report():
                             request_distinct_terms=len(request_group_terms),
                             accept_distinct_terms=len(accept_group_terms),
                             shared_terms=[list(term) for term in shared],
+                        ))
+                        flag_group_comparisons.append(dict(
+                            request_group=request_group_index,
+                            accept_group=accept_group_index,
+                            request_endev_reads=[list(term) for term in sorted(
+                                term for term in request_flag_terms if term[0] == "ENDEV"
+                            )],
+                            request_nowev_reads=[list(term) for term in sorted(
+                                term for term in request_flag_terms if term[0] == "NOWEV"
+                            )],
+                            accept_endev_reads=[list(term) for term in sorted(
+                                term for term in accept_flag_terms if term[0] == "ENDEV"
+                            )],
+                            accept_nowev_reads=[list(term) for term in sorted(
+                                term for term in accept_flag_terms if term[0] == "NOWEV"
+                            )],
+                            request_endflag_vs_accept_endev_numbers=sorted(
+                                request_flags & {term[2] for term in accept_flag_terms if term[0] == "ENDEV"}
+                            ),
+                            request_endflag_vs_accept_nowev_numbers=sorted(
+                                request_flags & {term[2] for term in accept_flag_terms if term[0] == "NOWEV"}
+                            ),
+                            accept_endflag_vs_request_endev_numbers=sorted(
+                                accept_flags & {term[2] for term in request_flag_terms if term[0] == "ENDEV"}
+                            ),
+                            accept_endflag_vs_request_nowev_numbers=sorted(
+                                accept_flags & {term[2] for term in request_flag_terms if term[0] == "NOWEV"}
+                            ),
                         ))
             request_getitem = set(candidate["item_refs"].get("GetItem", []))
             request_delitem = set(candidate["item_refs"].get("DelItem", []))
@@ -88,6 +126,7 @@ def report():
                 request_condition_group_count=len(request_groups) if request_groups is not None else None,
                 accept_condition_group_count=len(accept_groups) if accept_groups is not None else None,
                 condition_group_comparisons=condition_group_comparisons,
+                flag_group_comparisons=flag_group_comparisons,
                 distinct_request_condition_terms=len(request_terms) if request_groups is not None else None,
                 distinct_accept_condition_terms=len(accept_terms) if accept_groups is not None else None,
                 request_condition_term_occurrences=(
