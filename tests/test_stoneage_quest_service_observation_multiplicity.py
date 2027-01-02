@@ -54,7 +54,8 @@ class ServiceObservationMultiplicity(unittest.TestCase):
             self.assertEqual(row["observation_count"], len(row["observations"]))
             for observation in row["observations"]:
                 self.assertEqual(len(observation["trace_sha256"]), 64)
-                self.assertIsInstance(observation["offset"], int)
+                self.assertIsInstance(observation["reference_index"], int)
+                self.assertIn(observation["reference_field"], ("offset", "index"))
                 self.assertIn(observation["reference_kind"], ("prior_offset", "current_index"))
 
 
