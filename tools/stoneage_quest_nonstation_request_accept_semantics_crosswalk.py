@@ -98,6 +98,12 @@ def report():
         require(row_owners and all(row["original_script_sha"] == script_shas[key[0]]
                                    for row in row_owners),
                 "NPC CREATE references do not bind the same source script")
+        same_script_candidates = [
+            dict(path=candidate["path"], ordinal=candidate["ordinal"],
+                 ordinal_delta=key[1] - candidate["ordinal"])
+            for candidate in request_candidates.get(opening["number"], [])
+            if candidate["path"] == key[0]
+        ]
         source_block = source_blocks[key]
         condition_record = condition_details.get(key)
         require(condition_record is not None and condition_record[0] is not None
@@ -147,6 +153,9 @@ def report():
                     )
                     for candidate in request_candidates.get(opening["number"], [])
                 ],
+                same_script_candidate_count=len(same_script_candidates),
+                same_script_candidates=same_script_candidates,
+                same_script_match_is_not_identity_proof=True,
                 number_only_candidates_are_not_identity_proof=True,
             ),
             request_pair=pair_summary,
