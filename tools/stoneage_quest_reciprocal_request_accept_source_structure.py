@@ -237,7 +237,7 @@ def _flag_mutation_crosswalk(q13, q26):
     )
     require(
         _file_blob("research/mechanics/STONEAGE-EXCHANGEMAN-MUTATION-CORE-R1.md")
-        == "8e8d8603dec903cc81ad256dfbdbb7495e1fdd88"
+        == "2f00ed354c0dabb8492cc89369498d3144d45207"
         and _file_blob("tools/stoneage_exchangeman_mutation_model.py")
         == "205924bd24db6e642cc74abb1f68dfcb62e5f6e9"
         and _file_blob("tests/test_stoneage_exchangeman_mutation_model.py")
@@ -352,7 +352,7 @@ def _flag_mutation_crosswalk(q13, q26):
     )
     return dict(
         fixed_descendant_semantics=dict(
-            source_document_git_blob="8e8d8603dec903cc81ad256dfbdbb7495e1fdd88",
+            source_document_git_blob="2f00ed354c0dabb8492cc89369498d3144d45207",
             executable_reference_model_git_blob="205924bd24db6e642cc74abb1f68dfcb62e5f6e9",
             regression_test_git_blob="99011d38d12a07093e269a33110e79666af2c6ea",
             inspected_descendant_commits=[
