@@ -29,6 +29,20 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(x["player_write"])
             self.assertFalse(x["task_completion"])
 
+    def test_operand_shapes_are_syntax_only_and_cover_all_targets(self):
+        r = self.report
+        self.assertEqual(sum(r["operand_shapes"].values()), 241)
+        self.assertEqual(sum(sum(v.values()) for v in r["service_operand_shapes"].values()), 241)
+        self.assertEqual(set(r["service_operand_shapes"]), set(r["services"]))
+        allowed = {"json_nested_array", "json_array", "json_object",
+                   "integer_literal", "comma_delimited", "opaque_literal"}
+        self.assertTrue(set(r["operand_shapes"]) <= allowed)
+        for row in r["rows"]:
+            self.assertIn(row["operand_shape"], allowed)
+            self.assertFalse(row["service_return_observed"])
+            self.assertFalse(row["player_write"])
+            self.assertFalse(row["task_completion"])
+
     def test_service_command_names_are_not_interchangeable(self):
         expected = {"roster_check": "DelPet", "random_item": "GetRandItem",
                     "transfer": "NpcWarp", "add_pet": "GetPet"}
