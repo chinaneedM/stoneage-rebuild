@@ -3,6 +3,7 @@
 This is a source metadata join, not a runtime trace, reply witness or completion claim.
 """
 from collections import Counter
+from hashlib import sha256
 import json
 
 from tools import stoneage_quest_nonstation_opening_coverage as coverage
