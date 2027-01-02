@@ -1,3 +1,4 @@
+import json
 import unittest
 
 # Coverage only: source comparisons never substitute for a direct response.
@@ -40,6 +41,26 @@ class NonstationOpeningCoverageTests(unittest.TestCase):
         self.assertTrue(all(row["reply_gap_review"]["comparisons"] >= 0 for row in pending))
         self.assertTrue(all(row["reply_gap_review"]["expectations"] >= 0 for row in pending))
         self.assertTrue(all(row["reply_gap_review"]["other_selections"] >= 0 for row in pending))
+
+    def test_emit_compact_pending_source_targets_for_next_branch_audit(self):
+        pending = [row for row in self.entries if row["status"] == "opening_only"]
+        self.assertEqual(len(pending), 27)
+        targets = [{
+            "index": row["index"],
+            "number": row["number"],
+            "script": row["script"],
+            "ordinal": row["ordinal"],
+            "group": row["group"],
+            "section_sha256": row["section"],
+            "header": row["header"],
+            "field30": row["field30"],
+            "comparisons": row["reply_gap_review"]["comparisons"],
+            "expectations": row["reply_gap_review"]["expectations"],
+            "other_selections": row["reply_gap_review"]["other_selections"],
+        } for row in pending]
+        self.assertTrue(all(row["witness_count"] == 0 for row in pending))
+        print("QUEST_NONSTATION_PENDING_BRANCH_TARGETS " +
+              json.dumps(targets, sort_keys=True, separators=(",", ":")))
 
     def test_four_terminal_inputs_remain_opening_only_and_unresolved(self):
         for index in (11, 32, 53, 54):
