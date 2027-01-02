@@ -56,6 +56,9 @@ def verify():
     require(git_blob(priority_raw) == PRIORITY_BLOB, "priority report blob changed")
     require(git_blob(chain_raw) == CHAIN_BLOB, "controlled request chain blob changed")
     cat, priority, chain = map(json.loads, (catalogue_raw, priority_raw, chain_raw))
+    item_names_raw = _read(ITEM_NAMES)
+    require(git_blob(item_names_raw) == ITEM_NAMES_BLOB, "item-name crosswalk blob changed")
+    item_names = json.loads(item_names_raw)
     require(doc["schema"] == "stoneage.quest.seimu.event01.three-stage-endev-dependency-chain.r1",
             "Seimu dependency report schema changed")
     require(doc["sources"] == dict(
