@@ -4,6 +4,7 @@ import unittest
 # Coverage only: source comparisons never substitute for a direct response.
 
 from tools import stoneage_quest_nonstation_opening_coverage as audit
+from tools.stoneage_quest_exchange_audit import frozen_catalogue
 from tools.stoneage_quest_request_probe import digest
 
 
@@ -46,13 +47,28 @@ class NonstationOpeningCoverageTests(unittest.TestCase):
         from tools import stoneage_quest_request_accept_openings as openings
         _, table = openings.index.collect()
         targets = openings._targets(table)
-        prefix = list(openings._ordinary(targets))[:20]
-        print("QUEST_ACCEPT_TARGET_PREFIX " +
-              json.dumps([list(row) for row in prefix], separators=(",", ":")))
-        pending = self.by_index[12]
-        print("QUEST_INDEX12_SOURCE_IDENTITY " + json.dumps({
-            "accept_target": list(prefix[12]),
-            "opening_ledger": {k: pending[k] for k in ("index", "script", "ordinal", "number", "group", "section")},
+        prefix = list(openings._ordinary(targets))
+        catalogue = frozen_catalogue()
+        blocks = {(row["script_path"], row["script_block_ordinal"]): row
+                  for row in catalogue["source_event_blocks"]}
+        pending = [row for row in self.entries if row["status"] == "opening_only"]
+        self.assertEqual(len(prefix), 62)
+        for row in pending:
+            index = row["index"]
+            self.assertGreaterEqual(index, 7)
+            self.assertLess(index, len(prefix))
+            self.assertEqual(prefix[index],
+                             (row["script"], row["ordinal"], row["group"]))
+            block = blocks[row["script"], row["ordinal"]]
+            self.assertEqual(block["raw_type"], "ACCEPT")
+            self.assertEqual(block["event_number"], row["number"])
+            self.assertEqual(
+                block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                row["section"])
+        print("QUEST_NONSTATION_ACCEPT_SOURCE_BINDINGS " + json.dumps({
+            "pending_openings": len(pending),
+            "exact_accept_source_bindings": len(pending),
+            "source_section_hashes": len({row["section"] for row in pending}),
         }, sort_keys=True, separators=(",", ":")))
 
     def test_emit_compact_pending_source_targets_for_next_branch_audit(self):
