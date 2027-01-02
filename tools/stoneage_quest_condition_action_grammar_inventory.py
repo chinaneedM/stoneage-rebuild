@@ -55,6 +55,8 @@ def _parse_condition(expression):
 
 def _operand_shape(value):
     """Syntactic classification only; values are not interpreted as item/service results."""
+    if not isinstance(value, str):
+        return "non_text"
     if value == "":
         return "empty"
     if re.fullmatch(r"[0-9]+", value):
