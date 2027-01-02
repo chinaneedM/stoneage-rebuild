@@ -76,8 +76,7 @@ def verify():
                 and block["source_section_decoded_cp950_normalized_UTF8_sha256"] == row["section_sha256"]
                 and block["condition_expression_decoded_cp950_UTF8_sha256"] == row["condition_sha256"],
                 "ACCEPT section or condition binding changed")
-        require(row["condition"] == block["condition_expression"]
-                and row["source_operations"] == block["source_operations"]
+        require(row["source_operations"] == block["source_operations"]
                 and row["item_numeric_refs"] == block["item_numeric_refs"]
                 and row["end_set_flags"] == block["end_set_flags"],
                 "ACCEPT metadata projection changed")
@@ -88,7 +87,6 @@ def verify():
                 actual_requests.append(dict(
                     ordinal=item["script_block_ordinal"],
                     event_number=item["event_number"],
-                    condition=item["condition_expression"],
                     condition_sha256=item["condition_expression_decoded_cp950_UTF8_sha256"],
                     source_operations=item["source_operations"],
                     item_numeric_refs=item["item_numeric_refs"],
@@ -108,7 +106,6 @@ def verify():
                     event_number=item["event_number"], raw_type=item["raw_type"],
                     source_eventno_line=item["source_eventno_line"],
                     source_type_line=item["source_type_line"],
-                    condition=item["condition_expression"],
                     section_sha256=item["source_section_decoded_cp950_normalized_UTF8_sha256"],
                 ))
     require(report["source_format_anomalies"] == anomalies
