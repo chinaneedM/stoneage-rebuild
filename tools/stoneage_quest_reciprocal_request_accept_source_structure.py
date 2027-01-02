@@ -365,7 +365,7 @@ def _flag_mutation_crosswalk(q13, q26):
             scope="FIXED_DESCENDANT_MUTATION_CORE_NOT_AUTHENTICATED_MIXED25_DEPLOYMENT",
         ),
         same_GMSV_call_boundary=dict(
-            carrier_exe_sha256=birth_receipt["carrier_sha256"],
+            carrier_exe_sha256=two_station.birth.report()["carrier_sha256"],
             branch_accept_routes=route_rows,
             clean_helper_entry_stops=cleanup_rows,
             cleanup_report_git_blob="c9bc6d5c2319f23aae750312a2abf44daec1d600",
