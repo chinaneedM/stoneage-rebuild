@@ -9,6 +9,8 @@ QUEST31_PATH = "STONEAGE-QUEST31-FOUR-VILLAGE-EVENT09-12-SOURCE-R1.json"
 QUEST31_BLOB = "0a17857fc55fd5884963d1c00ffeb292ebc9f59b"
 TARGETS = {
     51: ("sainasu/event/event09", 0, 9),
+    53: ("sainasu/event/event10", 1, 10),
+    54: ("sainasu/event/event11", 0, 11),
     52: ("sainasu/event/event10", 0, 10),
     55: ("sainasu/event/event11", 1, 11),
 }
