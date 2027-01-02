@@ -19,6 +19,8 @@ PRIORITY = "STONEAGE-QUEST-NONSTATION-PRIORITY-REQUEST-ACCEPT-RAW-CONDITIONS-202
 PRIORITY_BLOB = "87c69ca409e2415e0cdb092c6b2bd915dce338c5"
 CHAIN = "STONEAGE-QUEST-REQUEST-CHAIN-20261225.json"
 CHAIN_BLOB = "85b1a1587a69e621225c0c1db0b558c245aea448"
+ITEM_NAMES = "STONEAGE-INTEGRATION72-DREAM-SAGE-FOUR-ITEM-TW1-ORIGINAL-PIXEL-SOURCE-R1.json"
+ITEM_NAMES_BLOB = "ea741a92546924fceda7ee56a7ef33a7a3cdc6b5"
 
 
 def _read(name):
@@ -61,6 +63,7 @@ def verify():
         priority_raw_condition_report_git_blob=PRIORITY_BLOB,
         controlled_request_chain_git_blob=CHAIN_BLOB,
         controlled_request_chain_carrier_sha256="d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+        integration72_item_name_crosswalk_git_blob=ITEM_NAMES_BLOB,
     ), "Seimu source pins changed")
 
     blocks, scripts = cat["source_event_blocks"], {
@@ -103,7 +106,8 @@ def verify():
         accept_end_set_flags={"32": 32, "33": 33, "34": 34},
         stage33_requires_stage32=True, stage34_requires_stages32and33=True,
         endev4_has_two_competing_source_writers=True,
-        priority_edges_59_60_resolved_by_this_chain=True,
+        priority_edges_59_60_explained_except_endev4_source=True,
+        endev4_source_unresolved=True,
     ), "Seimu chain summary changed")
 
     # The only source candidates for the ENDEV=4 prerequisite retained here.
@@ -170,6 +174,32 @@ def verify():
             == "LV>34&ENDEV=4&ENDEV=33&ENDEV=32&ENDEV=34"
             and doc["post_sequence_branches"]["separate_high_gate_request"]["event_number"] == 173,
             "post-sequence branches changed")
+    source_names = {row["item_id"]: row for row in item_names["original_source_item_and_cross_carrier_pixel_candidates"]
+                    if row["item_id"] in (2603, 2604, 2605, 2606)}
+    expected_names = {2603: "先見之光", 2604: "空想的衣服",
+                      2605: "空想的帽子", 2606: "空想的豎琴"}
+    require(set(source_names) == set(expected_names), "Dream Sage item name candidate set changed")
+    report_names = {row["item_id"]: row for row in doc["item_name_candidates"]["items"]}
+    require(set(report_names) == set(expected_names)
+            and doc["item_name_candidates"]["scope"] ==
+            "CROSS_CARRIER_SHORT_NAME_CANDIDATES_NOT_SAME_DEPLOYMENT_AUTHENTICATION",
+            "cross-carrier item name scope changed")
+    for item_id, name in expected_names.items():
+        source = source_names[item_id]
+        row = report_names[item_id]
+        require(source["source_item_short_name"] == name
+                and row["source_item_short_name"] == name
+                and row["source_a_full_94_field_row_sha256"] == source["source_a_full_94_field_row_sha256"]
+                and row["source_b_full_94_field_row_sha256"] == source["source_b_full_94_field_row_sha256"]
+                and source["source_item_and_TW1_graphics_authenticated_same_official_deployment"] is False
+                and row["source_item_and_TW1_graphics_authenticated_same_official_deployment"] is False,
+                "cross-carrier item name row or version boundary changed")
+    for stage in doc["stages"]:
+        reward_id = stage["accept"]["accept_get_item_ids"][0]
+        require(stage["request"]["request_item_name_candidate"] == expected_names[2603]
+                and stage["accept"]["accept_reward_item_name_candidate"] == expected_names[reward_id],
+                "stage item label candidate changed")
+
     require(doc["limits"]["endev4_writer_identity_unresolved"]
             and doc["limits"]["exact_runtime_order_not_proven"]
             and doc["limits"]["generic_request_accept_callback_pattern_is_cross_sample_only"]
