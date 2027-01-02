@@ -9,14 +9,17 @@ on:
       - 'tools/stoneage_quest_nonstation_private_archive_source_recheck.py'
       - 'tools/stoneage_quest_nonstation_request_accept_source_relation_candidates.py'
       - 'tools/stoneage_quest_nonstation_request_accept_npc_source_bindings.py'
+      - 'tools/stoneage_quest_nonstation_priority_request_accept_raw_conditions.py'
       - 'tests/test_stoneage_quest_nonstation_source_branch_inventory.py'
       - 'tests/test_stoneage_quest_nonstation_private_archive_source_recheck.py'
       - 'tests/test_stoneage_quest_nonstation_request_accept_source_relation_candidates.py'
       - 'tests/test_stoneage_quest_nonstation_request_accept_npc_source_bindings.py'
+      - 'tests/test_stoneage_quest_nonstation_priority_request_accept_raw_conditions.py'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PENDING-SOURCE-TARGETS-20261227.json'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PRIVATE-ARCHIVE-SOURCE-RECHECK-20270102.json'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-SOURCE-RELATION-CANDIDATES-20270102.json'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-NPC-SOURCE-BINDINGS-20270102.json'
+      - 'research/recovered/STONEAGE-QUEST-NONSTATION-PRIORITY-REQUEST-ACCEPT-RAW-CONDITIONS-20270102.json'
       - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json'
   pull_request:
     branches: [main]
@@ -66,3 +69,7 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_nonstation_request_accept_npc_source_bindings -v
       - name: Print REQUEST/ACCEPT NPC source binding crosswalk
         run: python -m tools.stoneage_quest_nonstation_request_accept_npc_source_bindings
+      - name: Verify ten priority REQUEST/ACCEPT raw condition pairs
+        run: python -m unittest tests.test_stoneage_quest_nonstation_priority_request_accept_raw_conditions -v
+      - name: Print ten priority REQUEST/ACCEPT raw condition pairs
+        run: python -m tools.stoneage_quest_nonstation_priority_request_accept_raw_conditions
