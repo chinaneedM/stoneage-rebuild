@@ -23,6 +23,7 @@ def report():
     groups = {row["event_number"]: row for row in index["groups"]}
     pairs = {row["event_number"]: row for row in index["pairs"]}
     cat = frozen_catalogue()
+    script_shas = {row["path"]: row["original_sha256"] for row in cat["source_scripts"]}
     owners = {}
     for row in cat["source_creation_references"]:
         owners.setdefault(row["original_script_path"], []).append(row)
@@ -84,13 +85,13 @@ def report():
                 request=None, selected_accept_condition=None,
             )
         row_owners = owners.get(key[0], [])
-        require(row_owners and all(row["original_script_sha"] == source["script_sha256"]
+        require(row_owners and all(row["original_script_sha"] == script_shas[key[0]]
                                    for row in row_owners),
                 "NPC CREATE references do not bind the same source script")
         rows.append(dict(
             opening_index=opening["index"], number=opening["number"],
             script=key[0], ordinal=key[1], group=group,
-            source_file_sha256=source["script_sha256"],
+            source_file_sha256=script_shas[key[0]],
             section_sha256=source["section"], condition_sha256=source["condition"],
             syntax=source["syntax"], group_sizes=source["group_sizes"],
             accept_classification=source["classification"],
