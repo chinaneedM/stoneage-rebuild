@@ -16,6 +16,10 @@ REPORTS = {
              "0cdd6b8f63c9620e47259d8f0b74649e1efb25b0"),
     "dream": ("STONEAGE-QUEST09-DREAM-CAVE-ORIGINAL-CONTROLS-R1.json",
               "6e4606c26256f93875362326d2005cfa68a8d68e"),
+    "event13": ("STONEAGE-INTEGRATION112-FOOTPRINT-NPC-EVENT13-SOURCE-R1.json",
+                "a5c8096276bdd9b6c1a40a81f85684bc5458952d"),
+    "genou": ("STONEAGE-INTEGRATION65-GENOU-THREE-SCRIPTS-25-ITEMS-18-TW1-CANDIDATES-R1.json",
+              "6676bc788f897bfa42f6ad67220e700f4d106db5"),
 }
 TARGETS = {
     0: ("extra/event/hougyoku", 0, 45, "hougyoku"),
@@ -24,13 +28,15 @@ TARGETS = {
     16: ("jaruga/event/event01_1", 0, 1, "herb"),
     59: ("seimu/event/event01_2", 1, 34, "dream"),
     60: ("seimu/event/event01_2", 2, 33, "dream"),
+    57: ("sainasu/event/event13_1", 0, 13, "event13"),
+    58: ("sainasu/event/genou_1", 0, 42, "genou"),
 }
 
 
 def _contains_source_pin(value, path, sha):
     if isinstance(value, dict):
         path_values = [v for k, v in value.items() if k in
-                       ("path", "original_event_script_path", "script_path", "source_path")]
+                       ("path", "original_event_script_path", "original_event13_script", "source_path", "script_path")]
         hash_values = [v for k, v in value.items() if "sha256" in k.lower() or k == "sha"]
         if path in path_values and sha in hash_values:
             return True
