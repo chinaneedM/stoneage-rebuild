@@ -1,0 +1,169 @@
+{
+  "schema": "stoneage.quest.quiz.member-certificate-first-issue-source.r1",
+  "date": "2027-01-02",
+  "scope": "PC_MIXED25_PRIVATE_SOURCE_REPLAY_NOT_OFFICIAL_DEPLOYMENT_AUTHENTICATION",
+  "source": {
+    "npc_archive_sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
+    "npc_archive_members": 2205,
+    "all_member_crc_passed": true,
+    "catalogue_git_blob": "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
+    "quiz_create": {
+      "path": "quiz/quiz.create",
+      "bytes": 1705,
+      "sha256": "364951c326a4d4dac81e2d1162ddc06af91ced0b01992a3234d052fabb355eb6"
+    },
+    "quiz_equiz_01": {
+      "path": "quiz/equiz_01",
+      "bytes": 1211,
+      "sha256": "248157ddc2b3d061d8acaa6b084c7ec5a69fa69a14ea5c01d95c2fcb165fcdb9"
+    },
+    "quiz_equiz_02": {
+      "path": "quiz/equiz_02",
+      "bytes": 1716,
+      "sha256": "c5b9ff6e85d8f392cc2a668c70de7f3c0a3adcbb0d1e5688006d7a153e999818"
+    }
+  },
+  "first_issue": {
+    "script": "quiz/equiz_01",
+    "script_sha256": "248157ddc2b3d061d8acaa6b084c7ec5a69fa69a14ea5c01d95c2fcb165fcdb9",
+    "event_number": 44,
+    "type": "REQUEST",
+    "condition": "LV>0",
+    "condition_sha256": "560ee2df77296615f0e9d4bacf97fa85a3acc9f55ebd762bfc0743c7ec7d9275",
+    "section_sha256": "33e6035597926ed55e54a51593086d91b806a3fdbc9fd8bb8b07f895a25b0f7b",
+    "source_lines": {
+      "EventNo": 29,
+      "TYPE": 30,
+      "EVENT": 31,
+      "GetItem": 38
+    },
+    "GetItem": {
+      "raw_operand": "2753",
+      "line_sha256": "377ef7053bf2d9862c9eeb9e38a6cded1bc36187e9dd32055fbe2650f4259b53"
+    },
+    "create_placements": [
+      {
+        "create_path": "quiz/quiz.create",
+        "create_sha256": "364951c326a4d4dac81e2d1162ddc06af91ced0b01992a3234d052fabb355eb6",
+        "brace_ordinal": 1,
+        "block_sha256": "9014d2e0e7d851b8b7b72355bb92f8971b368fdfc5a4be1652ec144c66906b1d",
+        "floor": 810,
+        "borncorner": [
+          29,
+          16,
+          29,
+          16
+        ],
+        "graphic_alias": 100000,
+        "npc_name": "魁司",
+        "script": "quiz/equiz_01"
+      },
+      {
+        "create_path": "quiz/quiz.create",
+        "create_sha256": "364951c326a4d4dac81e2d1162ddc06af91ced0b01992a3234d052fabb355eb6",
+        "brace_ordinal": 4,
+        "block_sha256": "e1320711879be46c6c0365a36ce8950217866ca26f35e181dd6000f45271961e",
+        "floor": 850,
+        "borncorner": [
+          29,
+          16,
+          29,
+          16
+        ],
+        "graphic_alias": 100000,
+        "npc_name": "魁司",
+        "script": "quiz/equiz_01"
+      }
+    ],
+    "interpretation": "The original REQUEST block offers item 2753 to a player satisfying LV>0; GetItem:2753 is the source reward operand. The NPC placement is independently linked by the frozen CREATE catalogue."
+  },
+  "follow_up_accept": {
+    "script": "quiz/equiz_02",
+    "script_sha256": "c5b9ff6e85d8f392cc2a668c70de7f3c0a3adcbb0d1e5688006d7a153e999818",
+    "event_number": 44,
+    "type": "ACCEPT",
+    "condition": "NOWEV=44&ITEM=2753",
+    "condition_sha256": "da91e840a62c0f9fac7f10da57ea76d57163223b7986e536590cc07d8d0eab94",
+    "section_sha256": "da03ced56574be0ceac17281b1b109efff31692df3ff933d23c64d0f0cb7e1d6",
+    "source_lines": {
+      "EventNo": 38,
+      "TYPE": 39,
+      "EVENT": 40,
+      "GetPet": 44,
+      "DelItem": 45,
+      "EndSetFlg": 46
+    },
+    "commands": {
+      "GetPet": {
+        "raw_operand": "14",
+        "line_sha256": "2fa3a66f2bbe5121bd8b038218adf85d40b7443d88dc5ecc51de5826055528e6"
+      },
+      "DelItem": {
+        "raw_operand": "2753",
+        "line_sha256": "1fe76f892033ca58d1d06c51b87fc5926ce6d204fabb562187a6711b5d7980c7"
+      },
+      "EndSetFlg": {
+        "raw_operand": "44",
+        "line_sha256": "caaac3fd08e2e892e19009cbc7776baec7d88786e71aca2b6fe29d9de3709308"
+      }
+    },
+    "create_placements": [
+      {
+        "brace_ordinal": 2,
+        "block_sha256": "6425c9ea08a35f3b72a8aad307acc24f90585a5de9c40bd7ee7dd86d89e43703",
+        "floor": 810,
+        "borncorner": [
+          28,
+          16,
+          28,
+          16
+        ],
+        "graphic_alias": 100015,
+        "npc_name": "伊那多"
+      },
+      {
+        "brace_ordinal": 5,
+        "block_sha256": "db568083fa2f032d1f282d254496f573c9c3e3ec067b7f143debc5a141c6dca4",
+        "floor": 850,
+        "borncorner": [
+          28,
+          16,
+          28,
+          16
+        ],
+        "graphic_alias": 100015,
+        "npc_name": "伊那多"
+      }
+    ],
+    "interpretation": "The follow-up ACCEPT block requires the current event 44 state and item 2753; source commands request pet instance 14, delete item 2753, then set flag 44. This is source order, not proof of runtime service return."
+  },
+  "reissue": {
+    "script": "quiz/equiz_02",
+    "event_number": 47,
+    "type": "MESSAGE",
+    "condition": "LV>0&ENDEV=44&PET=77-12&ITEM!=2759&ITEM!=2753",
+    "condition_sha256": "98765dda7ba569a25c74e910394cfd2e349a95f2522315436bf5e5e9f60e1edf",
+    "section_sha256": "0666830ced4ac7ca6642524950592106a521f7d040b83c8ad9f6e8f7727a964e",
+    "source_lines": {
+      "EventNo": 22,
+      "TYPE": 23,
+      "EVENT": 24,
+      "GetItem": 27
+    },
+    "GetItem": {
+      "raw_operand": "2753",
+      "line_sha256": "377ef7053bf2d9862c9eeb9e38a6cded1bc36187e9dd32055fbe2650f4259b53"
+    },
+    "interpretation": "A separate message block has a GetItem:2753 operand when the literal condition is met. This is a source-level reissue branch, distinct from the first issue request."
+  },
+  "limits": {
+    "original_request_executed": false,
+    "actual_player_inventory_write_observed": false,
+    "follow_up_accept_executed": false,
+    "reissue_runtime_grant_observed": false,
+    "official_early_deployment_authenticated": false,
+    "source_text_exported": false,
+    "event44_request_semantics": "SOURCE_DECLARED_REQUEST_WITH_GETITEM_OPERAND",
+    "natural_route_status": "SOURCE_PATH_IDENTIFIED_RUNTIME_PLAYTHROUGH_NOT_VERIFIED"
+  }
+}
