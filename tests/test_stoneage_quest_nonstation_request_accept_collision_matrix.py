@@ -57,10 +57,19 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
                 self.assertIsInstance(row[field], list)
             self.assertIsInstance(row["request_delitem_ids"], list)
             self.assertIsInstance(row["request_flag_writers"], list)
-            self.assertIsInstance(row["request_flag_tests"], list)
-            self.assertIsInstance(row["request_writes_accept_reads"], list)
-            self.assertIsInstance(row["accept_writes_request_reads"], list)
             self.assertIsInstance(row["shared_written_flags"], list)
+            if row["request_condition_terms"] is None:
+                self.assertIsNone(row["request_flag_tests"])
+                self.assertIsNone(row["accept_writes_request_reads"])
+            else:
+                self.assertIsInstance(row["request_flag_tests"], list)
+                self.assertIsInstance(row["accept_writes_request_reads"], list)
+            if row["accept_condition_source_status"] == "literal_not_in_prior_condition_ledger":
+                self.assertIsNone(row["accept_flag_tests"])
+                self.assertIsNone(row["request_writes_accept_reads"])
+            else:
+                self.assertIsInstance(row["accept_flag_tests"], list)
+                self.assertIsInstance(row["request_writes_accept_reads"], list)
             if row["accept_condition_source_status"] == "literal_not_in_prior_condition_ledger":
                 self.assertIsNone(row["accept_flag_tests"])
                 self.assertEqual(row["request_writes_accept_reads"], [])
