@@ -26,6 +26,9 @@ on:
       - 'tools/stoneage_quest_nonstation_quest21_source_branch_join.py'
       - 'tests/test_stoneage_quest_nonstation_quest21_source_branch_join.py'
       - 'research/recovered/STONEAGE-QUEST21-LIULI-ORIGINAL-SOURCE-COMPARISON-R1.json'
+      - 'tools/stoneage_quest_nonstation_quest26_source_branch_join.py'
+      - 'tests/test_stoneage_quest_nonstation_quest26_source_branch_join.py'
+      - 'research/recovered/STONEAGE-QUEST26-SHELL-FLOWER-FLAG2-SOURCE-R1.json'
       - 'tools/stoneage_quest_nonstation_quest31_source_branch_join.py'
       - 'tests/test_stoneage_quest_nonstation_quest31_source_branch_join.py'
       - 'research/recovered/STONEAGE-QUEST31-FOUR-VILLAGE-EVENT09-12-SOURCE-R1.json'
@@ -85,5 +88,7 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest22_source_branch_join -v
       - name: Verify QUEST21 source branch for one pending opening
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest21_source_branch_join -v
+      - name: Verify QUEST26 source branch for one pending opening
+        run: python -m unittest tests.test_stoneage_quest_nonstation_quest26_source_branch_join -v
       - name: Verify QUEST31 source branches for three pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest31_source_branch_join -v
