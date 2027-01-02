@@ -43,16 +43,31 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
                 self.assertIsInstance(row["accept_condition_term_occurrences"], int)
                 self.assertIsInstance(row["request_condition_group_count"], int)
                 self.assertIsInstance(row["accept_condition_group_count"], int)
-                self.assertEqual(
-                    len(row["condition_group_comparisons"]),
-                    row["request_condition_group_count"] * row["accept_condition_group_count"],
+                expected_group_pairs = (
+                    row["request_condition_group_count"] * row["accept_condition_group_count"]
                 )
+                self.assertEqual(len(row["condition_group_comparisons"]), expected_group_pairs)
+                self.assertEqual(len(row["flag_group_comparisons"]), expected_group_pairs)
                 for comparison in row["condition_group_comparisons"]:
                     self.assertGreaterEqual(comparison["request_group"], 1)
                     self.assertGreaterEqual(comparison["accept_group"], 1)
                     self.assertIsInstance(comparison["shared_terms"], list)
+                for comparison in row["flag_group_comparisons"]:
+                    self.assertGreaterEqual(comparison["request_group"], 1)
+                    self.assertGreaterEqual(comparison["accept_group"], 1)
+                    for field in ("request_endev_reads", "request_nowev_reads",
+                                  "accept_endev_reads", "accept_nowev_reads"):
+                        self.assertIsInstance(comparison[field], list)
+                        self.assertTrue(all(len(term) == 3 and type(term[2]) is int
+                                            for term in comparison[field]))
+                    for field in ("request_endflag_vs_accept_endev_numbers",
+                                  "request_endflag_vs_accept_nowev_numbers",
+                                  "accept_endflag_vs_request_endev_numbers",
+                                  "accept_endflag_vs_request_nowev_numbers"):
+                        self.assertIsInstance(comparison[field], list)
             else:
                 self.assertIsNone(row["condition_group_comparisons"])
+                self.assertIsNone(row["flag_group_comparisons"])
                 self.assertIsNone(row["request_condition_group_count"])
                 self.assertIsNone(row["accept_condition_group_count"])
                 self.assertIsNone(row["exact_shared_condition_terms"])
