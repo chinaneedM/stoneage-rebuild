@@ -159,5 +159,5 @@
     "official_1_82_deployment_authenticated": false
   },
   "method_boundary": "Real caller instructions from the exact GMSV callsites are executed. Only the callee return is injected as zero; the full callee, inventory transaction, and task script are not executed. This tests return propagation, not a real gameplay failure.",
-  "tool_sha256": "a2aa27674e1547df9bf27e1c2c5697ad376e3f620090965c1703906d638f9158"
+  "tool_sha256": "0c220c793320c5682cf8f3aee6c8f3ab3f92874038a73c3a26718c3045b2cc07"
 }
