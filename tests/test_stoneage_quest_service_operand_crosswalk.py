@@ -75,16 +75,12 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         random_rows = [x for x in self.report["rows"]
                        if (x["script"], x["ordinal"], x["service"])
                        == ("extra/event/M_1000", 4, "random_item")]
-        self.assertEqual(len(random_rows), 1)
-        random_row = random_rows[0]
-        self.assertEqual(random_row["detail_source"], "O70")
-        self.assertEqual(random_row["command"], "GetRandItem")
-        self.assertEqual(random_row["operand_source_line"], 55)
-        self.assertEqual(random_row["operand_source_line_sha256"],
-                         "cce0d720166c3a2a8d5e8e7ce112b0fc31e38fa890954fa9bdc9b53e36467ad4")
-        self.assertEqual(random_row["operand_shape"], "COMMA_NUMERIC_ID_LIST")
-        self.assertEqual(random_row["candidate_id_lists"], [list(range(13061, 13074))])
-        self.assertTrue(random_row["itemset_candidate_source_verified"])
+        # This ACCEPT source declaration exists in the original census, but
+        # is not one of the 241 previously observed compiled service stops.
+        self.assertEqual(random_rows, [])
+        summary = self.report["getranditem_source_join"]
+        self.assertIn(("extra/event/M_1000", 4), summary["unrepresented_accept_section_keys"])
+        self.assertEqual(summary["unmatched_accept_candidate_occurrences"], 154)
 
     def test_hougyoku_event45_warpnpc_joins_its_exact_original_source_bridge(self):
         coverage = self.report["detail_coverage"]
@@ -230,7 +226,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(r["message_getpet_summary"]["primary_service_stops"], 4)
         self.assertEqual(r["message_getpet_summary"]["service_returns"], 0)
         self.assertEqual(r["message_getpet_receipt_git_blob"],
-                         "828d4d883f125e05f690e949c7574663a35b61d8")
+                         "29a4ec5efa8833ab81dbf61d21848b3cd380d90d")
         self.assertEqual(len(r["message_getpet_entries"]), 4)
         self.assertEqual({x["kind"] for x in r["message_getpet_entries"]}, {"MESSAGE"})
 
@@ -529,7 +525,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
 
         path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
         raw = path.read_bytes()
-        self.assertEqual(audit.git_blob(raw), "3be7a02b22e5b9b970523858f6264fb154c0f730")
+        self.assertEqual(audit.git_blob(raw), "ddeefea0a7e55c3457bda84edd66b9ec44697de6")
         receipt = json.loads(raw)
         source = receipt["source"]
         self.assertEqual(source["npc_zip"]["sha256"],
