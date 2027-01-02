@@ -168,6 +168,45 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
         for value in row["limits"].values():
             self.assertFalse(value)
 
+    def test_same_GMSV_flag_helper_call_boundaries_are_not_mistaken_for_mutations(self):
+        row = self.doc["flag_mutation_crosswalk"]["same_GMSV_call_boundary"]
+        self.assertEqual(
+            row["branch_accept_routes"],
+            [
+                {
+                    "field30": 1, "issued_item": 2415, "accepted_item": 2414,
+                    "accept_callback_sequence": [
+                        ["remove"], ["create"], ["insert"], ["clear", 2], ["finish", 2]
+                    ],
+                    "clear_helper": "_NPC_NowEventSetFlgCls",
+                    "finish_helper": "_NPC_EventSetFlg",
+                    "helper_bodies_executed": False,
+                },
+                {
+                    "field30": 2, "issued_item": 2414, "accepted_item": 2415,
+                    "accept_callback_sequence": [
+                        ["remove"], ["create"], ["insert"], ["clear", 2], ["finish", 2]
+                    ],
+                    "clear_helper": "_NPC_NowEventSetFlgCls",
+                    "finish_helper": "_NPC_EventSetFlg",
+                    "helper_bodies_executed": False,
+                },
+            ],
+        )
+        self.assertEqual(
+            row["clean_helper_entry_stops"],
+            [
+                {"script": "sainasu/event/event02_1", "ordinal": 0, "field30": 1,
+                 "stop": "_NPC_NowEndEventSetFlgCls", "operand": 2,
+                 "pre_stop_changes": [], "callee_body_executed": False},
+                {"script": "sainasu/event/event02_2", "ordinal": 0, "field30": 2,
+                 "stop": "_NPC_NowEndEventSetFlgCls", "operand": 2,
+                 "pre_stop_changes": [], "callee_body_executed": False},
+            ],
+        )
+        for value in row["limits"].values():
+            self.assertFalse(value)
+
     def test_current_continuity_entries_link_the_same_GMSV_evidence_and_limits(self):
         root = audit.ROOT.parent.parent
         doc = (root / "docs/continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md").read_text("utf8")
