@@ -1,15 +1,19 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "research/recovered/STONEAGE-QUEST-PRIORITY-RAW-SCRIPT-REEXTRACTION-20270102.json"
+SOURCE_REPORT = ROOT / "research/recovered/STONEAGE-QUEST-NONSTATION-PRIORITY-REQUEST-ACCEPT-RAW-CONDITIONS-20270102.json"
 
 
 class PriorityRawScriptReextractionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = json.loads(REPORT.read_text(encoding="utf-8"))
+        cls.source_bytes = SOURCE_REPORT.read_bytes()
+        cls.source = json.loads(cls.source_bytes)
 
     def test_parent_archive_and_original_script_files_are_pinned(self):
         self.assertTrue(self.doc["source_archive"]["hash_reverified"])
@@ -17,7 +21,15 @@ class PriorityRawScriptReextractionTests(unittest.TestCase):
         self.assertEqual(len(self.doc["source_files"]), 14)
         self.assertTrue(self.doc["extraction"]["all_reads_returned_zero"])
         self.assertTrue(self.doc["extraction"]["all_sha256_match_pinned_report"])
-        self.assertTrue(all(x["archive_read_data_result"] == 0 and x["sha256_matches_pinned_source_report"] for x in self.doc["source_files"]))
+        actual = {x["path"]: x["sha256"] for x in self.doc["source_files"]}
+        expected = {}
+        for edge in self.source["entries"]:
+            for role in ("request", "accept"):
+                row = edge[role]
+                expected[row["script"]] = row["source_file_sha256"]
+        self.assertEqual(actual, expected)
+        git_blob = hashlib.sha1(b"blob " + str(len(self.source_bytes)).encode() + b"\0" + self.source_bytes).hexdigest()
+        self.assertEqual(git_blob, self.doc["source_report"]["git_blob"])
 
     def test_priority_denominators_and_source_order(self):
         s = self.doc["summary"]
