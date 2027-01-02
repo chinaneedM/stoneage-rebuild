@@ -9,6 +9,22 @@ class CollisionItemSourceIdentityCrosswalkTests(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = audit.report()
 
+    def test_reports_bind_to_same_preserved_mixed25_carriers_not_authenticated_official_deployment(self):
+        row = self.doc["carrier_identity"]
+        self.assertEqual(
+            row["q13_source_archive_sha256"],
+            row["q26_source_archive_sha256"],
+        )
+        self.assertEqual(
+            row["q13_private_item_archive_sha256"],
+            row["q26_private_item_archive_sha256"],
+        )
+        self.assertTrue(row["same_npc_source_archive"])
+        self.assertTrue(row["same_private_item_archive"])
+        self.assertIn("NOT_OFFICIAL", row["q13_carrier"])
+        self.assertIn("NOT_AUTHENTICATED_OFFICIAL", row["q26_carrier"])
+        self.assertFalse(row["official_same_deployment_authenticated"])
+
     def test_quest13_and_quest26_item_2414_share_exact_original_itemset_row(self):
         row = self.doc["exact_cross_report_identity"]
         self.assertTrue(row["exact_original_itemset_row_identity"])
