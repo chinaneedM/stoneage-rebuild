@@ -124,9 +124,9 @@ def verify():
         accept_pred = set(accept.get("item_numeric_refs", {}).get("predicate_ITEM", []))
         accept_del = set(accept.get("item_numeric_refs", {}).get("DelItem", []))
         accept_get = set(accept.get("item_numeric_refs", {}).get("GetItem", []))
-        if request_get & (accept_pred | accept_del):
-            relation = "request_grants_accept_predicate_and_debit_item" if request_get & accept_pred and request_get & accept_del else "request_grants_accept_predicate_item" if request_get & accept_pred else "request_grants_accept_debit_item"
-            # Both cases belong to the combined source-level predicate/debit category.
+        if request_get & accept_pred:
+            relation = ("request_grants_accept_predicate_and_debit_item"
+                        if request_get & accept_del else "request_grants_accept_predicate_item")
             relation_counts["request_grants_accept_predicate_or_debit_item"] += 1
         elif request_get & accept_del:
             relation = "request_grants_accept_extra_debit_not_predicate"
