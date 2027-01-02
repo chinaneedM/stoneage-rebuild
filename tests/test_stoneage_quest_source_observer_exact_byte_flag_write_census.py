@@ -69,6 +69,17 @@ class SourceObserverExactByteFlagWriteCensusTests(unittest.TestCase):
         self.assertEqual(len(classes["positive_mixed"]), 2)
         self.assertFalse(classes["fixed_descendant_comparison"]["mixed25_deployment_semantics_proven"])
 
+    def test_existing_flag_writer_index_and_flag37_cross_domain_overlap(self):
+        writer = self.doc["flag_writer_observation_crosswalk"]
+        self.assertEqual(writer["summary"]["writers"], 76)
+        self.assertEqual(writer["summary"]["operands"], 79)
+        self.assertEqual(writer["summary"]["distinct_flags"], 61)
+        row = writer["sole_request_writer"]
+        self.assertEqual((row["flag"], row["event_number"], row["boundary"]), (37, 38, "conflicting_return"))
+        self.assertEqual(row["overlap_between_now_and_end_flags"], [37])
+        self.assertFalse(row["historical_player_reply"])
+        self.assertFalse(row["live_server_execution"])
+
     def test_no_native_dispatch_or_runtime_promotion(self):
         limits = self.doc["limits"]
         self.assertFalse(limits["mixed25_native_request_dispatch_proven"])
