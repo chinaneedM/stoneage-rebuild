@@ -442,6 +442,52 @@ def detail_index(blocks, scripts, *, include_world27=False):
                              commands=commands)
                 index[key] = ("QUEST18", event, None, q18)
                 counts["QUEST18"] += 1
+        # INTEGRATION73 independently pins the two Samugiru original event
+        # scripts and every normalized block; it contains static operands only.
+        integration73_blob = "89dd58d9c9282981fdc87ca012dc4b7e156226aa"
+        raw = (ROOT / REC / "STONEAGE-INTEGRATION73-SAMUGIRU-SOURCE-12-ORIGINAL-ITEM-PIXELS-R1.json").read_bytes()
+        require(git_blob(raw) == integration73_blob, "INTEGRATION73 source report blob changed")
+        integration73 = json.loads(raw)
+        source_files = {r["path"]: r for r in integration73["original_source_files"]}
+        for row in integration73["original_event_blocks_static_source"]:
+            path, ordinal = row["source_script"], row["source_ordinal"]
+            if path not in ("poru/samugiru", "poru/girl") or path not in scripts:
+                continue
+            source = source_files[path]
+            require(source["sha256"] == scripts[path],
+                    "INTEGRATION73 original script SHA mismatch: " + path)
+            key = (path, ordinal)
+            block = blocks.get(key)
+            require(block is not None
+                    and block["source_eventno_line"] == row["source_line_start_1based"]
+                    and block["raw_type"] == row["literal_type"]
+                    and block["event_number"] == row["literal_eventno"],
+                    "INTEGRATION73 event block identity mismatch: " + path + "#" + str(ordinal))
+            condition = row["literal_event_condition"]
+            require(sha256(condition.encode()).hexdigest() ==
+                    block["condition_expression_decoded_cp950_UTF8_sha256"]
+                    and row["original_block_sha256"],
+                    "INTEGRATION73 condition/block digest mismatch: " + path + "#" + str(ordinal))
+            commands = {}
+            for command, field in (("GetItem", "literal_GetItem"),
+                                   ("DelItem", "literal_DelItem"),
+                                   ("NpcWarp", "literal_NpcWarp")):
+                values = row[field]
+                if values:
+                    commands[command] = list(values)
+            inventory = {name: len(values) for name, values in commands.items()}
+            inventory.update(EVENT=1, EventNo=1, TYPE=1)
+            require(all(inventory.get(name) == count
+                        for name, count in block["source_operations"].items()),
+                    "INTEGRATION73 command inventory mismatch: " + path + "#" + str(ordinal))
+            extra.update(name for name in inventory if name not in block["source_operations"])
+            event = dict(type=row["literal_type"], event_number=row["literal_eventno"],
+                         condition_literal=condition,
+                         section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                         commands=commands)
+            if key not in index:
+                index[key] = ("INTEGRATION73", event, condition, integration73)
+                counts["INTEGRATION73"] += 1
     return index, dict(counts), dict(extra)
 
 
