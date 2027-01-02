@@ -173,6 +173,11 @@ def report():
         non_unique_or_unpaired=sum(row["request_pair"]["status"] != "one_each" for row in rows),
         accept_syntax=dict(Counter(row["syntax"] for row in rows)),
         numbered_request_group_status=dict(Counter(row["numbered_request_group"]["status"] for row in rows)),
+        same_script_request_candidate_count_distribution=dict(Counter(
+            str(row["numbered_request_group"]["same_script_candidate_count"])
+            for row in rows
+        )),
+        same_script_matches_are_structural_only=True,
         direct_reply_witnesses=0,
     )
     document = dict(
