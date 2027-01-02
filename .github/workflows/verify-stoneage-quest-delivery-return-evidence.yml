@@ -1,0 +1,32 @@
+name: Verify StoneAge delivery return evidence
+
+on:
+  push:
+    paths:
+      - "tools/stoneage_quest_delivery_return_evidence.py"
+      - "tests/test_stoneage_quest_delivery_return_evidence.py"
+      - "docs/continuity/STONEAGE-QUEST-DELIVERY-RETURNS-20270101.md"
+      - ".github/workflows/verify-stoneage-quest-delivery-return-evidence.yml"
+  pull_request:
+    paths:
+      - "tools/stoneage_quest_delivery_return_evidence.py"
+      - "tests/test_stoneage_quest_delivery_return_evidence.py"
+      - "docs/continuity/STONEAGE-QUEST-DELIVERY-RETURNS-20270101.md"
+      - ".github/workflows/verify-stoneage-quest-delivery-return-evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute 367 returned delivery groups
+        run: python -m tools.stoneage_quest_delivery_return_evidence
+      - name: Verify return outcomes, distinct inputs and evidence limits
+        run: python -m unittest -v tests.test_stoneage_quest_delivery_return_evidence
