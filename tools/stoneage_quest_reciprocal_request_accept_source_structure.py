@@ -66,8 +66,16 @@ def _sp_bit_crosswalk(q26):
         and _file_blob("tools/stoneage_quest_two_station_evidence.py")
         == "c5fa8c8f4ed365b0f817653f9b51a12a553ca8a4"
         and _file_blob("tests/test_stoneage_quest_two_station_evidence.py")
-        == "e796250420851a05c0ce549c4748f5445cab45cd",
-        "fixed-descendant or controlled-fixture source blob changed",
+        == "e796250420851a05c0ce549c4748f5445cab45cd"
+        and _file_blob("tools/stoneage_world37_capture_required_table.py")
+        == "3394df748ad12054548cedcc8e1c16238e5b1dcc"
+        and _file_blob("tools/stoneage_quest_request_two_birth.py")
+        == "fb88f284a6a00227102d23edabb1f17001f15cdc"
+        and _file_blob("tests/test_stoneage_quest_request_two_birth.py")
+        == "80d41e768005288f9616a3c6cd3a0cdd43b55209"
+        and _file_blob("tools/stoneage_quest_exchange_probe.py")
+        == "35a8b629b4b86ab694b71ced015434bc34fe5cc9",
+        "fixed-descendant, preserved-carrier or controlled-fixture source blob changed",
     )
     fixture = two_station.audit()
     birth_receipt = two_station.birth.report()
