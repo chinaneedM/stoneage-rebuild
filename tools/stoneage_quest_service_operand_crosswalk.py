@@ -142,7 +142,7 @@ def _operand_inventory(rows):
 def _getranditem_source_census():
     path = audit.ROOT / audit.REC / "STONEAGE-QUEST-GETRANDITEM-ITEMSET-JOIN-20270101.json"
     raw = path.read_bytes()
-    audit.require(audit.git_blob(raw) == "be4bcf65084e7035ea2876e4fc958cfb415d1f0a",
+    audit.require(audit.git_blob(raw) == "ddeefea0a7e55c3457bda84edd66b9ec44697de6",
                   "GetRandItem itemset source census changed")
     doc = __import__("json").loads(raw)
     rows = doc["source_sections"]
