@@ -188,8 +188,9 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
                     "accept_callback_sequence": [
                         ["remove"], ["create"], ["insert"], ["clear", 2], ["finish", 2]
                     ],
-                    "clear_helper": "_NPC_NowEventSetFlgCls",
-                    "finish_helper": "_NPC_EventSetFlg",
+                    "nowevent_toggle_helper": "_NPC_NowEventSetFlgCls",
+                    "endevent_set_helper": "_NPC_EventSetFlg",
+                    "raw_callback_clear_label_is_semantic_clear": False,
                     "helper_bodies_executed": False,
                 },
             ],
@@ -227,7 +228,7 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
         protocol = (root / "docs/PROJECT-CONTINUITY-PROTOCOL-R2.md").read_text("utf8")
         self.assertIn("d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00", doc)
         self.assertIn("NPC_ExChangeManEventCheck", doc)
-        self.assertIn("official", doc.lower())
+        self.assertIn("官方部署", doc)
         self.assertIn("STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md", chain)
         self.assertIn("NPC_ExChangeManEventCheck", chain)
         self.assertIn("STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md", protocol)
