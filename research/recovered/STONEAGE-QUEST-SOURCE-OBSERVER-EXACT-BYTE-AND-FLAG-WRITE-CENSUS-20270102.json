@@ -751,5 +751,49 @@
       "mixed25_deployment_semantics_proven": false,
       "warning": "Do not interpret the helper name or callback label as a verified mixed25 state transition. The saved mixed25 probe intercepted helper calls in some prior routes without executing helper bodies."
     }
+  },
+  "flag_writer_observation_crosswalk": {
+    "source_tool_git_blob": "a32e2d4238c7d01600c72170bb844eecc419401b",
+    "source_test_git_blob": "7f1660286cab0594e32b18886690135ddbf9e782",
+    "summary": {
+      "writers": 76,
+      "operands": 79,
+      "distinct_flags": 61,
+      "numbered_request_targets": 52,
+      "without_declaration": [
+        173
+      ],
+      "paired_return_positions": 57,
+      "boundaries": {
+        "returned_delta": 33,
+        "roster_controls": 3,
+        "service_stop": 12,
+        "opening_only": 4,
+        "conflicting_return": 5,
+        "declined": 6,
+        "foreign_opening": 5,
+        "auxiliary_return": 2,
+        "auxiliary_unverified": 6
+      }
+    },
+    "sole_request_writer": {
+      "flag": 37,
+      "script": "extra/event/marju01",
+      "ordinal": 0,
+      "event_number": 38,
+      "boundary": "conflicting_return",
+      "overlap_between_now_and_end_flags": [
+        37
+      ],
+      "interpretation": "The pinned isolated probe's post-image retains NOWEVENT37 from its supplied input while a newly observed ENDEVENT37 appears; this is a cross-domain overlap, not proof that EndSetFlg itself sets NOWEVENT37.",
+      "historical_player_reply": false,
+      "live_server_execution": false
+    },
+    "limits": {
+      "writer_index_is_not_exhaustive": true,
+      "conflict_is_not_historical_player_evidence": true,
+      "no_player_save_read_or_write": true,
+      "gameplay_enabled": false
+    }
   }
 }
