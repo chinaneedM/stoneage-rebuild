@@ -29,6 +29,24 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(x["player_write"])
             self.assertFalse(x["task_completion"])
 
+    def test_operand_shape_classifier_exact_literals(self):
+        classify = crosswalk._operand_shape
+        cases = {
+            "44": "integer_literal",
+            "-44": "integer_literal",
+            "44,45": "comma_delimited",
+            "[44,45]": "json_array",
+            "[[1,2],[3,4]]": "json_nested_array",
+            "{\"floor\":44}": "json_object",
+            "GetPet:44": "opaque_literal",
+            "": "opaque_literal",
+            "1e3": "opaque_literal",
+            "44.0": "opaque_literal",
+        }
+        for value, expected in cases.items():
+            with self.subTest(value=value):
+                self.assertEqual(classify(value), expected)
+
     def test_operand_shapes_are_syntax_only_and_cover_all_targets(self):
         r = self.report
         self.assertEqual(sum(r["operand_shapes"].values()), 241)
