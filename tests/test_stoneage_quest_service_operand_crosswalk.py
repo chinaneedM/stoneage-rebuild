@@ -1,3 +1,4 @@
+import json
 import unittest
 from collections import Counter
 
@@ -60,6 +61,30 @@ class ServiceOperandCrosswalk(unittest.TestCase):
             self.assertFalse(row["service_return_observed"])
             self.assertFalse(row["player_write"])
             self.assertFalse(row["task_completion"])
+
+    def test_observation_source_matrix_covers_exact_prior_records(self):
+        r = self.report
+        expected = sum(row["prior_observation_count"] for row in r["rows"])
+        self.assertEqual(sum(r["observation_sources"].values()), expected)
+        self.assertEqual(
+            sum(sum(values.values()) for values in r["service_observation_sources"].values()),
+            expected)
+        self.assertEqual(set(r["service_observation_sources"]), set(r["services"]))
+        for service, values in r["service_observation_sources"].items():
+            self.assertEqual(sum(values.values()),
+                             sum(row["prior_observation_count"] for row in r["rows"]
+                                 if row["service"] == service))
+        print("QUEST_SERVICE_EVIDENCE_MATRIX " + json.dumps({
+            "services": r["services"],
+            "operand_shapes": r["operand_shapes"],
+            "service_operand_shapes": r["service_operand_shapes"],
+            "observation_sources": r["observation_sources"],
+            "service_observation_sources": r["service_observation_sources"],
+            "target_groups": r["target_groups"],
+            "service_returns": r["limits"]["service_returns"],
+            "player_writes": r["limits"]["player_writes"],
+            "completed_tasks": r["limits"]["completed_tasks"],
+        }, sort_keys=True, separators=(",", ":")))
 
     def test_service_command_names_are_not_interchangeable(self):
         expected = {"roster_check": "DelPet", "random_item": "GetRandItem",
