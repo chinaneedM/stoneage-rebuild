@@ -49,23 +49,16 @@ def report():
                     "observation reference has no numeric source index")
             normalized_observations.append(dict(
                 source=item["source"], reference_field=index_field,
-                reference_index=item[index_field], stop_types=item["stops"],
-                trace_sha256=item["trace"]))
+                reference_index=item[index_field],
+                reference_kind="prior_offset" if index_field == "offset" else "current_index",
+                stop_types=item["stops"], trace_sha256=item["trace"]))
         row = dict(
             script=key[0], ordinal=key[1], group=key[2],
             section_sha256=stop["section"], service=service,
             observation_count=len(observations),
             distinct_source_count=len(sources),
             distinct_trace_count=len(traces),
-            observations=[
-                dict(
-                    source=item["source"],
-                    reference_kind="prior_offset" if "offset" in item else "current_index",
-                    offset=item["offset"] if "offset" in item else item["index"],
-                    stop_types=item["stops"], trace_sha256=item["trace"],
-                )
-                for item in observations
-            ],
+            observations=normalized_observations,
             service_return_observed=False,
             destination_observed=False,
             player_write=False,
