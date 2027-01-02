@@ -1,12 +1,10 @@
-QUEST_STORY唯一活动模块；主仓唯一写者，仅PC端。NPC、PET、地图、装备冻结；发宠暂缓、战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
+QUEST_STORY唯一活动模块；主仓唯一写者，仅PC端。NPC/PET/地图/装备冻结；发宠暂缓、战斗锁定。按[工作包](PROJECT-WORK-PACKAGE-EXECUTION-R1.md)推进。
 
-[任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)记录1→6→7→8及17号门；四轮可玩回执另存。654组中241组止于服务入口，不等于服务成功或完成率。
+[任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)保存已验路线、服务停点及OPEN证据。
 
-2027-01-02专项验收：241停点绑定原脚本/参数及246条观察；23个ACCEPT目标NPC ZIP文件/段SHA均23/23匹配；64条REQUEST候选关系、72组NPC CREATE绑定、10组原条件兼容性已复算。另将295份原任务脚本文本重建为CP950，295/295文件SHA与1,349/1,349事件段/条件SHA均精确匹配。EndSetFlg共76段（75 ACCEPT、1 REQUEST），79个数字操作数；3个双值CSV目录解析遗漏已校正。14个EventNo=-1段、4个正EventNo跨号段、2个双目标段已分类；唯一REQUEST写旗标例外为marju01 EventNo38→EndSetFlg37。详见任务链记录、QUEST19原链与SOURCE-OBSERVER复核表。
+2027-01-02专项精确复核：295/295脚本文件、1,349/1,349事件段/条件SHA匹配；EndSetFlg 76段、79操作数，含14个EventNo=-1、4个跨号及2个双目标段。唯一REQUEST写旗标为marju01 EventNo38→37。详情见任务链与SOURCE-OBSERVER报告。
 
-10组高优先级条件对在假设REQUEST GetItem成功、且ACCEPT所需旗标预先存在时均可满足；这是抽象状态，不是历史运行见证。历史直接回复、服务返回、任务完成证明仍为0；本轮未取得新同版GMSV原字节。官方早期部署、真实玩家存档及服务handler仍未证。不得重复搜索已确认缺失handler；出现新原件再复核。保护原件、存档与回退，PET继续冻结。
-下一工作包：核查混合25的NOWEVENT/ENDEVENT自动设置与清除入口、REQUEST返回前后旗标写入顺序，以及EndSetFlg对EventNo=-1/跨事件旗标的处理。固定后期源码语义只作比较，不升级为混合25实测。历史直接回复、服务返回、任务完成证明仍为0；未重新取得完整父RAR或同版GMSV原二进制。无原生调用链或历史运行见证时保持OPEN；保护原件、存档与回退，PET继续冻结。
-最新来源专项CI：HEAD ef5c59132573d2a9b4afcd08438c6a2050b48364 的source inventory run 53307679708与R2治理run 53307679688均success；来源专项24/24步骤通过，含精确来源重建、EndSetFlg分类、Seimu三阶段旗标依赖及受控回复交叉表。Seimu验证器漏载ITEM_NAMES来源的NameError已修复并复验通过。R2入口下一工作包仍为混合25事件旗标生命周期核验。
+直接回复、服务返回、任务完成的历史证明仍为0；未取得本轮完整父RAR/同版GMSV原字节，官方部署与真实玩家存档未证。下一工作包核查NOWEVENT/ENDEVENT生命周期和REQUEST写入顺序；固定后期语义只作比较。保护原件、存档与回退；PET继续冻结。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
