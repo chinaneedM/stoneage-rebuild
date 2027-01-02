@@ -115,6 +115,7 @@ def report():
             accept_source_file_sha256=accept_sha,
             accept_source_pinned_in_family_report=accept_pinned,
             accept_section_sha256=opening["section_sha256"],
+            numbered_request_group_status=opening["numbered_request_group"]["status"],
             request_candidate_count=len(candidates),
             request_candidates=candidates,
             request_candidates_all_pinned=all(row["request_source_pinned_in_family_report"]
@@ -132,6 +133,15 @@ def report():
             for row in rows for candidate in row["request_candidates"]
         ),
         request_candidate_source_files=sum(len(row["request_candidates"]) for row in rows),
+        collision_request_candidate_source_files=sum(
+            len(row["request_candidates"]) for row in rows
+            if row["numbered_request_group_status"] == "multiple"
+        ),
+        collision_request_candidate_source_pins=sum(
+            candidate["request_source_pinned_in_family_report"]
+            for row in rows if row["numbered_request_group_status"] == "multiple"
+            for candidate in row["request_candidates"]
+        ),
         openings_with_all_request_candidates_pinned=sum(row["request_candidates_all_pinned"] for row in rows),
         openings_with_unpinned_request_candidates=sum(not row["request_candidates_all_pinned"] for row in rows),
         direct_reply_witnesses=0,
@@ -140,7 +150,8 @@ def report():
     )
     require(summary["pending_openings"] == 27
             and summary["accept_source_file_pins"] == 27
-            and summary["request_candidate_source_files"] == 26,
+            and summary["request_candidate_source_files"] == 38
+            and summary["collision_request_candidate_source_files"] == 26,
             "source-family file pin denominator changed")
     document = dict(
         schema="stoneage.quest.nonstation.request-candidate-family-pins.r1",
