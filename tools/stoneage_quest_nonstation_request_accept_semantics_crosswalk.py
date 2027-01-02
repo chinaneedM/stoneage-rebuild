@@ -178,8 +178,23 @@ def report():
             direct_reply_witnesses=0,
             task_completion_proven=False,
         ))
+    multiple_groups = {
+        row["number"]: row["numbered_request_group"]
+        for row in rows if row["numbered_request_group"]["status"] == "multiple"
+    }
+    distinct_number_only_cartesian_candidates = sum(
+        group["number_only_cartesian_candidate_count"]
+        for group in multiple_groups.values()
+    )
+    repeated_per_opening_cartesian_candidate_sum = sum(
+        row["numbered_request_group"]["number_only_cartesian_candidate_count"]
+        for row in rows if row["numbered_request_group"]["status"] == "multiple"
+    )
     summary = dict(
         pending_openings=len(rows),
+        distinct_multiple_number_groups=len(multiple_groups),
+        number_only_cartesian_candidates_across_distinct_groups=distinct_number_only_cartesian_candidates,
+        repeated_per_opening_cartesian_candidate_sum=repeated_per_opening_cartesian_candidate_sum,
         paired_unique_request_accept=sum(row["request_pair"]["status"] == "one_each" for row in rows),
         non_unique_or_unpaired=sum(row["request_pair"]["status"] != "one_each" for row in rows),
         accept_syntax=dict(Counter(row["syntax"] for row in rows)),
