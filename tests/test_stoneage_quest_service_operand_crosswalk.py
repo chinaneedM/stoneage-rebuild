@@ -550,7 +550,7 @@ class ServiceOperandCrosswalk(unittest.TestCase):
         self.assertEqual(census["by_type"]["MESSAGE"]["numeric_occurrences"], 40)
         malformed = receipt["malformed_or_incomplete_source_token"]
         self.assertEqual((malformed["script"], malformed["ordinal"], malformed["empty_candidate_token_count"]),
-                         ("npc/quiz/equiz_03", 0, 1))
+                         ("quiz/equiz_03", 0, 1))
         relation = receipt["relation_to_service_stops"]
         self.assertEqual(relation["observed_random_item_service_stop_groups"], 76)
         self.assertFalse(relation["exact_76_group_to_55_section_join_verified"])
