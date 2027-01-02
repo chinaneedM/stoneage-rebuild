@@ -40,6 +40,12 @@ def report():
             request_predicate = set(candidate["item_refs"].get("predicate_ITEM", []))
             request_flags = set(candidate["end_flags"])
             accept_flags = set(opening["accept_end_flags"])
+            request_flag_tests = {
+                term[1] for term in request_terms if term[0] in ("ENDEV", "NOWEV")
+            }
+            accept_flag_tests = {
+                term[1] for term in accept_terms if term[0] in ("ENDEV", "NOWEV")
+            }
             rows.append(dict(
                 opening_index=opening["opening_index"],
                 event_number=opening["number"],
@@ -84,17 +90,14 @@ def report():
                 request_predicate_vs_accept_delitem_overlap=sorted(request_predicate & accept_delitem),
                 request_flag_writers=sorted(request_flags),
                 accept_flag_writers=sorted(accept_flags),
-                shared_written_flags=sorted(request_flags & accept_flags),
+                request_flag_tests=sorted(request_flag_tests),
                 accept_flag_tests=(
-                    [
-                        list(term) for term in sorted(
-                            (term for term in accept_terms if term[0] in ("ENDEV", "NOWEV")),
-                            key=lambda term: (term[0], term[1], term[2],
-                                              -1 if term[3] is None else term[3],
-                                              -1 if term[4] is None else term[4]),
-                        )
-                    ] if accept_groups is not None else None
+                    sorted(accept_flag_tests) if accept_groups is not None else None
                 ),
+                request_writes_accept_reads=sorted(request_flags & accept_flag_tests),
+                accept_writes_request_reads=sorted(accept_flags & request_flag_tests),
+                shared_written_flags=sorted(request_flags & accept_flags),
+
                 candidate_is_unique_identity=False,
                 direct_reply_witness=False,
                 service_return_observed=False,
@@ -148,6 +151,8 @@ def report():
             bool(row["request_predicate_vs_accept_getitem_overlap"]) for row in rows
         ),
         pairs_with_shared_written_flags=sum(bool(row["shared_written_flags"]) for row in rows),
+        request_writes_matching_accept_read_flags=sum(bool(row["request_writes_accept_reads"]) for row in rows),
+        accept_writes_matching_request_read_flags=sum(bool(row["accept_writes_request_reads"]) for row in rows),
         direct_reply_witnesses=0,
         service_returns=0,
         task_completions=0,
