@@ -78,7 +78,7 @@ def _operand_shape(value):
         return "json_nested_array" if any(isinstance(x, (list, dict)) for x in parsed) else "json_array"
     if valid_json and isinstance(parsed, dict):
         return "json_object"
-    if re.fullmatch(r"-?\\d+", value):
+    if re.fullmatch(r"-?\d+", value):
         return "integer_literal"
     if "," in value:
         return "comma_delimited"
