@@ -167,3 +167,6 @@
 标志分析拆分为 REQUEST/ACCEPT 的 ENDEV、NOWEV 读取项与 EndSetFlg 写入项，分别输出 REQUEST写→ACCEPT读、ACCEPT写→REQUEST读、双方写入同号三类交集；任一侧条件文字未提取时，相应读取关系保持NULL。以上仅是静态来源关系，不代表标志在运行时的状态或执行先后。
 
 候选矩阵每条记录现同时保留 REQUEST 与 ACCEPT 的原脚本文件SHA、段SHA、条件SHA；专项回归测试检查文件身份、分支组合数、未知值保留、物品交叉引用及标志方向，不把同号/同路径/操作数相同提升为唯一配对。最新提交须由专项CI通过后才登记验收。
+
+
+同轮代码复核又发现标志条件五元组的索引语义：条件项结构为 `[field, comparison, number, secondary, quantity]`，标志编号必须取第三项（索引2），不能取比较符号（索引1）。已修正 REQUEST/ACCEPT 标志读取编号提取，并增加整数类型断言；汇总另将条件文字缺失的读写关系单列为 unavailable，不计作无匹配。当前代码和回归测试等待最新专项CI验收。
