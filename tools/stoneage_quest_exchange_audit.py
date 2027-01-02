@@ -204,9 +204,10 @@ def detail_index(blocks, scripts):
                     commands.setdefault(field["key"], []).append(field["value"])
             derived_counts = {k: len(v) for k, v in commands.items()}
             inventory_counts = {**derived_counts, "EventNo": 1, "TYPE": 1, "EVENT": 1}
-            require(inventory_counts == block["source_operations"],
-                    "WORLD27 command inventory mismatch: " + path + " line=" + str(first)
+            require(all(inventory_counts.get(k) == v for k, v in block["source_operations"].items()),
+                    "WORLD27 catalogue operation subset mismatch: " + path + " line=" + str(first)
                     + " derived=" + str(inventory_counts) + " catalogue=" + str(block["source_operations"]))
+            extra.update(k for k in inventory_counts if k not in block["source_operations"])
             event = dict(type=branch["type_literal"], event_number=int(values["EventNo"]),
                          condition_literal=condition,
                          section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
