@@ -5,6 +5,7 @@ This is a static script-structure report, not runtime pairing or completion evid
 import json
 from pathlib import Path
 
+from tools import stoneage_exchangeman_mutation_model as mutation
 from tools import stoneage_quest_two_station_evidence as two_station
 from tools.stoneage_quest_exchange_audit import git_blob, require
 from tools.stoneage_quest_request_probe import digest
@@ -126,6 +127,127 @@ def _sp_bit_crosswalk(q26):
     )
 
 
+def _flag_mutation_crosswalk(q13, q26):
+    # The source ACCEPT predicates themselves require NOWEV=N before EndSetFlg:N.
+    # This synthetic transition checks the fixed-descendant mutation model only.
+    q26_end = mutation.apply_flag_mutations(
+        now_flags=(2,), end_flags=(), event_no=2, end_set=(2,)
+    )
+    q26_clean = mutation.apply_flag_mutations(
+        now_flags=(2,), end_flags=(2,), event_no=-1, clean=(2,)
+    )
+    q13_event7_end = mutation.apply_flag_mutations(
+        now_flags=(7,), end_flags=(), event_no=7, end_set=(7,)
+    )
+    q13_event8_end = mutation.apply_flag_mutations(
+        now_flags=(8,), end_flags=(), event_no=8, end_set=(8,)
+    )
+    require(q26["side_a_accept"]["event_number"] == 2
+            and q26["side_a_accept"]["condition"] == "NOWEV=2&ITEM=2415"
+            and _values(q26["side_a_accept"], "EndSetFlg") == ["2"],
+            "QUEST26 side A ACCEPT flag mutation source changed")
+    require(q26["side_b_accept"]["event_number"] == 2
+            and q26["side_b_accept"]["condition"] == "NOWEV=2&ITEM=2414"
+            and _values(q26["side_b_accept"], "EndSetFlg") == ["2"],
+            "QUEST26 side B ACCEPT flag mutation source changed")
+    require(q26["side_a_clean"]["event_number"] == -1
+            and q26["side_a_clean"]["condition"].startswith("ENDEV=2&")
+            and _values(q26["side_a_clean"], "CleanFlg") == ["2"],
+            "QUEST26 side A CLEAN flag mutation source changed")
+    require(q26["side_b_clean"]["event_number"] == -1
+            and q26["side_b_clean"]["condition"].startswith("ENDEV=2&")
+            and _values(q26["side_b_clean"], "CleanFlg") == ["2"],
+            "QUEST26 side B CLEAN flag mutation source changed")
+    require(q13["event7_accept"]["event_number"] == 7
+            and q13["event7_accept"]["condition"].startswith("NOWEV=7&")
+            and _endsetflg(q13["event7_accept"]) == [7],
+            "QUEST13 event7 ACCEPT flag mutation source changed")
+    require(q13["event8_request"]["condition"].startswith("LV>0&ENDEV=7&")
+            and q13["event8_accept"]["event_number"] == 8
+            and q13["event8_accept"]["condition"].startswith("NOWEV=8&")
+            and _endsetflg(q13["event8_accept"]) == [8],
+            "QUEST13 event8 flag mutation source changed")
+    require(
+        q26_end == dict(
+            now_flags=frozenset(), end_flags=frozenset({2}),
+            trace=(("toggle_now", 2), ("set_end", 2)),
+        ),
+        "fixed-descendant EndSetFlg transition changed",
+    )
+    require(
+        q26_clean == dict(
+            now_flags=frozenset(), end_flags=frozenset(),
+            trace=(("clear_now_and_end_if_present", 2),),
+        ),
+        "fixed-descendant CleanFlg transition changed",
+    )
+    require(
+        q13_event7_end["now_flags"] == frozenset()
+        and q13_event7_end["end_flags"] == frozenset({7})
+        and q13_event8_end["now_flags"] == frozenset()
+        and q13_event8_end["end_flags"] == frozenset({8}),
+        "fixed-descendant QUEST13 flag transitions changed",
+    )
+    return dict(
+        fixed_descendant_semantics=dict(
+            source_document_git_blob="8e8d8603dec903cc81ad256dfbdbb7495e1fdd88",
+            executable_reference_model_git_blob="205924bd24db6e642cc74abb1f68dfcb62e5f6e9",
+            regression_test_git_blob="99011d38d12a07093e269a33110e79666af2c6ea",
+            inspected_descendant_commits=[
+                "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+                "9e6c8ce2cd8ed532a7157773acd1c61582c178b5",
+                "999ffdf1d220ec6666eb65339180689c9caf1876",
+            ],
+            EndSetFlg="toggle NOWEVENT at EventNo when EventNo != -1, then set each ENDEVENT bit",
+            CleanFlg="conditionally clear each requested bit from both NOWEVENT and ENDEVENT",
+            scope="FIXED_DESCENDANT_MUTATION_CORE_NOT_AUTHENTICATED_MIXED25_DEPLOYMENT",
+        ),
+        source_observations=dict(
+            quest26_accept_conditions=["NOWEV=2&ITEM=2415", "NOWEV=2&ITEM=2414"],
+            quest26_accept_EndSetFlg=[["2"], ["2"]],
+            quest26_clean_conditions=[
+                q26["side_a_clean"]["condition"], q26["side_b_clean"]["condition"]
+            ],
+            quest26_clean_CleanFlg=[["2"], ["2"]],
+            quest13_event7_accept_condition=q13["event7_accept"]["condition"],
+            quest13_event7_EndSetFlg=[7],
+            quest13_event8_request_condition=q13["event8_request"]["condition"],
+            quest13_event8_accept_condition=q13["event8_accept"]["condition"],
+            quest13_event8_EndSetFlg=[8],
+        ),
+        fixed_descendant_synthetic_transitions=dict(
+            quest26_EndSetFlg2=dict(
+                before_now=[2], before_end=[],
+                after_now=sorted(q26_end["now_flags"]), after_end=sorted(q26_end["end_flags"]),
+                trace=list(q26_end["trace"]),
+            ),
+            quest26_CleanFlg2=dict(
+                before_now=[2], before_end=[2],
+                after_now=sorted(q26_clean["now_flags"]), after_end=sorted(q26_clean["end_flags"]),
+                trace=list(q26_clean["trace"]),
+            ),
+            quest13_EndSetFlg7=dict(
+                after_now=sorted(q13_event7_end["now_flags"]),
+                after_end=sorted(q13_event7_end["end_flags"]),
+                trace=list(q13_event7_end["trace"]),
+            ),
+            quest13_EndSetFlg8=dict(
+                after_now=sorted(q13_event8_end["now_flags"]),
+                after_end=sorted(q13_event8_end["end_flags"]),
+                trace=list(q13_event8_end["trace"]),
+            ),
+        ),
+        limits=dict(
+            fixed_descendant_mutation_same_as_mixed25_server_proven=False,
+            original_EndSetFlg_mutation_observed=False,
+            original_CleanFlg_mutation_observed=False,
+            actual_NOWEVENT_state_before_accept_observed=False,
+            actual_ENDEVENT_state_after_accept_observed=False,
+            actual_flag_persistence_verified=False,
+        ),
+    )
+
+
 def report():
     q13_doc, q26_doc = _load(Q13), _load(Q26)
     q13_a, q13_b = _script(q13_doc, "jaruga/event/event07_1"), _script(q13_doc, "jaruga/event/event07_2")
@@ -186,6 +308,7 @@ def report():
         quest13=q13, quest13_structure=q13_structure,
         quest26=q26, quest26_structure=q26_structure,
         sp_bit_crosswalk=_sp_bit_crosswalk(q26),
+        flag_mutation_crosswalk=_flag_mutation_crosswalk(q13, q26),
         limits=dict(static_item_reference_is_runtime_transfer=False,
                     reciprocal_script_structure_proves_client_pairing=False,
                     condition_literal_proves_execution_order=False,
