@@ -62,6 +62,8 @@ def report():
         b_request_to_a_accept_item=2415, a_accept_deletes_same_item=True,
         a_accept_getitem=q26["side_a_accept"]["commands"].get("GetItem"),
         b_accept_getitem=q26["side_b_accept"]["commands"].get("GetItem"),
+        a_accept_endsetflg=q26["side_a_accept"]["commands"].get("EndSetFlg"),
+        b_accept_endsetflg=q26["side_b_accept"]["commands"].get("EndSetFlg"),
         a_request_sp=q26["side_a_request"]["condition"],
         b_request_sp=q26["side_b_request"]["condition"],
         a_clean_condition=q26["side_a_clean"]["condition"],
@@ -76,7 +78,12 @@ def report():
         event8_request_condition=q13["event8_request"]["condition"],
         event7_accept_condition=q13["event7_accept"]["condition"],
         event8_accept_condition=q13["event8_accept"]["condition"],
-        sequential_flag_dependency_literal="ENDEV=7", runtime_sequence_observed=False,
+        event7_accept_endsetflg=[row["value"] for row in q13["event7_accept"]["commands"] if row["key"] == "EndSetFlg"],
+        event8_request_endev_read="ENDEV=7",
+        event8_accept_endsetflg=[row["value"] for row in q13["event8_accept"]["commands"] if row["key"] == "EndSetFlg"],
+        same_numeric_event7_write_event8_read=True,
+        endsetflg_endev_runtime_semantic_equivalence_verified=False,
+        runtime_sequence_observed=False,
     )
     document = dict(
         schema="stoneage.quest.reciprocal-request-accept-source-structure.r1",
