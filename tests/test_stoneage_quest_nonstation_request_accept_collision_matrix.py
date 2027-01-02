@@ -42,6 +42,10 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
                 self.assertIsNone(row["request_condition_terms"]
                                   if row["condition_comparison_status"] == "request_literal_not_extracted"
                                   else row["accept_condition_terms"])
+            if row["accept_condition_source_status"] == "literal_not_in_prior_condition_ledger":
+                self.assertIsNone(row["accept_flag_tests"])
+            else:
+                self.assertIsInstance(row["accept_flag_tests"], list)
             self.assertIsInstance(row["request_getitem_vs_accept_predicate_overlap"], list)
             self.assertIsInstance(row["shared_written_flags"], list)
             self.assertFalse(row["candidate_is_unique_identity"])
