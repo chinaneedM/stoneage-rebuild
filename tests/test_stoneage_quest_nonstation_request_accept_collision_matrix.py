@@ -37,13 +37,15 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
             ))
             if row["condition_comparison_status"] == "both_literal_extracted":
                 self.assertIsInstance(row["exact_shared_condition_terms"], list)
-                self.assertIsInstance(row["request_condition_terms"], int)
-                self.assertIsInstance(row["accept_condition_terms"], int)
+                self.assertIsInstance(row["distinct_request_condition_terms"], int)
+                self.assertIsInstance(row["distinct_accept_condition_terms"], int)
+                self.assertIsInstance(row["request_condition_term_occurrences"], int)
+                self.assertIsInstance(row["accept_condition_term_occurrences"], int)
             else:
                 self.assertIsNone(row["exact_shared_condition_terms"])
-                self.assertIsNone(row["request_condition_terms"]
+                self.assertIsNone(row["request_condition_term_occurrences"]
                                   if row["condition_comparison_status"] == "request_literal_not_extracted"
-                                  else row["accept_condition_terms"])
+                                  else row["accept_condition_term_occurrences"])
             if row["accept_condition_source_status"] == "literal_not_in_prior_condition_ledger":
                 self.assertIsNone(row["accept_flag_tests"])
             else:
@@ -60,7 +62,7 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
             self.assertIsInstance(row["request_delitem_ids"], list)
             self.assertIsInstance(row["request_flag_writers"], list)
             self.assertIsInstance(row["shared_written_flags"], list)
-            if row["request_condition_terms"] is None:
+            if row["request_condition_term_occurrences"] is None:
                 self.assertIsNone(row["request_flag_tests"])
                 self.assertIsNone(row["accept_writes_request_reads"])
             else:
