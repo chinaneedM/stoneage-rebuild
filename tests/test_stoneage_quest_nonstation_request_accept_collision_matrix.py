@@ -76,42 +76,62 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
             self.assertIsInstance(row["request_flag_writers"], list)
             self.assertIsInstance(row["shared_written_flags"], list)
             if row["request_condition_term_occurrences"] is None:
-                self.assertIsNone(row["request_flag_tests"])
-                self.assertIsNone(row["accept_writes_request_reads"])
+                for field in ("request_endev_tests", "request_nowev_tests",
+                              "accept_endflag_endev_numeric_overlap",
+                              "accept_endflag_nowev_numeric_overlap"):
+                    self.assertIsNone(row[field])
             else:
-                self.assertIsInstance(row["request_flag_tests"], list)
-                self.assertTrue(all(type(flag) is int for flag in row["request_flag_tests"]))
-                self.assertIsInstance(row["accept_writes_request_reads"], list)
+                for field in ("request_endev_tests", "request_nowev_tests"):
+                    self.assertIsInstance(row[field], list)
+                    self.assertTrue(all(type(flag) is int for flag in row[field]))
+                for field in ("accept_endflag_endev_numeric_overlap",
+                              "accept_endflag_nowev_numeric_overlap"):
+                    self.assertIsInstance(row[field], list)
             if row["accept_condition_source_status"] == "literal_not_in_prior_condition_ledger":
-                self.assertIsNone(row["accept_flag_tests"])
-                self.assertIsNone(row["request_writes_accept_reads"])
+                for field in ("accept_endev_tests", "accept_nowev_tests",
+                              "request_endflag_endev_numeric_overlap",
+                              "request_endflag_nowev_numeric_overlap"):
+                    self.assertIsNone(row[field])
             else:
-                self.assertIsInstance(row["accept_flag_tests"], list)
-                self.assertTrue(all(type(flag) is int for flag in row["accept_flag_tests"]))
-                self.assertIsInstance(row["request_writes_accept_reads"], list)
+                for field in ("accept_endev_tests", "accept_nowev_tests"):
+                    self.assertIsInstance(row[field], list)
+                    self.assertTrue(all(type(flag) is int for flag in row[field]))
+                for field in ("request_endflag_endev_numeric_overlap",
+                              "request_endflag_nowev_numeric_overlap"):
+                    self.assertIsInstance(row[field], list)
             self.assertFalse(row["candidate_is_unique_identity"])
             self.assertFalse(row["direct_reply_witness"])
             self.assertFalse(row["service_return_observed"])
             self.assertFalse(row["task_completion_proven"])
 
-    def test_flag_read_write_unknowns_are_not_counted_as_nonmatches(self):
+    def test_flag_fields_remain_distinct_and_unknowns_are_not_counted_as_nonmatches(self):
         self.assertEqual(
-            self.doc["summary"]["request_writes_accept_reads_unavailable"],
-            sum(row["request_writes_accept_reads"] is None for row in self.rows),
+            self.doc["summary"]["request_flag_read_fields_unavailable"],
+            sum(row["request_endev_tests"] is None for row in self.rows),
         )
         self.assertEqual(
-            self.doc["summary"]["accept_writes_request_reads_unavailable"],
-            sum(row["accept_writes_request_reads"] is None for row in self.rows),
+            self.doc["summary"]["accept_flag_read_fields_unavailable"],
+            sum(row["accept_endev_tests"] is None for row in self.rows),
         )
         self.assertEqual(
-            self.doc["summary"]["request_writes_matching_accept_read_flags"],
-            sum(bool(row["request_writes_accept_reads"])
-                for row in self.rows if row["request_writes_accept_reads"] is not None),
+            self.doc["summary"]["request_endflag_endev_numeric_overlaps"],
+            sum(bool(row["request_endflag_endev_numeric_overlap"])
+                for row in self.rows if row["request_endflag_endev_numeric_overlap"] is not None),
         )
         self.assertEqual(
-            self.doc["summary"]["accept_writes_matching_request_read_flags"],
-            sum(bool(row["accept_writes_request_reads"])
-                for row in self.rows if row["accept_writes_request_reads"] is not None),
+            self.doc["summary"]["request_endflag_nowev_numeric_overlaps"],
+            sum(bool(row["request_endflag_nowev_numeric_overlap"])
+                for row in self.rows if row["request_endflag_nowev_numeric_overlap"] is not None),
+        )
+        self.assertEqual(
+            self.doc["summary"]["accept_endflag_endev_numeric_overlaps"],
+            sum(bool(row["accept_endflag_endev_numeric_overlap"])
+                for row in self.rows if row["accept_endflag_endev_numeric_overlap"] is not None),
+        )
+        self.assertEqual(
+            self.doc["summary"]["accept_endflag_nowev_numeric_overlaps"],
+            sum(bool(row["accept_endflag_nowev_numeric_overlap"])
+                for row in self.rows if row["accept_endflag_nowev_numeric_overlap"] is not None),
         )
 
     def test_same_script_and_shared_metadata_are_not_runtime_proof(self):
