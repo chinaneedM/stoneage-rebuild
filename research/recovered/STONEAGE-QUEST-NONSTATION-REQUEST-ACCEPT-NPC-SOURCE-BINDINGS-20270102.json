@@ -1,0 +1,5151 @@
+{
+  "schema": "stoneage.quest.nonstation.request-accept-npc-source-binding-crosswalk.r1",
+  "date": "2027-01-02",
+  "sources": {
+    "request_accept_candidate_matrix_git_blob": "2ec952cc1a3d34b31b485340a4499d086bb94508",
+    "quest_catalogue_git_blob": "52db8b4b6cd43cd2afa4a8d2e8460f214933f5e2",
+    "npc_source_index_git_blob": "a088b61a3212f7049e7793f587123ffb29bebad7",
+    "private_npc_zip_sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f"
+  },
+  "summary": {
+    "relation_edges": 64,
+    "request_accept_binding_pairs": 72,
+    "unique_request_scripts": 24,
+    "request_scripts_with_single_create_binding": 24,
+    "unique_target_scripts": 20,
+    "target_create_bindings": 21,
+    "binding_comparisons": 72,
+    "same_create_identity": 14,
+    "same_floor": 15,
+    "different_floor": 57,
+    "same_spawn_coordinate": 14,
+    "unresolved_binding_pairs": 0
+  },
+  "edges": [
+    {
+      "target_index": 7,
+      "target_event_number": 25,
+      "target_script": "giiru/event/garunaev1",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev1",
+      "request_ordinal": 8,
+      "request_event_number": 25,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "7f2d2ea876c586c0b393f9614f6b7302034ae6e51c8104cc6c5de2bcce5538ac",
+        "floor_id": 31103,
+        "graphic_alias": 16206,
+        "spawn_coordinate": [
+          18,
+          10
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "7f2d2ea876c586c0b393f9614f6b7302034ae6e51c8104cc6c5de2bcce5538ac",
+        "floor_id": 31103,
+        "graphic_alias": 16206,
+        "spawn_coordinate": [
+          18,
+          10
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 7,
+      "target_event_number": 25,
+      "target_script": "giiru/event/garunaev1",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev4",
+      "request_ordinal": 3,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2502
+        ],
+        "request_get_vs_accept_delete": [
+          2502
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "652a7c4037d5750431a5c640fc136c285c350854c98d4ed37bfcfe1e8adf7137",
+        "floor_id": 31003,
+        "graphic_alias": 16202,
+        "spawn_coordinate": [
+          13,
+          5
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "7f2d2ea876c586c0b393f9614f6b7302034ae6e51c8104cc6c5de2bcce5538ac",
+        "floor_id": 31103,
+        "graphic_alias": 16206,
+        "spawn_coordinate": [
+          18,
+          10
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 7,
+      "target_event_number": 25,
+      "target_script": "giiru/event/garunaev1",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev7",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2504
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 6,
+        "create_block_sha256": "4ae6e036919609fd5d84aedce0bde0b63eb7d13acc4c6da7f4c21355c3d96d3c",
+        "floor_id": 31102,
+        "graphic_alias": 16065,
+        "spawn_coordinate": [
+          45,
+          42
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "c6901ac109007774c66bfd3bdd4951a206f9c8eeeee87815c4f524fef9d0c53d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "7f2d2ea876c586c0b393f9614f6b7302034ae6e51c8104cc6c5de2bcce5538ac",
+        "floor_id": 31103,
+        "graphic_alias": 16206,
+        "spawn_coordinate": [
+          18,
+          10
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "e0adfc74105611c11d9dadcd098a699b111c5f80b82f860fd918853886966fbb",
+        "floor_id": 31103,
+        "graphic_alias": 16020,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "24fe33973fc4475c1c6b05945097b6a5b866efb5b02f7ec21a00d6dc82daceb2",
+        "floor_id": 31205,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          12,
+          11
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 3,
+      "request_event_number": 23,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "e0adfc74105611c11d9dadcd098a699b111c5f80b82f860fd918853886966fbb",
+        "floor_id": 31103,
+        "graphic_alias": 16020,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "24fe33973fc4475c1c6b05945097b6a5b866efb5b02f7ec21a00d6dc82daceb2",
+        "floor_id": 31205,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          12,
+          11
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 4,
+        "create_block_sha256": "19498fb11737159d1408053ba66c5124104a41821cdfde2d66d8c4f248972ba4",
+        "floor_id": 31003,
+        "graphic_alias": 16039,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "24fe33973fc4475c1c6b05945097b6a5b866efb5b02f7ec21a00d6dc82daceb2",
+        "floor_id": 31205,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          12,
+          11
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 3,
+      "request_event_number": 24,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 4,
+        "create_block_sha256": "19498fb11737159d1408053ba66c5124104a41821cdfde2d66d8c4f248972ba4",
+        "floor_id": 31003,
+        "graphic_alias": 16039,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "24fe33973fc4475c1c6b05945097b6a5b866efb5b02f7ec21a00d6dc82daceb2",
+        "floor_id": 31205,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          12,
+          11
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 8,
+      "target_event_number": 23,
+      "target_script": "giiru/event/garunaev3",
+      "target_ordinal": 4,
+      "request_script": "sainasu/event/event02_1",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "24fe33973fc4475c1c6b05945097b6a5b866efb5b02f7ec21a00d6dc82daceb2",
+        "floor_id": 31205,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          12,
+          11
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "538e5a28e4e5e72f9af133a0e60a8cacc4569db0f18601694b72d73ef06005c2",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 9,
+      "target_event_number": 26,
+      "target_script": "giiru/event/garunaev4",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev1",
+      "request_ordinal": 3,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2501
+        ],
+        "request_get_vs_accept_delete": [
+          2501
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "7f2d2ea876c586c0b393f9614f6b7302034ae6e51c8104cc6c5de2bcce5538ac",
+        "floor_id": 31103,
+        "graphic_alias": 16206,
+        "spawn_coordinate": [
+          18,
+          10
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "652a7c4037d5750431a5c640fc136c285c350854c98d4ed37bfcfe1e8adf7137",
+        "floor_id": 31003,
+        "graphic_alias": 16202,
+        "spawn_coordinate": [
+          13,
+          5
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 9,
+      "target_event_number": 26,
+      "target_script": "giiru/event/garunaev4",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev4",
+      "request_ordinal": 8,
+      "request_event_number": 26,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "652a7c4037d5750431a5c640fc136c285c350854c98d4ed37bfcfe1e8adf7137",
+        "floor_id": 31003,
+        "graphic_alias": 16202,
+        "spawn_coordinate": [
+          13,
+          5
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "652a7c4037d5750431a5c640fc136c285c350854c98d4ed37bfcfe1e8adf7137",
+        "floor_id": 31003,
+        "graphic_alias": 16202,
+        "spawn_coordinate": [
+          13,
+          5
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 9,
+      "target_event_number": 26,
+      "target_script": "giiru/event/garunaev4",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev8",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2503
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 7,
+        "create_block_sha256": "d0f02fce763e6b50b9b65de7b9a6b3f7314d0cf24828ace591a4c2762e3c667a",
+        "floor_id": 31002,
+        "graphic_alias": 16050,
+        "spawn_coordinate": [
+          45,
+          21
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "016dd4d8d0e8d2f5ded9180f6560edfd7e0eeb0ae42d2371ff2ea97cebc7d39b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "652a7c4037d5750431a5c640fc136c285c350854c98d4ed37bfcfe1e8adf7137",
+        "floor_id": 31003,
+        "graphic_alias": 16202,
+        "spawn_coordinate": [
+          13,
+          5
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "e0adfc74105611c11d9dadcd098a699b111c5f80b82f860fd918853886966fbb",
+        "floor_id": 31103,
+        "graphic_alias": 16020,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "0f42a7d77ae0ad605f72e1fb82f2d07f3cc3b5a88dfdc7b1c9548cb9d46ea6e6",
+        "floor_id": 31205,
+        "graphic_alias": 100252,
+        "spawn_coordinate": [
+          12,
+          12
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 3,
+      "request_event_number": 23,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "e0adfc74105611c11d9dadcd098a699b111c5f80b82f860fd918853886966fbb",
+        "floor_id": 31103,
+        "graphic_alias": 16020,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "0f42a7d77ae0ad605f72e1fb82f2d07f3cc3b5a88dfdc7b1c9548cb9d46ea6e6",
+        "floor_id": 31205,
+        "graphic_alias": 100252,
+        "spawn_coordinate": [
+          12,
+          12
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 4,
+        "create_block_sha256": "19498fb11737159d1408053ba66c5124104a41821cdfde2d66d8c4f248972ba4",
+        "floor_id": 31003,
+        "graphic_alias": 16039,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "0f42a7d77ae0ad605f72e1fb82f2d07f3cc3b5a88dfdc7b1c9548cb9d46ea6e6",
+        "floor_id": 31205,
+        "graphic_alias": 100252,
+        "spawn_coordinate": [
+          12,
+          12
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 3,
+      "request_event_number": 24,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 4,
+        "create_block_sha256": "19498fb11737159d1408053ba66c5124104a41821cdfde2d66d8c4f248972ba4",
+        "floor_id": 31003,
+        "graphic_alias": 16039,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "0f42a7d77ae0ad605f72e1fb82f2d07f3cc3b5a88dfdc7b1c9548cb9d46ea6e6",
+        "floor_id": 31205,
+        "graphic_alias": 100252,
+        "spawn_coordinate": [
+          12,
+          12
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 10,
+      "target_event_number": 24,
+      "target_script": "giiru/event/garunaev6",
+      "target_ordinal": 6,
+      "request_script": "sainasu/event/event02_1",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "0f42a7d77ae0ad605f72e1fb82f2d07f3cc3b5a88dfdc7b1c9548cb9d46ea6e6",
+        "floor_id": 31205,
+        "graphic_alias": 100252,
+        "spawn_coordinate": [
+          12,
+          12
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 12,
+      "target_event_number": 27,
+      "target_script": "giiru/event/giruev2_2",
+      "target_ordinal": 3,
+      "request_script": "giiru/event/giruev2_1",
+      "request_ordinal": 3,
+      "request_event_number": 27,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/giruev2.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "7c0baea30371e316a9470396771c398ddd95850c63a13a540d6cba71b8d2f59e",
+        "floor_id": 31805,
+        "graphic_alias": 16062,
+        "spawn_coordinate": [
+          19,
+          21
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "c04975eb9d46cb328df5d4bee99a235547fae10010d28de95ae1557b21037ace",
+        "original_script_sha256": "e18cbf24d2f067bdcf6d797756e14c4b24d11f19b9698b5fc75e0f9405a86557",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/giruev2.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "de3b2f7b026b3422757391b96657c24123f3d71f5d03023ff8ffb47c67030a4b",
+        "floor_id": 31805,
+        "graphic_alias": 16017,
+        "spawn_coordinate": [
+          33,
+          23
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "c04975eb9d46cb328df5d4bee99a235547fae10010d28de95ae1557b21037ace",
+        "original_script_sha256": "1e476a4d62e216fd891c527e1564dd70ad4e846f11c54a308f6f04381daf746f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": true,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 12,
+      "target_event_number": 27,
+      "target_script": "giiru/event/giruev2_2",
+      "target_ordinal": 3,
+      "request_script": "giiru/event/giruev2_2",
+      "request_ordinal": 5,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [
+          2536
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/giruev2.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "de3b2f7b026b3422757391b96657c24123f3d71f5d03023ff8ffb47c67030a4b",
+        "floor_id": 31805,
+        "graphic_alias": 16017,
+        "spawn_coordinate": [
+          33,
+          23
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "c04975eb9d46cb328df5d4bee99a235547fae10010d28de95ae1557b21037ace",
+        "original_script_sha256": "1e476a4d62e216fd891c527e1564dd70ad4e846f11c54a308f6f04381daf746f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/giruev2.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "de3b2f7b026b3422757391b96657c24123f3d71f5d03023ff8ffb47c67030a4b",
+        "floor_id": 31805,
+        "graphic_alias": 16017,
+        "spawn_coordinate": [
+          33,
+          23
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "c04975eb9d46cb328df5d4bee99a235547fae10010d28de95ae1557b21037ace",
+        "original_script_sha256": "1e476a4d62e216fd891c527e1564dd70ad4e846f11c54a308f6f04381daf746f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 14,
+      "target_event_number": 19,
+      "target_script": "jaruga/event/20501ev1",
+      "target_ordinal": 1,
+      "request_script": "jaruga/event/20501ev1",
+      "request_ordinal": 4,
+      "request_event_number": 19,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [
+          2463
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "53fa80b0dc1f69d8632e5f3372e94a31aa1cf59a5a0775e48f815b7ff7a46ebd",
+        "floor_id": 20508,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          12,
+          11
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "53fa80b0dc1f69d8632e5f3372e94a31aa1cf59a5a0775e48f815b7ff7a46ebd",
+        "floor_id": 20508,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          12,
+          11
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 14,
+      "target_event_number": 19,
+      "target_script": "jaruga/event/20501ev1",
+      "target_ordinal": 1,
+      "request_script": "jaruga/event/20501ev3",
+      "request_ordinal": 5,
+      "request_event_number": 18,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2466
+        ],
+        "request_get_vs_accept_delete": [
+          2466
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "cca9604287ee7efcb6f3733e747c5b6cb9332fde7c13390fc3a54773a8123a4e",
+        "floor_id": 3300,
+        "graphic_alias": 16018,
+        "spawn_coordinate": [
+          60,
+          75
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "53fa80b0dc1f69d8632e5f3372e94a31aa1cf59a5a0775e48f815b7ff7a46ebd",
+        "floor_id": 20508,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          12,
+          11
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 15,
+      "target_event_number": 18,
+      "target_script": "jaruga/event/20501ev3",
+      "target_ordinal": 2,
+      "request_script": "jaruga/event/20501ev1",
+      "request_ordinal": 5,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": [
+          2484
+        ]
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "53fa80b0dc1f69d8632e5f3372e94a31aa1cf59a5a0775e48f815b7ff7a46ebd",
+        "floor_id": 20508,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          12,
+          11
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "1480b572a607efa84a6343e879fa32078b2b7abfa178fe474d65d749f283efae",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "cca9604287ee7efcb6f3733e747c5b6cb9332fde7c13390fc3a54773a8123a4e",
+        "floor_id": 3300,
+        "graphic_alias": 16018,
+        "spawn_coordinate": [
+          60,
+          75
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 15,
+      "target_event_number": 18,
+      "target_script": "jaruga/event/20501ev3",
+      "target_ordinal": 2,
+      "request_script": "jaruga/event/20501ev3",
+      "request_ordinal": 5,
+      "request_event_number": 18,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "cca9604287ee7efcb6f3733e747c5b6cb9332fde7c13390fc3a54773a8123a4e",
+        "floor_id": 3300,
+        "graphic_alias": 16018,
+        "spawn_coordinate": [
+          60,
+          75
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "cca9604287ee7efcb6f3733e747c5b6cb9332fde7c13390fc3a54773a8123a4e",
+        "floor_id": 3300,
+        "graphic_alias": 16018,
+        "spawn_coordinate": [
+          60,
+          75
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 15,
+      "target_event_number": 18,
+      "target_script": "jaruga/event/20501ev3",
+      "target_ordinal": 2,
+      "request_script": "jaruga/event/20501ev5",
+      "request_ordinal": 16,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": [
+          2467
+        ]
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 4,
+        "create_block_sha256": "029e4f13acbfa373b48accbc911bac4e0d1018c6366327dffb10b2ec87c4f55a",
+        "floor_id": 3000,
+        "graphic_alias": 16000,
+        "spawn_coordinate": [
+          114,
+          69
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "e32ba569b6cfc3f430b5bf8b2d49a287c4a560fea74f912d0d85e35d921c24c0",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/20501ev.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "cca9604287ee7efcb6f3733e747c5b6cb9332fde7c13390fc3a54773a8123a4e",
+        "floor_id": 3300,
+        "graphic_alias": 16018,
+        "spawn_coordinate": [
+          60,
+          75
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "735e8d0100341b144fbd00f16d9ec9ab15bc8a063eb69c6826330709b1f80448",
+        "original_script_sha256": "e05020f8a5c5729451bffa332fe7927546fef5a2d80a5a53f5efe8ff9d821c2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "e0adfc74105611c11d9dadcd098a699b111c5f80b82f860fd918853886966fbb",
+        "floor_id": 31103,
+        "graphic_alias": 16020,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event07n.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "36810158566329dda265cf8fd9f0287afd33283554e5467d5032a0091edc3df4",
+        "floor_id": 20406,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          36,
+          34
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "c531b957a791269575fc6cc71ae854702b2d86ea54d7bf8a6e8ca25d12a41320",
+        "original_script_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 3,
+      "request_event_number": 23,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "e0adfc74105611c11d9dadcd098a699b111c5f80b82f860fd918853886966fbb",
+        "floor_id": 31103,
+        "graphic_alias": 16020,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event07n.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "36810158566329dda265cf8fd9f0287afd33283554e5467d5032a0091edc3df4",
+        "floor_id": 20406,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          36,
+          34
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "c531b957a791269575fc6cc71ae854702b2d86ea54d7bf8a6e8ca25d12a41320",
+        "original_script_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 4,
+        "create_block_sha256": "19498fb11737159d1408053ba66c5124104a41821cdfde2d66d8c4f248972ba4",
+        "floor_id": 31003,
+        "graphic_alias": 16039,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event07n.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "36810158566329dda265cf8fd9f0287afd33283554e5467d5032a0091edc3df4",
+        "floor_id": 20406,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          36,
+          34
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "c531b957a791269575fc6cc71ae854702b2d86ea54d7bf8a6e8ca25d12a41320",
+        "original_script_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 3,
+      "request_event_number": 24,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 4,
+        "create_block_sha256": "19498fb11737159d1408053ba66c5124104a41821cdfde2d66d8c4f248972ba4",
+        "floor_id": 31003,
+        "graphic_alias": 16039,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event07n.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "36810158566329dda265cf8fd9f0287afd33283554e5467d5032a0091edc3df4",
+        "floor_id": 20406,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          36,
+          34
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "c531b957a791269575fc6cc71ae854702b2d86ea54d7bf8a6e8ca25d12a41320",
+        "original_script_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "request_script": "jaruga/event/event07_1",
+      "request_ordinal": 1,
+      "request_event_number": 7,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2425
+        ],
+        "request_get_vs_accept_delete": [
+          2425
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event07n.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "c8f39826167b46ed9b9fcf8043cb641f3f42ddb0a1ad5090f5391fa5d97b4705",
+        "floor_id": 20401,
+        "graphic_alias": 100252,
+        "spawn_coordinate": [
+          14,
+          10
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "c531b957a791269575fc6cc71ae854702b2d86ea54d7bf8a6e8ca25d12a41320",
+        "original_script_sha256": "240b89e05ff0c40f36cae0200525560924b1693e1a08dc9bcc0aa1811df3c121",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event07n.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "36810158566329dda265cf8fd9f0287afd33283554e5467d5032a0091edc3df4",
+        "floor_id": 20406,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          36,
+          34
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "c531b957a791269575fc6cc71ae854702b2d86ea54d7bf8a6e8ca25d12a41320",
+        "original_script_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 24,
+      "target_event_number": 7,
+      "target_script": "jaruga/event/event07_2",
+      "target_ordinal": 0,
+      "request_script": "sainasu/event/event02_1",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2414
+        ],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event07n.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "36810158566329dda265cf8fd9f0287afd33283554e5467d5032a0091edc3df4",
+        "floor_id": 20406,
+        "graphic_alias": 100250,
+        "spawn_coordinate": [
+          36,
+          34
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "c531b957a791269575fc6cc71ae854702b2d86ea54d7bf8a6e8ca25d12a41320",
+        "original_script_sha256": "4725b09a3b84c17861da734593115efe95c57c0339627d430efa178c8c0a1c26",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 31,
+      "target_event_number": 21,
+      "target_script": "jaruga/event/event20_1",
+      "target_ordinal": 3,
+      "request_script": "jaruga/event/event20_2",
+      "request_ordinal": 1,
+      "request_event_number": 20,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [
+          2486
+        ],
+        "request_delete_vs_accept_delete": [
+          2486
+        ],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event20.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "341de3b4495971ddd134052ee801ca33b09e21dab2cafbe18474161ac92f4590",
+        "floor_id": 3406,
+        "graphic_alias": 16017,
+        "spawn_coordinate": [
+          27,
+          14
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "cc907c781896f92e584661623566bdacad8dba8ec4eabd841cbd05b0c72efab9",
+        "original_script_sha256": "3362f77b47e9c7c3a33babf8b2a15e60722c412a558a320790c19fbef7e83715",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event20.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "0737e475b0c93c205b9d00a2b957ad1e8b7bba48f4126a73948ec05c79b6cc17",
+        "floor_id": 3400,
+        "graphic_alias": 16030,
+        "spawn_coordinate": [
+          59,
+          66
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "cc907c781896f92e584661623566bdacad8dba8ec4eabd841cbd05b0c72efab9",
+        "original_script_sha256": "c806042c53a95e23902131680b4e55a207de4597f529e6ddd0074252c287dfe9",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 31,
+      "target_event_number": 21,
+      "target_script": "jaruga/event/event20_1",
+      "target_ordinal": 3,
+      "request_script": "jaruga/event/event20_6",
+      "request_ordinal": 2,
+      "request_event_number": 21,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event20.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "c5edbde139be334111450d22b79a872872233e23cc6def8c1e6021d7b69cb857",
+        "floor_id": 20608,
+        "graphic_alias": 16029,
+        "spawn_coordinate": [
+          9,
+          3
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "cc907c781896f92e584661623566bdacad8dba8ec4eabd841cbd05b0c72efab9",
+        "original_script_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event20.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "0737e475b0c93c205b9d00a2b957ad1e8b7bba48f4126a73948ec05c79b6cc17",
+        "floor_id": 3400,
+        "graphic_alias": 16030,
+        "spawn_coordinate": [
+          59,
+          66
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "cc907c781896f92e584661623566bdacad8dba8ec4eabd841cbd05b0c72efab9",
+        "original_script_sha256": "c806042c53a95e23902131680b4e55a207de4597f529e6ddd0074252c287dfe9",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 36,
+      "target_event_number": 21,
+      "target_script": "jaruga/event/event20_6",
+      "target_ordinal": 0,
+      "request_script": "jaruga/event/event20_6",
+      "request_ordinal": 2,
+      "request_event_number": 21,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event20.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "c5edbde139be334111450d22b79a872872233e23cc6def8c1e6021d7b69cb857",
+        "floor_id": 20608,
+        "graphic_alias": 16029,
+        "spawn_coordinate": [
+          9,
+          3
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "cc907c781896f92e584661623566bdacad8dba8ec4eabd841cbd05b0c72efab9",
+        "original_script_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event20.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "c5edbde139be334111450d22b79a872872233e23cc6def8c1e6021d7b69cb857",
+        "floor_id": 20608,
+        "graphic_alias": 16029,
+        "spawn_coordinate": [
+          9,
+          3
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "cc907c781896f92e584661623566bdacad8dba8ec4eabd841cbd05b0c72efab9",
+        "original_script_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 37,
+      "target_event_number": 21,
+      "target_script": "jaruga/event/event20_6",
+      "target_ordinal": 1,
+      "request_script": "jaruga/event/event20_6",
+      "request_ordinal": 2,
+      "request_event_number": 21,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event20.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "c5edbde139be334111450d22b79a872872233e23cc6def8c1e6021d7b69cb857",
+        "floor_id": 20608,
+        "graphic_alias": 16029,
+        "spawn_coordinate": [
+          9,
+          3
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "cc907c781896f92e584661623566bdacad8dba8ec4eabd841cbd05b0c72efab9",
+        "original_script_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/event20.create",
+        "create_ordinal": 5,
+        "create_block_sha256": "c5edbde139be334111450d22b79a872872233e23cc6def8c1e6021d7b69cb857",
+        "floor_id": 20608,
+        "graphic_alias": 16029,
+        "spawn_coordinate": [
+          9,
+          3
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "cc907c781896f92e584661623566bdacad8dba8ec4eabd841cbd05b0c72efab9",
+        "original_script_sha256": "edddcf7c7325fd142f3250f08d9f50aac2209fa9e22d4a316c1bf1fc95d68658",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 38,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei01",
+      "target_ordinal": 0,
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 0,
+      "request_event_number": 46,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "36ae5378025f9a856a46a60d04c7302bf3a8f82f4ff0b7822bd3ba0955a73b7a",
+        "floor_id": 3400,
+        "graphic_alias": 100195,
+        "spawn_coordinate": [
+          63,
+          72
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "0d74e3e495260bfdf478616a43c79771f384e8b4e8ff14049c861342465f003c",
+        "floor_id": 21215,
+        "graphic_alias": 100210,
+        "spawn_coordinate": [
+          25,
+          30
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "f627b4bc1bee995caaf76127fac4335e7b08cb5db8b64f0702ab3c1b7f279449",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 38,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei01",
+      "target_ordinal": 0,
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 1,
+      "request_event_number": 46,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "36ae5378025f9a856a46a60d04c7302bf3a8f82f4ff0b7822bd3ba0955a73b7a",
+        "floor_id": 3400,
+        "graphic_alias": 100195,
+        "spawn_coordinate": [
+          63,
+          72
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "0d74e3e495260bfdf478616a43c79771f384e8b4e8ff14049c861342465f003c",
+        "floor_id": 21215,
+        "graphic_alias": 100210,
+        "spawn_coordinate": [
+          25,
+          30
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "f627b4bc1bee995caaf76127fac4335e7b08cb5db8b64f0702ab3c1b7f279449",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 38,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei01",
+      "target_ordinal": 0,
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 2,
+      "request_event_number": 46,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "36ae5378025f9a856a46a60d04c7302bf3a8f82f4ff0b7822bd3ba0955a73b7a",
+        "floor_id": 3400,
+        "graphic_alias": 100195,
+        "spawn_coordinate": [
+          63,
+          72
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "0d74e3e495260bfdf478616a43c79771f384e8b4e8ff14049c861342465f003c",
+        "floor_id": 21215,
+        "graphic_alias": 100210,
+        "spawn_coordinate": [
+          25,
+          30
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "f627b4bc1bee995caaf76127fac4335e7b08cb5db8b64f0702ab3c1b7f279449",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 39,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 0,
+      "request_event_number": 46,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "36ae5378025f9a856a46a60d04c7302bf3a8f82f4ff0b7822bd3ba0955a73b7a",
+        "floor_id": 3400,
+        "graphic_alias": 100195,
+        "spawn_coordinate": [
+          63,
+          72
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "8c76b3b6a34335eeea748717244ec543f3cd5a0034f3a6a2f07125ef525fd2ce",
+        "floor_id": 21308,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          20,
+          3
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 39,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 1,
+      "request_event_number": 46,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "36ae5378025f9a856a46a60d04c7302bf3a8f82f4ff0b7822bd3ba0955a73b7a",
+        "floor_id": 3400,
+        "graphic_alias": 100195,
+        "spawn_coordinate": [
+          63,
+          72
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "8c76b3b6a34335eeea748717244ec543f3cd5a0034f3a6a2f07125ef525fd2ce",
+        "floor_id": 21308,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          20,
+          3
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 39,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 2,
+      "request_event_number": 46,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "36ae5378025f9a856a46a60d04c7302bf3a8f82f4ff0b7822bd3ba0955a73b7a",
+        "floor_id": 3400,
+        "graphic_alias": 100195,
+        "spawn_coordinate": [
+          63,
+          72
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "8c76b3b6a34335eeea748717244ec543f3cd5a0034f3a6a2f07125ef525fd2ce",
+        "floor_id": 21308,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          20,
+          3
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 40,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 0,
+      "request_event_number": 46,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "36ae5378025f9a856a46a60d04c7302bf3a8f82f4ff0b7822bd3ba0955a73b7a",
+        "floor_id": 3400,
+        "graphic_alias": 100195,
+        "spawn_coordinate": [
+          63,
+          72
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "8c76b3b6a34335eeea748717244ec543f3cd5a0034f3a6a2f07125ef525fd2ce",
+        "floor_id": 21308,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          20,
+          3
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 40,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 1,
+      "request_event_number": 46,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "36ae5378025f9a856a46a60d04c7302bf3a8f82f4ff0b7822bd3ba0955a73b7a",
+        "floor_id": 3400,
+        "graphic_alias": 100195,
+        "spawn_coordinate": [
+          63,
+          72
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "8c76b3b6a34335eeea748717244ec543f3cd5a0034f3a6a2f07125ef525fd2ce",
+        "floor_id": 21308,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          20,
+          3
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 40,
+      "target_event_number": 46,
+      "target_script": "jaruga/event/hekisei03",
+      "target_ordinal": 1,
+      "request_script": "jaruga/event/hekisei",
+      "request_ordinal": 2,
+      "request_event_number": 46,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "36ae5378025f9a856a46a60d04c7302bf3a8f82f4ff0b7822bd3ba0955a73b7a",
+        "floor_id": 3400,
+        "graphic_alias": 100195,
+        "spawn_coordinate": [
+          63,
+          72
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "03c44a71e8303886bae90af67d3c289f3eff97d32bf021470feb5ee5e5858079",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/hekisei.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "8c76b3b6a34335eeea748717244ec543f3cd5a0034f3a6a2f07125ef525fd2ce",
+        "floor_id": 21308,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          20,
+          3
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "4ad27af5450d7f8820a005e3c0741e1fe966dcbc4d3f2a1d00aa2f954ddbe7a8",
+        "original_script_sha256": "620d6465b9ccfc69d5024a1df4b2ad908f96608fce133d8429778b6c8bd10e2f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 41,
+      "target_event_number": 39,
+      "target_script": "jaruga/event/ruri01",
+      "target_ordinal": 0,
+      "request_script": "jaruga/event/ruri02",
+      "request_ordinal": 1,
+      "request_event_number": 39,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2699
+        ],
+        "request_get_vs_accept_delete": [
+          2699
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/ruri.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "2fe451bd3c484ec15ecf3e641bbb9208f87ddc0e5d60362e7043dd17b05fef52",
+        "floor_id": 3413,
+        "graphic_alias": 100436,
+        "spawn_coordinate": [
+          16,
+          18
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "ef3f1a26b01045d66c089c31810a6faf4b8559dc68b8c4493cb7c7d89c232cdd",
+        "original_script_sha256": "833bbeb1e88a83f1b72f71f50586177577f4824a5b135128976ae2bdf24ef71d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "jaruga/event/ruri.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "3c8b14077e7e2f3112e24ca1d98b1a582e887db37190658b745f15e7ee997c1a",
+        "floor_id": 21015,
+        "graphic_alias": 100456,
+        "spawn_coordinate": [
+          10,
+          8
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "ef3f1a26b01045d66c089c31810a6faf4b8559dc68b8c4493cb7c7d89c232cdd",
+        "original_script_sha256": "c843bf8f2a57c3542ec922188f3ba0e380c298af87cc824b224fc62ccc58fa70",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "e0adfc74105611c11d9dadcd098a699b111c5f80b82f860fd918853886966fbb",
+        "floor_id": 31103,
+        "graphic_alias": 16020,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "request_script": "giiru/event/garunaev2",
+      "request_ordinal": 3,
+      "request_event_number": 23,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "e0adfc74105611c11d9dadcd098a699b111c5f80b82f860fd918853886966fbb",
+        "floor_id": 31103,
+        "graphic_alias": 16020,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "db015bddb63050dc087de8150502efc24d9348c796dbfbd84f872629359fc88f",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 0,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 4,
+        "create_block_sha256": "19498fb11737159d1408053ba66c5124104a41821cdfde2d66d8c4f248972ba4",
+        "floor_id": 31003,
+        "graphic_alias": 16039,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "request_script": "giiru/event/garunaev5",
+      "request_ordinal": 3,
+      "request_event_number": 24,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "giiru/event/garunaev1.create",
+        "create_ordinal": 4,
+        "create_block_sha256": "19498fb11737159d1408053ba66c5124104a41821cdfde2d66d8c4f248972ba4",
+        "floor_id": 31003,
+        "graphic_alias": 16039,
+        "spawn_coordinate": [
+          16,
+          8
+        ],
+        "direction": 5,
+        "create_count": 1,
+        "source_create_file_sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35",
+        "original_script_sha256": "4f9ef934cc023f22dd932433dc1c151f191b66b39d67be650c6b385bac764856",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "request_script": "sainasu/event/event02_1",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [
+          2414
+        ],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 47,
+      "target_event_number": 2,
+      "target_script": "sainasu/event/event02_1",
+      "target_ordinal": 1,
+      "request_script": "sainasu/event/event02_2",
+      "request_ordinal": 2,
+      "request_event_number": 2,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2415
+        ],
+        "request_get_vs_accept_delete": [
+          2415
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "7fc4ff24630eb7793095dac6f04dbcd1766906afc57b315ca819cf5709f77f9b",
+        "floor_id": 1000,
+        "graphic_alias": 16030,
+        "spawn_coordinate": [
+          57,
+          124
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "eb3f9a9c9bbf1776de7533f57c529c1948c2cc8c1fb22945c49d61950f153e9b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event02.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "8209ad41ca56f33d01416c5fb32cab5159f89e12646fa3a32b92164bd1c32b24",
+        "floor_id": 2000,
+        "graphic_alias": 16027,
+        "spawn_coordinate": [
+          55,
+          92
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "2b15884736a19d06caffa32e335c3604e5f8593c8ea051d2040f0c5d3b52e1e4",
+        "original_script_sha256": "6f4d04e6be5c34ce989bb4cba8adb1e87ef7d852835583adeaf569cc8ec6c49c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 51,
+      "target_event_number": 9,
+      "target_script": "sainasu/event/event09",
+      "target_ordinal": 0,
+      "request_script": "sainasu/event/event09",
+      "request_ordinal": 1,
+      "request_event_number": 9,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "e10e599362027c73275f75f8b5fddfd531adfa5d997f6d6c68ba0e6e2bab83d3",
+        "floor_id": 1200,
+        "graphic_alias": 16205,
+        "spawn_coordinate": [
+          97,
+          75
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "f2a369bb9c9536d2c2fd83fd7d7b6a2a88fe5949250ba93eccd87f73f8ba747e",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "e10e599362027c73275f75f8b5fddfd531adfa5d997f6d6c68ba0e6e2bab83d3",
+        "floor_id": 1200,
+        "graphic_alias": 16205,
+        "spawn_coordinate": [
+          97,
+          75
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "f2a369bb9c9536d2c2fd83fd7d7b6a2a88fe5949250ba93eccd87f73f8ba747e",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 52,
+      "target_event_number": 10,
+      "target_script": "sainasu/event/event10",
+      "target_ordinal": 0,
+      "request_script": "sainasu/event/event10",
+      "request_ordinal": 2,
+      "request_event_number": 10,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "4b1bee0f2b73709317d38007c3cba284958a61b73d154b93ca96e3d8bcd71306",
+        "floor_id": 1300,
+        "graphic_alias": 16206,
+        "spawn_coordinate": [
+          65,
+          65
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "99456b8431026d4c83f3d121b5d454209b8fb3ad1e0d45a4f288ba9ffc838e64",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "4b1bee0f2b73709317d38007c3cba284958a61b73d154b93ca96e3d8bcd71306",
+        "floor_id": 1300,
+        "graphic_alias": 16206,
+        "spawn_coordinate": [
+          65,
+          65
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "99456b8431026d4c83f3d121b5d454209b8fb3ad1e0d45a4f288ba9ffc838e64",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 52,
+      "target_event_number": 10,
+      "target_script": "sainasu/event/event10",
+      "target_ordinal": 0,
+      "request_script": "sainasu/event/event10",
+      "request_ordinal": 3,
+      "request_event_number": 10,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "4b1bee0f2b73709317d38007c3cba284958a61b73d154b93ca96e3d8bcd71306",
+        "floor_id": 1300,
+        "graphic_alias": 16206,
+        "spawn_coordinate": [
+          65,
+          65
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "99456b8431026d4c83f3d121b5d454209b8fb3ad1e0d45a4f288ba9ffc838e64",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "4b1bee0f2b73709317d38007c3cba284958a61b73d154b93ca96e3d8bcd71306",
+        "floor_id": 1300,
+        "graphic_alias": 16206,
+        "spawn_coordinate": [
+          65,
+          65
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "99456b8431026d4c83f3d121b5d454209b8fb3ad1e0d45a4f288ba9ffc838e64",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 55,
+      "target_event_number": 11,
+      "target_script": "sainasu/event/event11",
+      "target_ordinal": 1,
+      "request_script": "sainasu/event/event11",
+      "request_ordinal": 2,
+      "request_event_number": 11,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "27d39dbaba40f38a5cce2269b64422271c19503f1a7ae0789237b4b3ffe8781c",
+        "floor_id": 1400,
+        "graphic_alias": 16203,
+        "spawn_coordinate": [
+          71,
+          76
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "bc1746ea9313faa2e6de2505ca028c4e08013f674710dbd196aba94d564eaa0c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "27d39dbaba40f38a5cce2269b64422271c19503f1a7ae0789237b4b3ffe8781c",
+        "floor_id": 1400,
+        "graphic_alias": 16203,
+        "spawn_coordinate": [
+          71,
+          76
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "bc1746ea9313faa2e6de2505ca028c4e08013f674710dbd196aba94d564eaa0c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 55,
+      "target_event_number": 11,
+      "target_script": "sainasu/event/event11",
+      "target_ordinal": 1,
+      "request_script": "sainasu/event/event11",
+      "request_ordinal": 3,
+      "request_event_number": 11,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "27d39dbaba40f38a5cce2269b64422271c19503f1a7ae0789237b4b3ffe8781c",
+        "floor_id": 1400,
+        "graphic_alias": 16203,
+        "spawn_coordinate": [
+          71,
+          76
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "bc1746ea9313faa2e6de2505ca028c4e08013f674710dbd196aba94d564eaa0c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event09-12.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "27d39dbaba40f38a5cce2269b64422271c19503f1a7ae0789237b4b3ffe8781c",
+        "floor_id": 1400,
+        "graphic_alias": 16203,
+        "spawn_coordinate": [
+          71,
+          76
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "1f55bbd59aa01c3aeaf1a70d5eb7b29f6c77f0dfd3549f082419c6e465a107e5",
+        "original_script_sha256": "bc1746ea9313faa2e6de2505ca028c4e08013f674710dbd196aba94d564eaa0c",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 57,
+      "target_event_number": 13,
+      "target_script": "sainasu/event/event13_1",
+      "target_ordinal": 0,
+      "request_script": "sainasu/event/event13_1",
+      "request_ordinal": 2,
+      "request_event_number": 13,
+      "same_event_number": true,
+      "same_script": true,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [
+          2431
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event13n.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "cd0d392d726239abb1be0355d6ccfc49d85e5e5bd29a6afc441e3b28d3838136",
+        "floor_id": 1112,
+        "graphic_alias": 16000,
+        "spawn_coordinate": [
+          16,
+          15
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "05a2d1f95cdba5c2fba2918d3a11afe7375109a4af07d01e77a5a572ffb10bdf",
+        "original_script_sha256": "b876eb2967a97eaf82e68570c36aee123161febe31a45d7e65c28be9d205dd6b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/event13n.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "cd0d392d726239abb1be0355d6ccfc49d85e5e5bd29a6afc441e3b28d3838136",
+        "floor_id": 1112,
+        "graphic_alias": 16000,
+        "spawn_coordinate": [
+          16,
+          15
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "05a2d1f95cdba5c2fba2918d3a11afe7375109a4af07d01e77a5a572ffb10bdf",
+        "original_script_sha256": "b876eb2967a97eaf82e68570c36aee123161febe31a45d7e65c28be9d205dd6b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": true,
+      "same_floor": true,
+      "same_spawn_coordinate": true,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 58,
+      "target_event_number": 42,
+      "target_script": "sainasu/event/genou_1",
+      "target_ordinal": 0,
+      "request_script": "sainasu/event/genou_3",
+      "request_ordinal": 1,
+      "request_event_number": 42,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [],
+        "request_get_vs_accept_delete": [],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/genou/genou.create",
+        "create_ordinal": 3,
+        "create_block_sha256": "f5cc573f8f32efa39fc43ccc6bb7df7d3db1fe1983ccb027316f326cd617c353",
+        "floor_id": 100,
+        "graphic_alias": 100110,
+        "spawn_coordinate": [
+          346,
+          356
+        ],
+        "direction": 6,
+        "create_count": 1,
+        "source_create_file_sha256": "d94613df0dc41560459cd99f1cb052d006c7310448c62285949768849cd6f874",
+        "original_script_sha256": "e9691b148781d9b2c9cf9d630f6f2a283f601283bea379ace21ff8f013e6e1f9",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "sainasu/event/genou/genou.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "50225cc607bada503a1f520c109cce737e8648d6a63bcfd804310a50c11628a3",
+        "floor_id": 11215,
+        "graphic_alias": 100461,
+        "spawn_coordinate": [
+          10,
+          10
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "d94613df0dc41560459cd99f1cb052d006c7310448c62285949768849cd6f874",
+        "original_script_sha256": "9b7c56bae69b7c4a4d6d000e838fa91e314ae00e0ce256acd37717b1cccb40d0",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 0,
+      "request_event_number": 34,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "98ededac626cfacfe21d4ad6db20848eac77be96af1eac96b8d6e49142937342",
+        "floor_id": 41,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 0,
+      "request_event_number": 34,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "52f748a591708e97bf3f0c81d2c3a580d156e121c1410fe4aa300a1fb9aa424d",
+        "floor_id": 42,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 1,
+      "request_event_number": 33,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "98ededac626cfacfe21d4ad6db20848eac77be96af1eac96b8d6e49142937342",
+        "floor_id": 41,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 1,
+      "request_event_number": 33,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "52f748a591708e97bf3f0c81d2c3a580d156e121c1410fe4aa300a1fb9aa424d",
+        "floor_id": 42,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 2,
+      "request_event_number": 32,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "98ededac626cfacfe21d4ad6db20848eac77be96af1eac96b8d6e49142937342",
+        "floor_id": 41,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 2,
+      "request_event_number": 32,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "52f748a591708e97bf3f0c81d2c3a580d156e121c1410fe4aa300a1fb9aa424d",
+        "floor_id": 42,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 4,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "98ededac626cfacfe21d4ad6db20848eac77be96af1eac96b8d6e49142937342",
+        "floor_id": 41,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 59,
+      "target_event_number": 34,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 1,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 4,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "52f748a591708e97bf3f0c81d2c3a580d156e121c1410fe4aa300a1fb9aa424d",
+        "floor_id": 42,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 0,
+      "request_event_number": 34,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "98ededac626cfacfe21d4ad6db20848eac77be96af1eac96b8d6e49142937342",
+        "floor_id": 41,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 0,
+      "request_event_number": 34,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "52f748a591708e97bf3f0c81d2c3a580d156e121c1410fe4aa300a1fb9aa424d",
+        "floor_id": 42,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 1,
+      "request_event_number": 33,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "98ededac626cfacfe21d4ad6db20848eac77be96af1eac96b8d6e49142937342",
+        "floor_id": 41,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 1,
+      "request_event_number": 33,
+      "same_event_number": true,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "52f748a591708e97bf3f0c81d2c3a580d156e121c1410fe4aa300a1fb9aa424d",
+        "floor_id": 42,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 2,
+      "request_event_number": 32,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "98ededac626cfacfe21d4ad6db20848eac77be96af1eac96b8d6e49142937342",
+        "floor_id": 41,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 2,
+      "request_event_number": 32,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "52f748a591708e97bf3f0c81d2c3a580d156e121c1410fe4aa300a1fb9aa424d",
+        "floor_id": 42,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 4,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 0,
+        "create_block_sha256": "98ededac626cfacfe21d4ad6db20848eac77be96af1eac96b8d6e49142937342",
+        "floor_id": 41,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    },
+    {
+      "target_index": 60,
+      "target_event_number": 33,
+      "target_script": "seimu/event/event01_2",
+      "target_ordinal": 2,
+      "request_script": "seimu/event/event01_1",
+      "request_ordinal": 4,
+      "request_event_number": -1,
+      "same_event_number": false,
+      "same_script": false,
+      "item_reference_intersections": {
+        "request_get_vs_accept_predicate": [
+          2603
+        ],
+        "request_get_vs_accept_delete": [
+          2603
+        ],
+        "request_get_vs_accept_reward": [],
+        "request_delete_vs_accept_predicate": [],
+        "request_delete_vs_accept_delete": [],
+        "request_delete_vs_accept_reward": []
+      },
+      "request_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 2,
+        "create_block_sha256": "260fd9cb36b026663aeabd8cd8d71622ba719dfd68b2145702c5271d5a3989f9",
+        "floor_id": 6000,
+        "graphic_alias": 16001,
+        "spawn_coordinate": [
+          73,
+          54
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "ac2c035d074904a575448ee424e1c5d0ff9939de60a73f149ddb47799ed9189d",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "target_npc_source_binding": {
+        "status": "PARTIAL_BINDING",
+        "create_path": "seimu/event/event01.create",
+        "create_ordinal": 1,
+        "create_block_sha256": "52f748a591708e97bf3f0c81d2c3a580d156e121c1410fe4aa300a1fb9aa424d",
+        "floor_id": 42,
+        "graphic_alias": 16024,
+        "spawn_coordinate": [
+          34,
+          25
+        ],
+        "direction": 4,
+        "create_count": 1,
+        "source_create_file_sha256": "df0d8f32422cc149ed1574a8b6f43a896aa690260c3d7cfd4aa83705efb980b2",
+        "original_script_sha256": "38479dec3f115343debb9d1ad74ee6383bf9847595fa514f0a720f7b77587d0b",
+        "template_reference": [
+          [
+            "jaruga/event/event.template",
+            0
+          ]
+        ],
+        "origin_class": "UNRESOLVED"
+      },
+      "same_create_identity": false,
+      "same_floor": false,
+      "same_spawn_coordinate": false,
+      "binding_comparison_status": "SOURCE_CREATE_BOUND"
+    }
+  ],
+  "limits": {
+    "create_binding_is_static_source_reference": true,
+    "floor_and_coordinate_are_not_walkability_or_collision_proof": true,
+    "same_floor_does_not_prove_npc_interaction_or_request_dispatch": true,
+    "source_pair_does_not_prove_historical_player_reply": true,
+    "native_dispatch_proven": false,
+    "service_return_proven": false,
+    "task_completion_proven": false,
+    "player_save_read_or_write": false,
+    "gameplay_enabled": false
+  }
+}
