@@ -17,7 +17,11 @@ on:
       - 'tools/stoneage_quest_reciprocal_request_accept_source_structure.py'
       - 'tests/test_stoneage_quest_reciprocal_request_accept_source_structure.py'
       - 'tools/stoneage_quest_nonstation_reply_gap_priority.py'
+      - 'tools/stoneage_quest_nonstation_accept_predicate_projection.py'
+      - 'tests/test_stoneage_quest_nonstation_accept_predicate_projection.py'
       - 'tests/test_stoneage_quest_nonstation_reply_gap_priority.py'
+      - 'tools/stoneage_quest_nonstation_accept_predicate_projection.py'
+      - 'tests/test_stoneage_quest_nonstation_accept_predicate_projection.py'
       - 'tools/stoneage_quest_nonstation_existing_family_source_joins.py'
       - 'tests/test_stoneage_quest_nonstation_existing_family_source_joins.py'
       - 'research/recovered/STONEAGE-QUEST09-DREAM-CAVE-ORIGINAL-CONTROLS-R1.json'
@@ -135,6 +139,10 @@ jobs:
         run: python -m tools.stoneage_quest_nonstation_reply_gap_priority
       - name: Verify non-station reply-gap priority matrix
         run: python -m unittest tests.test_stoneage_quest_nonstation_reply_gap_priority -v
+      - name: Print ACCEPT predicate-projection candidates without promoting evidence
+        run: python -m tools.stoneage_quest_nonstation_accept_predicate_projection
+      - name: Verify ACCEPT predicate-projection candidates and evidence limits
+        run: python -m unittest tests.test_stoneage_quest_nonstation_accept_predicate_projection -v
       - name: Print pending REQUEST/ACCEPT source semantics crosswalk
         run: python -m tools.stoneage_quest_nonstation_request_accept_semantics_crosswalk
       - name: Verify pending REQUEST/ACCEPT source semantics crosswalk
