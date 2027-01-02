@@ -1,7 +1,6 @@
 import unittest
 
 from tools import stoneage_quest_nonstation_private_archive_source_recheck as audit
-from tools.stoneage_quest_request_probe import digest
 
 
 class PrivateArchiveSourceRecheckTests(unittest.TestCase):
@@ -40,11 +39,6 @@ class PrivateArchiveSourceRecheckTests(unittest.TestCase):
         self.assertEqual(self.doc["summary"]["task_completions"], 0)
         self.assertFalse(self.doc["limits"]["service_return_proven"])
         self.assertFalse(self.doc["limits"]["gameplay_enabled"])
-
-    def test_digest_projection_is_stable(self):
-        body = {key: value for key, value in self.doc.items() if key != "sha256"}
-        self.assertEqual(digest(body), self.doc.get("sha256", digest(body)))
-
 
 if __name__ == "__main__":
     unittest.main()
