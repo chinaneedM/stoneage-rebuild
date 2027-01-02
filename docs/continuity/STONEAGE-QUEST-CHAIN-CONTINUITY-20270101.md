@@ -399,3 +399,24 @@ R3治理专项曾再次出现 `receipt too large`。根因是R2启动回执把�
 - research/recovered/STONEAGE-QUEST-MIXED25-GMSV-FLAG-HELPER-UNICORN-20270102.json
 
 NEXT：在隔离环境构造EventAddItem多项发放后续失败、AcceptDel内部GetItem失败、DelItem失败三类边界；再对照可取得的大陆1.82同版原生二进制。不要在真实玩家存档或公开游戏服务中触发失败测试。
+
+
+## 2027-01-02｜完整混合25 GMSV五个交付返回调用点的隔离复验
+
+从完整且SHA/CRC通过的GMSV中执行五个真实调用者指令窗口，仅把callee返回值受控注入为EAX=0。五组均通过，精确调用点原始16字节、偏移及SHA-256固定于机器收据。
+
+- ThanksMsg → EventAdd：零返回经TEST/JZ进入0x4ae701失败分支，后续NOWEVENT/ENDEVENT旗标helper不执行。
+- ThanksMsg → AcceptDel：零返回经TEST/JZ进入0x4ae701失败分支，后续EndSetFlg处理不执行。
+- AcceptMsg → EventAdd：零返回直接回到0x4af0e6，调用点未检查EAX；静态后续指令通向NOWEVENT XOR helper。
+- AcceptDel → EventAddItem：零返回直接跳至0x4b1132。
+- AcceptDel → EventDelItem：零返回直接跳至0x4b0f82。
+
+因此必须区分ThanksMsg与AcceptMsg两种EventAdd调用路径；也不能把AcceptDel内部物品helper的返回值视为向上层成功/失败传播。本轮仅执行调用者短窗口并注入helper返回值，不执行完整helper、任务脚本或真实库存操作，不是实际玩家失败案例。
+
+新增：
+- research/recovered/STONEAGE-QUEST-MIXED25-GMSV-DELIVERY-RETURN-EDGE-UNICORN-20270102.json
+- tools/stoneage_quest_mixed25_delivery_return_edges.py
+- tests/test_stoneage_quest_mixed25_delivery_return_edges.py
+- docs/continuity/STONEAGE-QUEST-MIXED25-GMSV-DELIVERY-RETURN-EDGE-UNICORN-20270102.md
+
+当前Library检索尚未找到可认证的大陆1.82同版GMSV原件。下一阶段优先做1.82版本来源认证与相同函数差异对照；在同版原件出现前，混合25结论保持独立版本事实。
