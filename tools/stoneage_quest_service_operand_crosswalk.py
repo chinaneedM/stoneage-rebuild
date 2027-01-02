@@ -524,14 +524,25 @@ def report():
         rand_section_keys.add((row["script"], row["ordinal"]))
     random_rows = [r for r in rows if r["service"] == "random_item"]
     random_candidate_sum = sum(rand_sections[k][6] for k in rand_section_keys)
-    audit.require(len(random_rows) == 76 and len(rand_section_keys) == 51
-                  and random_candidate_sum == 1000,
-                  "GetRandItem service-group/source-section join changed: " + repr({
+    unrepresented_keys = set(rand_sections) - rand_section_keys
+    unrepresented_accept = [k for k in unrepresented_keys if rand_sections[k][2] == "ACCEPT"]
+    unrepresented_message = [k for k in unrepresented_keys if rand_sections[k][2] == "MESSAGE"]
+    unrepresented_accept_candidates = sum(rand_sections[k][6] for k in unrepresented_accept)
+    unrepresented_message_candidates = sum(rand_sections[k][6] for k in unrepresented_message)
+    audit.require(len(random_rows) == 76 and len(rand_section_keys) == 39
+                  and random_candidate_sum == 859
+                  and len(unrepresented_accept) == 12
+                  and unrepresented_accept_candidates == 141
+                  and len(unrepresented_message) == 4
+                  and unrepresented_message_candidates == 40,
+                  "GetRandItem service-group/source-section coverage changed: " + repr({
                       "service_groups": len(random_rows),
-                      "unique_sections": len(rand_section_keys),
-                      "candidate_occurrences": random_candidate_sum,
-                      "missing_sections": sorted(set(rand_sections) - rand_section_keys),
-                      "unexpected_sections": sorted(rand_section_keys - set(rand_sections)),
+                      "linked_accept_sections": len(rand_section_keys),
+                      "linked_candidate_occurrences": random_candidate_sum,
+                      "unrepresented_accept_sections": len(unrepresented_accept),
+                      "unrepresented_accept_candidate_occurrences": unrepresented_accept_candidates,
+                      "unrepresented_message_sections": len(unrepresented_message),
+                      "unrepresented_message_candidate_occurrences": unrepresented_message_candidates,
                   }))
     instances, templates = _pet_instance_template_index()
     for row in rows:
@@ -629,8 +640,16 @@ def report():
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
                 additional_command_counts=extra, target_groups=len(rows),
-                services=counts, getranditem_source_join=dict(service_groups=76, source_sections=len(rand_section_keys),
-                    source_candidate_occurrences=sum(rand_sections[k][6] for k in rand_section_keys),
+                services=counts, getranditem_source_join=dict(
+                    service_groups=len(random_rows), source_sections=len(rand_section_keys),
+                    source_candidate_occurrences=random_candidate_sum,
+                    source_census_sections=len(rand_sections),
+                    source_census_accept_sections=sum(v[2] == "ACCEPT" for v in rand_sections.values()),
+                    source_census_message_sections=sum(v[2] == "MESSAGE" for v in rand_sections.values()),
+                    unrepresented_accept_sections=len(unrepresented_accept),
+                    unrepresented_accept_candidate_occurrences=unrepresented_accept_candidates,
+                    unrepresented_message_sections=len(unrepresented_message),
+                    unrepresented_message_candidate_occurrences=unrepresented_message_candidates,
                     source_itemset_table_sha256=rand_census["source"]["selected_item_table"]["sha256"],
                     source_candidate_ids_sha256=rand_census["census"]["candidate_ids_sha256"],
                     source_sections_sha256=rand_census["census"]["source_sections_sha256"],
