@@ -3,6 +3,7 @@ QUEST_STORY唯一活动模块；仅写入 chinaneedM/stoneage-rebuild main；PC�
 [任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)记录1→6→7→8及17号门；[可玩进度](continuity/STONEAGE-QUEST-PLAYABLE-CHECKPOINT-20270101.md)保存四轮联合回执。654组中241组止于服务入口，不代表服务成功或完成率。
 
 2027-01-02：241停点已精确绑定原脚本/参数及246条观察引用；27个未决ACCEPT、38个REQUEST候选和15开窗/26候选矩阵均按原SHA建档，详见任务链。
+专项验收记录：来源哈希、候选REQUEST/ACCEPT关系及NPC创建位置均按原件和来源目录交叉复核；历史运行与服务返回证据继续单独核验。
 
 已验收：OR分支/旗标矩阵、QUEST13/26原始itemset行、互补REQUEST/ACCEPT、同一保存GMSV的NPC_ExChangeManEventCheck与_NPC_SavePointCheck隔离回放、接受/CLEAN helper调用边界，以及7组谓词等价受控回复（7条trace/11个来源位置）。随后新增23个未决ACCEPT的私人NPC ZIP原字节复核（23/23文件与段SHA匹配）、64条REQUEST/ACCEPT来源候选边（36个唯一REQUEST段）及72组NPC CREATE位置绑定（24个REQUEST脚本、20个ACCEPT脚本/21个创建引用，0未解析）。source inventory run `53299851322` 15/15 success，治理run `53299851332` success。详见[任务链连续性记录](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)、[REQUEST/ACCEPT候选关系](../research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-SOURCE-RELATION-CANDIDATES-20270102.json)及[NPC来源绑定](../research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-NPC-SOURCE-BINDINGS-20270102.json)。
 
