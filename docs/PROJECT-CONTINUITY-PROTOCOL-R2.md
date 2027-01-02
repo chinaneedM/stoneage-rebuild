@@ -2,7 +2,7 @@ QUEST_STORY唯一活动模块；主仓唯一写者，仅PC端。NPC、PET、地�
 
 [任务链](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)记录1→6→7→8及17号门；四轮可玩回执另存。654组中241组止于服务入口，不等于服务成功或完成率。
 
-2027-01-02专项验收：241停点绑定原脚本/参数及246条观察；27个ACCEPT开窗、38个REQUEST候选和15/26矩阵按SHA固定。23个目标的原NPC ZIP文件/ACCEPT段SHA均23/23匹配；64条REQUEST/ACCEPT候选关系、72组NPC CREATE绑定已复算。详见任务链连续性记录与相关来源交叉表。
+2027-01-02专项验收：241停点绑定原脚本/参数及246条观察；27个ACCEPT开窗、38个REQUEST候选和15/26矩阵按SHA固定。23个目标的原NPC ZIP文件/ACCEPT段精确SHA均23/23匹配；64条REQUEST/ACCEPT候选关系、72组NPC CREATE绑定已复算。详见任务链连续性记录与相关来源交叉表。
 
 10组高优先级条件对在假设REQUEST GetItem成功、且ACCEPT所需旗标预先存在时均可满足；这是抽象状态，不是历史运行见证。历史直接回复、服务返回、任务完成证明仍为0；本轮未取得新同版GMSV原字节。官方早期部署、真实玩家存档及服务handler仍未证。不得重复搜索已确认缺失handler；出现新原件再复核。保护原件、存档与回退，PET继续冻结。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
