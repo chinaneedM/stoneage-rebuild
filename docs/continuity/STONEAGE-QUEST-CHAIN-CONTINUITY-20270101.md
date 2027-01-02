@@ -331,3 +331,15 @@ REQUEST侧唯一EndSetFlg写入为extra/event/marju01的EventNo38、EndSetFlg37�
 
 下一工作包：停止继续堆叠静态候选数，专查混合25的NOWEVENT/ENDEVENT自动设置与清除入口、REQUEST返回前后的旗标写入顺序，以及EndSetFlg对EventNo=-1和跨事件旗标的处理。先复核既有flag-writer索引与QUEST19/QUEST26受控材料，再寻找可认证的同版原生调用链；没有原二进制或历史运行见证时，保持OPEN，不把固定后期源码语义当成混合25实测。
 
+### EndSetFlg语义分类增量｜EventNo、目标旗标与调用边界
+
+在76个EndSetFlg事件段、79个数字操作数的精确普查上，进一步按EventNo与旗标目标拆分：
+- EventNo=-1：14个ACCEPT段、15个旗标操作数；固定后期比较规则不调用NOWEVENT切换helper，只对列出的旗标执行ENDEVENT写入。
+- EventNo为正数：62段、64个操作数；其中58个操作数与EventNo同号，21个总操作数中其余为跨号目标（注意统计维度是操作数，不是事件段）。
+- 4个正EventNo段只写跨号旗标：marju01 REQUEST 38→37，以及poru/mary04、mary05、mary06分别55→66、57→68、56→67。
+- 2个正EventNo ACCEPT为多目标写入：event10写[10,12]，event11写[11,12]。另一个EventNo=-1多目标写入为king/event69_11的[122,123]。
+
+此分类只依据295份脚本文本与1,349段的精确字节重建、原段SHA和目录来源绑定。固定后期源码中“正EventNo先切换当前NOWEVENT、再设置全部ENDEVENT；EventNo=-1跳过NOWEVENT切换”的规则仅作为可检验比较模型。当前混合25原GMSV完整二进制本轮未重新取得；既有隔离探针曾在helper入口截停而未执行helper函数体，故不能将上述比较模型提升为混合25实际旗标状态变化。
+
+机器记录已扩展于 STONEAGE-QUEST-SOURCE-OBSERVER-EXACT-BYTE-AND-FLAG-WRITE-CENSUS-20270102.json；工具/测试增加EventNo=-1、跨号及多目标写入回归。
+
