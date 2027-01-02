@@ -47,9 +47,11 @@ class RequestAcceptNpcSourceBindingsTests(unittest.TestCase):
         self.assertTrue(same_npc["same_create_identity"])
         self.assertTrue(same_npc["same_floor"])
         self.assertTrue(same_npc["same_spawn_coordinate"])
-        same_floor_other_npc = self._edge(8, "giiru/event/garunaev2", 3)
+        same_floor_other_npc = self._edge(12, "giiru/event/giruev2_1", 3)
         self.assertFalse(same_floor_other_npc["same_create_identity"])
         self.assertTrue(same_floor_other_npc["same_floor"])
+        self.assertNotEqual(same_floor_other_npc["request_npc_source_binding"]["spawn_coordinate"],
+                            same_floor_other_npc["target_npc_source_binding"]["spawn_coordinate"])
 
     def test_source_bindings_do_not_prove_interaction_or_walkability(self):
         limits = self.doc["limits"]
