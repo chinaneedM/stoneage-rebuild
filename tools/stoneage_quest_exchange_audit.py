@@ -218,6 +218,45 @@ def detail_index(blocks, scripts, *, include_world27=False):
                     continue
                 index[key] = ("WORLD27", event, condition, world27)
                 counts["WORLD27"] += 1
+        # INTEGRATION64 is a separately pinned source report for the
+        # Hougyoku ACCEPT/REQUEST/MESSAGE script; its schema is not QUEST08-31.
+        hougyoku_blob = "e30d42ef610f76b427777318bdc41261e663f7a7"
+        raw = (ROOT / REC / "STONEAGE-INTEGRATION64-HOUGYOKU-SIX-ITEMS-ORIGINAL-SOURCE-R1.json").read_bytes()
+        require(git_blob(raw) == hougyoku_blob, "INTEGRATION64 source report blob changed")
+        hougyoku = json.loads(raw)
+        source = hougyoku["source"]
+        path = "extra/event/hougyoku"
+        require(source["original_event_script_path"] == "npc/" + path
+                and source["original_event_script_sha256"] == scripts[path],
+                "INTEGRATION64 source script identity changed")
+        for branch in hougyoku["four_original_TYPE_blocks"]:
+            first = branch["source_TYPE_line"] - 1
+            matches = [b for (p, _), b in blocks.items()
+                       if p == path and b["source_eventno_line"] == first]
+            require(len(matches) == 1, "INTEGRATION64 branch has no unique catalogue section")
+            block = matches[0]
+            commands = {}
+            for row in branch["commands"]:
+                commands.setdefault(row["op"], []).append(row["numeric_literal"])
+            condition = next(iter(commands.get("EVENT", [])), None)
+            require(condition is not None and branch["type"] == block["raw_type"]
+                    and int(branch["event_number_literal"]) == block["event_number"]
+                    and sha256(condition.encode()).hexdigest() ==
+                        block["condition_expression_decoded_cp950_UTF8_sha256"],
+                    "INTEGRATION64 branch/catalogue control mismatch")
+            derived_counts = {k: len(v) for k, v in commands.items()}
+            inventory_counts = {**derived_counts, "EventNo": 1, "TYPE": 1}
+            require(all(inventory_counts.get(k) == v for k, v in block["source_operations"].items()),
+                    "INTEGRATION64 catalogue operation subset mismatch")
+            extra.update(k for k in inventory_counts if k not in block["source_operations"])
+            event = dict(type=branch["type"], event_number=int(branch["event_number_literal"]),
+                         condition_literal=condition,
+                         section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                         commands=commands)
+            key = (path, branch["ordinal"])
+            if key not in index:
+                index[key] = ("INTEGRATION64", event, condition, hougyoku)
+                counts["INTEGRATION64"] += 1
     
     return index, dict(counts), dict(extra)
 
