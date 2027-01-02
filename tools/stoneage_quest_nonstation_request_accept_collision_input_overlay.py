@@ -98,7 +98,7 @@ def report():
                 request_ordinal=row["request_ordinal"],
                 same_script=row["same_script"],
                 ordinal_delta=row["ordinal_delta"],
-                request_condition_terms=row["request_condition_terms"],
+                request_condition_terms=[list(term) for term in sorted(request_terms)],
                 exact_shared_condition_terms=row["exact_shared_condition_terms"],
                 request_operations=candidate["operations"],
                 accept_operations=cross["accept_operations"],
