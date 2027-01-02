@@ -14,7 +14,7 @@ from tools.stoneage_quest_exchange_audit import (
 )
 
 CONDITION_ATOM = re.compile(
-    r"(ITEM|LV|ENDEV|NOWEV|SP|PET)(!=|<=|>=|=|>|<)([0-9]+)(?:-([0-9]+))?(?:\\*([0-9]+))?"
+    r"(ITEM|LV|ENDEV|NOWEV|SP|PET)(!=|<=|>=|=|>|<)([0-9]+)(?:-([0-9]+))?(?:\*([0-9]+))?"
 )
 STRUCTURAL = {"TYPE", "EventNo", "EVENT"}
 
@@ -59,13 +59,13 @@ def _operand_shape(value):
         return "empty"
     if re.fullmatch(r"[0-9]+", value):
         return "integer"
-    if re.fullmatch(r"[0-9]+\\*[0-9]+", value):
+    if re.fullmatch(r"[0-9]+\*[0-9]+", value):
         return "integer_quantity"
     if re.fullmatch(r"[0-9]+(?:,[0-9]+)+", value):
         return "integer_list"
-    if re.fullmatch(r"[0-9]+\\*[0-9]+(?:,[0-9]+\\*[0-9]+)+", value):
+    if re.fullmatch(r"[0-9]+\*[0-9]+(?:,[0-9]+\*[0-9]+)+", value):
         return "integer_quantity_list"
-    if re.fullmatch(r"[0-9]+\\.[0-9]+\\.[0-9]+(?:,[0-9]+\\.[0-9]+\\.[0-9]+)*", value):
+    if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:,[0-9]+\.[0-9]+\.[0-9]+)*", value):
         return "floor_coordinate_list"
     if "," in value:
         return "comma_delimited_opaque"
