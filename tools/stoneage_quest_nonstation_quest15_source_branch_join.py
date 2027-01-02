@@ -9,6 +9,7 @@ QUEST15_PATH = "STONEAGE-QUEST15-BANDIT-EVENT20-ORIGINAL-SOURCE-R1.json"
 QUEST15_BLOB = "e18743c702ee979cc96f009bed4d4f62a27f5bbc"
 TARGETS = {
     31: ("jaruga/event/event20_1", 3, 21),
+    32: ("jaruga/event/event20_2", 0, 21),
     36: ("jaruga/event/event20_6", 0, 21),
     37: ("jaruga/event/event20_6", 1, 21),
 }
