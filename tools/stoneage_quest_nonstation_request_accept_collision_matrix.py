@@ -188,8 +188,20 @@ def report():
             bool(row["request_predicate_vs_accept_getitem_overlap"]) for row in rows
         ),
         pairs_with_shared_written_flags=sum(bool(row["shared_written_flags"]) for row in rows),
-        request_writes_matching_accept_read_flags=sum(bool(row["request_writes_accept_reads"]) for row in rows),
-        accept_writes_matching_request_read_flags=sum(bool(row["accept_writes_request_reads"]) for row in rows),
+        request_writes_matching_accept_read_flags=sum(
+            row["request_writes_accept_reads"] is not None and bool(row["request_writes_accept_reads"])
+            for row in rows
+        ),
+        request_writes_accept_reads_unavailable=sum(
+            row["request_writes_accept_reads"] is None for row in rows
+        ),
+        accept_writes_matching_request_read_flags=sum(
+            row["accept_writes_request_reads"] is not None and bool(row["accept_writes_request_reads"])
+            for row in rows
+        ),
+        accept_writes_request_reads_unavailable=sum(
+            row["accept_writes_request_reads"] is None for row in rows
+        ),
         direct_reply_witnesses=0,
         service_returns=0,
         task_completions=0,
