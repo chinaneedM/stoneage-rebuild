@@ -1,6 +1,17 @@
 name: Verify StoneAge non-station quest source branch inventory
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-stoneage-quest-nonstation-source-branch-inventory.yml'
+      - 'tools/stoneage_quest_nonstation_source_branch_inventory.py'
+      - 'tools/stoneage_quest_nonstation_private_archive_source_recheck.py'
+      - 'tests/test_stoneage_quest_nonstation_source_branch_inventory.py'
+      - 'tests/test_stoneage_quest_nonstation_private_archive_source_recheck.py'
+      - 'research/recovered/STONEAGE-QUEST-NONSTATION-PENDING-SOURCE-TARGETS-20261227.json'
+      - 'research/recovered/STONEAGE-QUEST-NONSTATION-PRIVATE-ARCHIVE-SOURCE-RECHECK-20270102.json'
+      - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json'
   pull_request:
     branches: [main]
     paths:
