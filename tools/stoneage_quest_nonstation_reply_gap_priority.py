@@ -242,7 +242,7 @@ def _predicate_equivalent_controlled_replays(base, crosswalk):
                 source=source_name, source_blob=source_blobs[source_name],
                 position=row["position"], trace=row["trace"],
                 differences=differences, replies=row["replies"], stop=row["stop"],
-                category=row["category"], target_predicate_true=target_true,
+                target_predicate_true=target_true,
                 comparison_predicate_true=comparison_true,
             ))
 
@@ -277,6 +277,7 @@ def _predicate_equivalent_controlled_replays(base, crosswalk):
             index=index, number=target["number"], script=pin["script"],
             ordinal=pin["ordinal"], group=target["group"],
             active_source_target=index in active_indices,
+            status=target["status"],
             source_status=target["status"],
             source_file_sha256=source["source_file_sha256"],
             section_sha256=source["section_sha256"],
