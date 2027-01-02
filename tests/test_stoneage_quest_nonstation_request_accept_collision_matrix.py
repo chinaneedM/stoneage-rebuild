@@ -58,8 +58,13 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
                     for field in ("request_endev_reads", "request_nowev_reads",
                                   "accept_endev_reads", "accept_nowev_reads"):
                         self.assertIsInstance(comparison[field], list)
-                        self.assertTrue(all(len(term) == 3 and type(term[2]) is int
-                                            for term in comparison[field]))
+                        self.assertTrue(all(
+                            len(term) == 3
+                            and term[0] in ("ENDEV", "NOWEV")
+                            and term[1] in ("=", "!=", ">", "<", ">=", "<=")
+                            and type(term[2]) is int
+                            for term in comparison[field]
+                        ))
                     for field in ("request_endflag_vs_accept_endev_numbers",
                                   "request_endflag_vs_accept_nowev_numbers",
                                   "accept_endflag_vs_request_endev_numbers",
