@@ -6,6 +6,13 @@ on:
     paths:
       - '.github/workflows/verify-stoneage-quest-nonstation-opening-coverage.yml'
       - 'tools/stoneage_quest_nonstation_opening_coverage.py'
+      - 'tools/stoneage_quest_nonstation_existing_family_source_joins.py'
+      - 'tests/test_stoneage_quest_nonstation_existing_family_source_joins.py'
+      - 'research/recovered/STONEAGE-INTEGRATION64-HOUGYOKU-SIX-ITEMS-ORIGINAL-SOURCE-R1.json'
+      - 'research/recovered/STONEAGE-QUEST19-MARJU-POST-TREASUREBAG-SOURCE-R1.json'
+      - 'research/recovered/STONEAGE-QUEST18-GIIRU-SINK-SOURCE-R1.json'
+      - 'research/recovered/STONEAGE-QUEST28-HERB-MEDICINE-FOUR-SCENES-SOURCE-R1.json'
+      - 'research/recovered/STONEAGE-QUEST09-DREAM-CAVE-ORIGINAL-CONTROLS-R1.json'
       - 'tools/stoneage_quest_nonstation_quest11_source_branch_join.py'
       - 'tests/test_stoneage_quest_nonstation_quest11_source_branch_join.py'
       - 'tools/stoneage_quest_nonstation_quest12_source_branch_join.py'
@@ -74,6 +81,8 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_nonstation_opening_coverage -v
       - name: Print the 57-entry coverage ledger
         run: python -m tools.stoneage_quest_nonstation_opening_coverage
+      - name: Verify six pending openings against existing source-family receipts
+        run: python -m unittest tests.test_stoneage_quest_nonstation_existing_family_source_joins -v
       - name: Verify QUEST11 source branches for four pending openings
         run: python -m unittest tests.test_stoneage_quest_nonstation_quest11_source_branch_join -v
       - name: Verify QUEST12 source branch for one pending opening
