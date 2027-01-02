@@ -85,10 +85,10 @@ def _sp_bit_crosswalk(q26):
             origin_station=row["origin"], target_station=row["target"],
             issued_item=row["issued"], returned_item=row["returned"],
         ))
-    a_sp = [int(value) for value in __import__("re").findall(r"SP=(\\d+)", q26["side_a_request"]["condition"])]
-    b_sp = [int(value) for value in __import__("re").findall(r"SP=(\\d+)", q26["side_b_request"]["condition"])]
-    a_clean = [int(value) for value in __import__("re").findall(r"SP=(\\d+)", q26["side_a_clean"]["condition"])]
-    b_clean = [int(value) for value in __import__("re").findall(r"SP=(\\d+)", q26["side_b_clean"]["condition"])]
+    a_sp = [int(value) for value in __import__("re").findall(r"SP=(\d+)", q26["side_a_request"]["condition"])]
+    b_sp = [int(value) for value in __import__("re").findall(r"SP=(\d+)", q26["side_b_request"]["condition"])]
+    a_clean = [int(value) for value in __import__("re").findall(r"SP=(\d+)", q26["side_a_clean"]["condition"])]
+    b_clean = [int(value) for value in __import__("re").findall(r"SP=(\d+)", q26["side_b_clean"]["condition"])]
     require(a_sp == [1, 2] and b_sp == [0, 3], "QUEST26 REQUEST SP literals changed")
     require(a_clean == [0, 3] and b_clean == [1, 2], "QUEST26 CLEAN SP literals changed")
     return dict(
