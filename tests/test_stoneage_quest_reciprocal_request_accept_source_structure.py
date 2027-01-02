@@ -96,6 +96,35 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
         for value in row["limits"].values():
             self.assertFalse(value)
 
+    def test_flag_mutation_crosswalk_keeps_fixed_descendant_semantics_versioned(self):
+        row = self.doc["flag_mutation_crosswalk"]
+        fixed = row["fixed_descendant_semantics"]
+        self.assertEqual(
+            fixed["EndSetFlg"],
+            "toggle NOWEVENT at EventNo when EventNo != -1, then set each ENDEVENT bit",
+        )
+        self.assertEqual(
+            fixed["CleanFlg"],
+            "conditionally clear each requested bit from both NOWEVENT and ENDEVENT",
+        )
+        observed = row["source_observations"]
+        self.assertEqual(observed["quest26_accept_conditions"],
+                         ["NOWEV=2&ITEM=2415", "NOWEV=2&ITEM=2414"])
+        self.assertEqual(observed["quest26_accept_EndSetFlg"], [["2"], ["2"]])
+        self.assertEqual(observed["quest26_clean_CleanFlg"], [["2"], ["2"]])
+        self.assertEqual(observed["quest13_event7_EndSetFlg"], [7])
+        self.assertIn("ENDEV=7", observed["quest13_event8_request_condition"])
+        self.assertEqual(observed["quest13_event8_EndSetFlg"], [8])
+        transitions = row["fixed_descendant_synthetic_transitions"]
+        self.assertEqual(transitions["quest26_EndSetFlg2"]["after_now"], [])
+        self.assertEqual(transitions["quest26_EndSetFlg2"]["after_end"], [2])
+        self.assertEqual(transitions["quest26_CleanFlg2"]["after_now"], [])
+        self.assertEqual(transitions["quest26_CleanFlg2"]["after_end"], [])
+        self.assertEqual(transitions["quest13_EndSetFlg7"]["after_end"], [7])
+        self.assertEqual(transitions["quest13_EndSetFlg8"]["after_end"], [8])
+        for value in row["limits"].values():
+            self.assertFalse(value)
+
     def test_all_events_retain_exact_file_and_section_sha(self):
         for family in ("quest13", "quest26"):
             for row in self.doc[family].values():
