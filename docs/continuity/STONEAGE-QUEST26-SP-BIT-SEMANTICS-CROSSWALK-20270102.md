@@ -55,3 +55,21 @@ QUEST26两侧原条件如下：
 - 台湾1.0/JSS1999/大陆1.82是否存在同一任务与同一规则：未证。
 
 本补充只增加**版本隔离的位索引解释与受控输入交叉一致性**，不提升任务完成度或整体复原百分比。
+
+
+## 旗标变更层的后续源码对照
+
+同一组三个固定后期源码提交另有独立的 ExChangeMan Mutation Core（文档 Git blob `8e8d8603dec903cc81ad256dfbdbb7495e1fdd88`，模型 blob `205924bd24db6e642cc74abb1f68dfcb62e5f6e9`，测试 blob `99011d38d12a07093e269a33110e79666af2c6ea`）。该层将两种指令分开：
+
+- `EndSetFlg`：当当前事件编号不是 -1 时，先通过 `NPC_NowEventSetFlgCls` 切换当前 NOWEVENT 位；随后对每个参数调用 `NPC_EventSetFlg` 设置 ENDEVENT 位。
+- `CleanFlg`：通过 `NPC_NowEndEventSetFlgCls`，对每个参数有条件地清除 NOWEVENT 与 ENDEVENT 中对应位。它与 blind XOR toggle 不同。
+
+这使原脚本存在一条可检验的静态对应：
+
+- QUEST26 两侧 ACCEPT 的条件分别要求 `NOWEV=2`，事件编号都是2，且都写 `EndSetFlg:2`。在固定后期实现中，若NOWEVENT2在调用前确实存在，EndSetFlg2会将其切换掉并设置ENDEVENT2。
+- 两侧 CLEAN 的条件均要求 `ENDEV=2`，事件编号为-1，且写 `CleanFlg:2`。在固定后期实现中，CleanFlg2会清除两个标志域中的位2（若存在）。
+- QUEST13 event7 ACCEPT 条件要求 `NOWEV=7`，事件编号7且写 `EndSetFlg:7`；event8 REQUEST 随后读取 `ENDEV=7`。固定后期模型中的EndSetFlg7会切换NOWEVENT7并设置ENDEVENT7，因而与event8读取ENDEV7形成一致的静态规则解释。event8 ACCEPT同理写EndSetFlg8。
+
+工具现在调用固定后期变更模型进行**合成状态转换**，并将其与两份任务报告的原始事件编号、条件和命令逐项核对。合成转换只是模型回归，不是原游戏运行记录。
+
+仍然不能据此断言当前 mixed25 原部署一定使用相同实现；也没有真实观察到接受前NOWEVENT状态、接受后ENDEVENT持久化、清理是否被触发或任务是否完成。尤其 `EndSetFlg` 与 `ENDEV` 是不同命令/字段，只有在固定后期实现中可由两个独立 helper 的共同操作关系解释，不能把二者概念合并。
