@@ -1,0 +1,34 @@
+name: Verify StoneAge mixed25 GMSV source semantics receipts
+
+on:
+  push:
+    paths:
+      - "research/recovered/STONEAGE-QUEST-MIXED25-GMSV-STATIC-SEMANTICS-20270102.json"
+      - "research/recovered/STONEAGE-QUEST-MIXED25-GMSV-FLAG-HELPER-UNICORN-20270102.json"
+      - "tools/stoneage_quest_mixed25_gmsv_recheck.py"
+      - "tools/stoneage_quest_mixed25_gmsv_flag_helper_probe.py"
+      - "tests/test_stoneage_quest_mixed25_gmsv_semantics_receipt.py"
+      - ".github/workflows/verify-stoneage-quest-mixed25-gmsv-semantics.yml"
+  pull_request:
+    paths:
+      - "research/recovered/STONEAGE-QUEST-MIXED25-GMSV-STATIC-SEMANTICS-20270102.json"
+      - "research/recovered/STONEAGE-QUEST-MIXED25-GMSV-FLAG-HELPER-UNICORN-20270102.json"
+      - "tools/stoneage_quest_mixed25_gmsv_recheck.py"
+      - "tools/stoneage_quest_mixed25_gmsv_flag_helper_probe.py"
+      - "tests/test_stoneage_quest_mixed25_gmsv_semantics_receipt.py"
+      - ".github/workflows/verify-stoneage-quest-mixed25-gmsv-semantics.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify complete mixed25 GMSV identity, symbol table, source CRCs, and control-flow boundaries
+        run: python -m unittest -v tests.test_stoneage_quest_mixed25_gmsv_semantics_receipt

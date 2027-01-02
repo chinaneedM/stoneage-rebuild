@@ -355,3 +355,47 @@ REQUEST侧唯一EndSetFlg写入为extra/event/marju01的EventNo38、EndSetFlg37�
 
 R3治理专项曾再次出现 `receipt too large`。根因是R2启动回执把完整活动入口与其他验证元数据合并后超过4,096字节。已将R2活动入口压缩至987字节，保留QUEST_STORY唯一写者、模块冻结、证据状态、下一工作包及回退门禁；完整研究细节仍留在本连续性记录与专项报告。最新R2治理run `53308183487` 11/11成功，修复后不再触发容量错误。该治理修复只压缩启动回执，不删减历史证据或放宽项目门禁。
 
+
+## 2027-01-02｜完整混合25 GMSV恢复、原生任务旗标与交付返回边界
+
+### 完整原始成员恢复
+
+本轮重新取得个人保存的 stoneage-preserved-mixed25-original.rar，父档大小361,255,180 B，SHA-256 d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5。改用独立7-Zip 26.07，从同一父档完整提取 gmsv.exe：
+
+- 原成员长度1,897,867 B；
+- RAR头CRC32与提取后CRC32均为6e31b63a；
+- 完整成员SHA-256为d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00；
+- 7-Zip精确成员测试返回Everything is Ok。
+
+完整PE符号表现可读：COFF符号表偏移1,742,336、5,210项、结束偏移1,836,116；其后字符串表61,751 B完整到达文件尾。四个有原始文件内容的节摘要再次与此前完整GMSV收据一致。此前libarchive提取失败导致的尾部缺失和符号表不完整，仅是旧提取器的历史限制，不再代表当前原件状态。
+
+同一父档中重新提取14份优先NPC源脚本，长度、RAR头CRC32、提取CRC32、SHA-256逐项一致；14份SHA全部匹配此前原始条件收据。原始二进制及脚本字节均未进入公开仓库，只公开可复核摘要和偏移。
+
+### 原生控制流：两种交付路径不能混为一谈
+
+完整GMSV的符号表、函数窗口和调用点显示：
+
+1. **ThanksMsg + EventAdd路径**：NPC_MsgDisp在0x4aea04调用NPC_EventAdd，0x4aea09检查返回值；失败分支在0x4aea0b提前退出，不执行后续NOWEVENT/ENDEVENT写入。成功后设置NOWEVENT；若有EndSetFlg，再翻转当前EventNo的NOWEVENT位并对目标ENDEVENT做幂等OR；CleanFlg随后清理两套旗标。
+2. **ThanksMsg + AcceptDel路径**：NPC_MsgDisp在0x4ae4b1调用NPC_AcceptDel，0x4ae4b6检查总体返回值。但NPC_AcceptDel内部0x4b187a调用NPC_EventAddItem后不检查EAX，0x4b18be调用NPC_EventDelItem后也不检查EAX；两者直接跳到后续处理。AcceptDel前置NPC_ItemFullCheck失败会返回0，但单项发放/扣除helper失败没有在这些调用点传播到AcceptDel总体返回值。
+3. **EventAddItem失败边界**：ITEM_makeItemAndRegist返回-1时EventAddItem返回0；CHAR_addItemSpecificItemIndex结果大于19时会清理当前新建物品并返回0。多项/多数量循环中若前项已成功插入、后项失败，函数内没有看到回滚先前成功项的路径。因此存在“部分物品已入包但任务旗标未推进”的静态风险。
+4. **RequestMain提示门控**：NPC_RequestMain读取EventNo并检查NOWEVENT；目标位不存在时向NPC_MsgDisp发送模式5，存在时发送模式0；该包装函数本身不写旗标。
+
+### 旗标helper隔离运行验证
+
+使用完整GMSV，在Unicorn 2.1.4 x86-32环境中只映射原生代码并hook受控角色整数读写依赖，执行NPC_NowEventSetFlg、NPC_NowEventSetFlgCls、NPC_NowEventCheckFlg、NPC_NowEndEventSetFlgCls、NPC_EventSetFlg、NPC_EventCheckFlg及NPC_RequestMain。对旗标0、2、13、18、19、31、32、34、63进行正反例验证：
+
+- NOWEVENT setter为幂等OR；SetFlgCls为无条件XOR翻转。
+- ENDEVENT setter为幂等OR；目标位此前不存在时调用AddFMAdv。
+- CleanFlg helper按位条件清除NOWEVENT和ENDEVENT中的目标位。
+- RequestMain门控在NOWEVENT缺失/存在时分别发送模式5/0，未发生旗标写入。
+- -1哨兵在相关helper中为no-op。
+
+### 证据限制与版本隔离
+
+本轮未启动完整服务端或原版客户端，未执行完整REQUEST/ACCEPT事件脚本，未加载玩家存档，未动态触发GetItem/DelItem失败，也未验证存档持久化、直接回复、服务返回或真实任务完成。父档为保存的社区混合2.5载体，不等于已认证的官方大陆1.82部署。故这些原生语义是混合25精确二进制的证据，必须与1.82可取得的同版GMSV逐项对照后，才能决定哪些行为可作为目标版本事实。
+
+机器收据：
+- research/recovered/STONEAGE-QUEST-MIXED25-GMSV-STATIC-SEMANTICS-20270102.json
+- research/recovered/STONEAGE-QUEST-MIXED25-GMSV-FLAG-HELPER-UNICORN-20270102.json
+
+NEXT：在隔离环境构造EventAddItem多项发放后续失败、AcceptDel内部GetItem失败、DelItem失败三类边界；再对照可取得的大陆1.82同版原生二进制。不要在真实玩家存档或公开游戏服务中触发失败测试。

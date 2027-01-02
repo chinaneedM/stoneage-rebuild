@@ -1,0 +1,133 @@
+{
+  "carrier": {
+    "bytes": 1897867,
+    "crc32": "6e31b63a",
+    "sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00"
+  },
+  "execution": {
+    "actor": 42,
+    "architecture": "x86 32-bit",
+    "controlled_fields_only": true,
+    "engine": "Unicorn 2.1.4",
+    "native_dependencies_hooked": [
+      "CHAR_getInt",
+      "CHAR_setInt",
+      "AddFMAdv",
+      "NPC_Util_GetStrFromStrWithDelim",
+      "atoi",
+      "NPC_MsgDisp"
+    ],
+    "native_functions_executed": [
+      4783296,
+      4783424,
+      4783552,
+      4783648,
+      4784336,
+      4783200,
+      4921616
+    ],
+    "original_client_started": false,
+    "real_player_save_loaded": false,
+    "request_main_gate": {
+      "NOWEVENT_absent_message_mode": 5,
+      "NOWEVENT_present_message_mode": 0,
+      "flag_mutations": false
+    },
+    "unmodelled_calls_allowed": false,
+    "whole_server_started": false
+  },
+  "limits": {
+    "ACCEPT_script_execution_flow_executed": false,
+    "GetItem_failure_branch_executed": false,
+    "NPC_AcceptDel_executed": false,
+    "NPC_EventAdd_executed": false,
+    "REQUEST_script_execution_flow_executed": false,
+    "gameplay_verified": false,
+    "item_transactions_executed": false,
+    "official_deployment_authenticated": false,
+    "persistence_verified": false
+  },
+  "results": [
+    {
+      "clean": "conditional clear of both bitsets",
+      "end_set": "OR/idempotent",
+      "flag": 0,
+      "now_set": "OR/idempotent",
+      "now_toggle": "XOR/toggle",
+      "readers": "1 when present"
+    },
+    {
+      "clean": "conditional clear of both bitsets",
+      "end_set": "OR/idempotent",
+      "flag": 2,
+      "now_set": "OR/idempotent",
+      "now_toggle": "XOR/toggle",
+      "readers": "1 when present"
+    },
+    {
+      "clean": "conditional clear of both bitsets",
+      "end_set": "OR/idempotent",
+      "flag": 13,
+      "now_set": "OR/idempotent",
+      "now_toggle": "XOR/toggle",
+      "readers": "1 when present"
+    },
+    {
+      "clean": "conditional clear of both bitsets",
+      "end_set": "OR/idempotent",
+      "flag": 18,
+      "now_set": "OR/idempotent",
+      "now_toggle": "XOR/toggle",
+      "readers": "1 when present"
+    },
+    {
+      "clean": "conditional clear of both bitsets",
+      "end_set": "OR/idempotent",
+      "flag": 19,
+      "now_set": "OR/idempotent",
+      "now_toggle": "XOR/toggle",
+      "readers": "1 when present"
+    },
+    {
+      "clean": "conditional clear of both bitsets",
+      "end_set": "OR/idempotent",
+      "flag": 31,
+      "now_set": "OR/idempotent",
+      "now_toggle": "XOR/toggle",
+      "readers": "1 when present"
+    },
+    {
+      "clean": "conditional clear of both bitsets",
+      "end_set": "OR/idempotent",
+      "flag": 32,
+      "now_set": "OR/idempotent",
+      "now_toggle": "XOR/toggle",
+      "readers": "1 when present"
+    },
+    {
+      "clean": "conditional clear of both bitsets",
+      "end_set": "OR/idempotent",
+      "flag": 34,
+      "now_set": "OR/idempotent",
+      "now_toggle": "XOR/toggle",
+      "readers": "1 when present"
+    },
+    {
+      "clean": "conditional clear of both bitsets",
+      "end_set": "OR/idempotent",
+      "flag": 63,
+      "now_set": "OR/idempotent",
+      "now_toggle": "XOR/toggle",
+      "readers": "1 when present"
+    }
+  ],
+  "schema": "stoneage.quest.mixed25_gmsv_flag_helpers_unicorn_probe.r1",
+  "semantics": {
+    "CleanFlg": "conditionally clears the selected bit from both NOWEVENT and ENDEVENT",
+    "ENDEVENT_set": "idempotent OR; calls AddFMAdv only when bit was previously absent",
+    "NOWEVENT_set": "idempotent OR",
+    "NOWEVENT_setflgcls": "unconditional XOR toggle",
+    "NPC_RequestMain": "reads EventNo and NOWEVENT; dispatches MsgDisp mode 5 when absent and mode 0 when present; does not mutate flags",
+    "minus_one": "no-op sentinel"
+  }
+}
