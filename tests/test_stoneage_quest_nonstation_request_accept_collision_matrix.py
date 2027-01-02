@@ -22,7 +22,19 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
             self.assertRegex(row["accept_script"], r"^[a-z0-9_./-]+$")
             self.assertRegex(row["request_script"], r"^[a-z0-9_./-]+$")
             self.assertIsInstance(row["same_script"], bool)
-            self.assertIsInstance(row["exact_shared_condition_terms"], list)
+            self.assertIn(row["condition_comparison_status"], (
+                "both_literal_extracted", "accept_literal_not_extracted",
+                "request_literal_not_extracted",
+            ))
+            if row["condition_comparison_status"] == "both_literal_extracted":
+                self.assertIsInstance(row["exact_shared_condition_terms"], list)
+                self.assertIsInstance(row["request_condition_terms"], int)
+                self.assertIsInstance(row["accept_condition_terms"], int)
+            else:
+                self.assertIsNone(row["exact_shared_condition_terms"])
+                self.assertIsNone(row["request_condition_terms"]
+                                  if row["condition_comparison_status"] == "request_literal_not_extracted"
+                                  else row["accept_condition_terms"])
             self.assertIsInstance(row["request_getitem_vs_accept_predicate_overlap"], list)
             self.assertIsInstance(row["shared_written_flags"], list)
             self.assertFalse(row["candidate_is_unique_identity"])
@@ -32,6 +44,7 @@ class RequestAcceptCollisionMatrixTests(unittest.TestCase):
 
     def test_same_script_and_shared_metadata_are_not_runtime_proof(self):
         self.assertGreater(self.doc["summary"]["same_script_pairs"], 0)
+        self.assertGreaterEqual(self.doc["summary"]["pairs_with_unavailable_condition_text"], 0)
         self.assertFalse(self.doc["limits"]["same_script_is_identity_proof"])
         self.assertFalse(self.doc["limits"]["ordinal_proximity_is_identity_proof"])
         self.assertFalse(self.doc["limits"]["shared_condition_is_execution_proof"])
