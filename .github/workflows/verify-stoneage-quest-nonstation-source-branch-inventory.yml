@@ -8,12 +8,15 @@ on:
       - 'tools/stoneage_quest_nonstation_source_branch_inventory.py'
       - 'tools/stoneage_quest_nonstation_private_archive_source_recheck.py'
       - 'tools/stoneage_quest_nonstation_request_accept_source_relation_candidates.py'
+      - 'tools/stoneage_quest_nonstation_request_accept_npc_source_bindings.py'
       - 'tests/test_stoneage_quest_nonstation_source_branch_inventory.py'
       - 'tests/test_stoneage_quest_nonstation_private_archive_source_recheck.py'
       - 'tests/test_stoneage_quest_nonstation_request_accept_source_relation_candidates.py'
+      - 'tests/test_stoneage_quest_nonstation_request_accept_npc_source_bindings.py'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PENDING-SOURCE-TARGETS-20261227.json'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-PRIVATE-ARCHIVE-SOURCE-RECHECK-20270102.json'
       - 'research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-SOURCE-RELATION-CANDIDATES-20270102.json'
+      - 'research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-NPC-SOURCE-BINDINGS-20270102.json'
       - 'research/recovered/STONEAGE-QUEST-STORY-MODULE-01-ORIGINAL-EXCHANGEMAN-QUEST-SOURCE-BLOCK-CATALOG-R1.json'
   pull_request:
     branches: [main]
@@ -59,3 +62,7 @@ jobs:
         run: python -m unittest tests.test_stoneage_quest_nonstation_request_accept_source_relation_candidates -v
       - name: Print REQUEST/ACCEPT source relation candidate matrix
         run: python -m tools.stoneage_quest_nonstation_request_accept_source_relation_candidates
+      - name: Verify REQUEST/ACCEPT NPC source binding crosswalk
+        run: python -m unittest tests.test_stoneage_quest_nonstation_request_accept_npc_source_bindings -v
+      - name: Print REQUEST/ACCEPT NPC source binding crosswalk
+        run: python -m tools.stoneage_quest_nonstation_request_accept_npc_source_bindings
