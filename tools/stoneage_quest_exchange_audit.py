@@ -382,6 +382,34 @@ def detail_index(blocks, scripts, *, include_world27=False):
                 if key not in index:
                     index[key] = ("WORLD21", event, condition, world21)
                     counts["WORLD21"] += 1
+        # QUEST18 pins the sink01 NpcWarp candidate list and exact script SHA.
+        # Its summary does not disclose EVENT text; preserve the catalogue hash only.
+        q18_blob = "3924e900e265a957429aff2fbc7d51ac3dd5d937"
+        raw = (ROOT / REC / "STONEAGE-QUEST18-GIIRU-SINK-SOURCE-R1.json").read_bytes()
+        require(git_blob(raw) == q18_blob, "QUEST18 source report blob changed")
+        q18 = json.loads(raw)
+        path = "giiru/event/sink/sink01"
+        source, = [r for r in q18["original_script_rows"] if r["path"] == path]
+        warp, = [r for r in q18["repeated_NpcWarp_lists"] if r["script"] == path]
+        require(source["original_sha256"] == scripts[path]
+                and source["event_blocks"] == 4 and warp["literal_NpcWarp_count"] == 1
+                and warp["all_lists_in_this_script_equal"] is True,
+                "QUEST18 sink01 source identity changed")
+        key = (path, 1)
+        block = blocks[key]
+        candidates = warp["one_verified_repeated_candidate_list"]
+        require(block["raw_type"] == "ACCEPT" and block["event_number"] == -1
+                and block["source_operations"].get("NpcWarp") == 1
+                and len(candidates) == 4 and all(len(v) == 3 for v in candidates),
+                "QUEST18 sink01 transfer section mismatch")
+        commands = {"NpcWarp": [",".join(map(str, v)) for v in candidates]}
+        event = dict(type="ACCEPT", event_number=-1,
+                     condition_sha256=block["condition_expression_decoded_cp950_UTF8_sha256"],
+                     section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                     commands=commands)
+        if key not in index:
+            index[key] = ("QUEST18", event, None, q18)
+            counts["QUEST18"] += 1
     return index, dict(counts), dict(extra)
 
 
