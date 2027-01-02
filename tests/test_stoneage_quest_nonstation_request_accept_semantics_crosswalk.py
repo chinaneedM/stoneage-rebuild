@@ -40,6 +40,38 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
             else:
                 self.assertIsNone(pair["request"])
 
+    def test_number_only_collisions_preserve_all_request_candidates_without_false_pairing(self):
+        groups = [row["numbered_request_group"] for row in self.rows.values()]
+        multiple = [row for row in self.rows.values()
+                    if row["numbered_request_group"]["status"] == "multiple"]
+        unique = [row for row in self.rows.values()
+                  if row["numbered_request_group"]["status"] == "one_each"]
+        self.assertEqual((len(unique), len(multiple)), (12, 15))
+        self.assertEqual(sum(row["number_only_cartesian_candidate_count"] for row in multiple), 52)
+        for row in multiple:
+            group = row["numbered_request_group"]
+            candidates = group["request_candidates"]
+            self.assertEqual(len(candidates), len(group["request_keys"]))
+            self.assertEqual([[candidate["path"], candidate["ordinal"]]
+                              for candidate in candidates], group["request_keys"])
+            self.assertGreater(len(group["accept_keys"]), 1)
+            self.assertIsNone(row["request_pair"]["request"])
+            self.assertTrue(group["number_only_candidates_are_not_identity_proof"])
+            for candidate in candidates:
+                self.assertRegex(candidate["section_sha256"], "^[0-9a-f]{64}$")
+                self.assertRegex(candidate["condition_sha256"], "^[0-9a-f]{64}$")
+                self.assertIsInstance(candidate["conditions"], list)
+                self.assertIsInstance(candidate["item_refs"], dict)
+                self.assertIsInstance(candidate["operations"], list)
+        for row in unique:
+            group = row["numbered_request_group"]
+            self.assertEqual(group["number_only_cartesian_candidate_count"], 1)
+            self.assertEqual(len(group["request_candidates"]), 1)
+            candidate = group["request_candidates"][0]
+            request = row["request_pair"]["request"]
+            self.assertEqual((candidate["path"], candidate["ordinal"]),
+                             (request["path"], request["ordinal"]))
+
     def test_source_semantics_are_not_promoted_to_execution(self):
         self.assertEqual(self.doc["summary"]["pending_openings"], 27)
         self.assertEqual(self.doc["summary"]["direct_reply_witnesses"], 0)
