@@ -48,9 +48,15 @@ def report():
             observation_count=len(observations),
             distinct_source_count=len(sources),
             distinct_trace_count=len(traces),
-            observations=[dict(source=item["source"], offset=item["offset"],
-                               stop_types=item["stops"], trace_sha256=item["trace"])
-                          for item in observations],
+            observations=[
+                dict(
+                    source=item["source"],
+                    reference_kind="prior_offset" if "offset" in item else "current_index",
+                    offset=item["offset"] if "offset" in item else item["index"],
+                    stop_types=item["stops"], trace_sha256=item["trace"],
+                )
+                for item in observations
+            ],
             service_return_observed=False,
             destination_observed=False,
             player_write=False,
