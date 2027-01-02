@@ -330,6 +330,52 @@ def detail_index(blocks, scripts, *, include_world27=False):
                          commands=commands)
             index[key] = ("WORLD09", event, None, w09)
             counts["WORLD09"] += 1
+        # WORLD21 independently records original GetPet ACCEPT branches,
+        # including their source-file SHA, EVENT literal and ordered action fields.
+        world21_blob = "f8614b9e90e548efb6d61e269d725d17ea173a74"
+        raw = (ROOT / REC / "STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-21-GETPET-QUEST-BRANCHES-R1.json").read_bytes()
+        require(git_blob(raw) == world21_blob, "WORLD21 source report blob changed")
+        world21 = json.loads(raw)
+        for source in world21["source_GetPet_scripts_and_event_blocks"]:
+            path = source["path"]
+            if path not in scripts:
+                continue
+            require(source["source_sha256"] == scripts[path],
+                    "WORLD21 source file SHA mismatch: " + path)
+            for branch in source["commands"]:
+                if branch["source_type_literals"] != ["ACCEPT"]:
+                    continue
+                ordinal = 0
+                key = (path, ordinal)
+                block = blocks.get(key)
+                require(block is not None and block["raw_type"] == "ACCEPT",
+                        "WORLD21 branch has no exact ACCEPT catalogue section: " + path)
+                condition, = branch["event_condition_literals"]
+                fields = {field["field"]: field["value"]
+                          for field in branch["raw_action_and_gate_fields"]}
+                require(fields.get("TYPE") == "ACCEPT"
+                        and fields.get("EVENT") == condition
+                        and sha256(condition.encode()).hexdigest() ==
+                            block["condition_expression_decoded_cp950_UTF8_sha256"]
+                        and int(fields["EventNo"]) == block["event_number"],
+                        "WORLD21 branch/catalogue control mismatch: " + path)
+                commands = {}
+                for field in branch["raw_action_and_gate_fields"]:
+                    if field["field"] not in ("EventNo", "TYPE", "EVENT"):
+                        commands.setdefault(field["field"], []).append(field["value"])
+                inventory_counts = {k: len(v) for k, v in commands.items()}
+                inventory_counts.update(EventNo=1, TYPE=1, EVENT=1)
+                require(all(inventory_counts.get(k) == v
+                            for k, v in block["source_operations"].items()),
+                        "WORLD21 command inventory mismatch: " + path)
+                extra.update(k for k in inventory_counts if k not in block["source_operations"])
+                event = dict(type="ACCEPT", event_number=int(fields["EventNo"]),
+                             condition_literal=condition,
+                             section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                             commands=commands)
+                if key not in index:
+                    index[key] = ("WORLD21", event, condition, world21)
+                    counts["WORLD21"] += 1
     return index, dict(counts), dict(extra)
 
 
