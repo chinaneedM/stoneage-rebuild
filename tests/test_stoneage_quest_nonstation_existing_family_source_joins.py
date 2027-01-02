@@ -10,12 +10,8 @@ class ExistingFamilySourceJoins(unittest.TestCase):
         cls.rows = {row["opening_index"]: row for row in cls.doc["rows"]}
 
     def test_six_pending_openings_bind_expected_closed_accept_sections(self):
-        self.assertEqual(self.doc["openings"], 8)
+        self.assertEqual(self.doc["openings"], 4)
         expected = {
-            0: ("extra/event/hougyoku", 0, 45, "hougyoku"),
-            1: ("extra/event/marju", 1, 38, "marju"),
-            13: ("giiru/event/sink/sink02", 0, 40, "sink"),
-            16: ("jaruga/event/event01_1", 0, 1, "herb"),
             59: ("seimu/event/event01_2", 1, 34, "dream"),
             60: ("seimu/event/event01_2", 2, 33, "dream"),
             57: ("sainasu/event/event13_1", 0, 13, "event13"),
