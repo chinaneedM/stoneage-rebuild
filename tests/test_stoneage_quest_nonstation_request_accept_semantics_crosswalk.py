@@ -58,6 +58,14 @@ class NonstationRequestAcceptSemanticsCrosswalkTests(unittest.TestCase):
             self.assertGreater(len(group["accept_keys"]), 1)
             self.assertIsNone(row["request_pair"]["request"])
             self.assertTrue(group["number_only_candidates_are_not_identity_proof"])
+            same_script = [candidate for candidate in candidates
+                           if candidate["path"] == row["script"]]
+            self.assertEqual(group["same_script_candidate_count"], len(same_script))
+            self.assertEqual(group["same_script_candidates"],
+                             [{"path": candidate["path"], "ordinal": candidate["ordinal"],
+                               "ordinal_delta": row["ordinal"] - candidate["ordinal"]}
+                              for candidate in same_script])
+            self.assertTrue(group["same_script_match_is_not_identity_proof"])
             for candidate in candidates:
                 self.assertRegex(candidate["section_sha256"], "^[0-9a-f]{64}$")
                 self.assertRegex(candidate["condition_sha256"], "^[0-9a-f]{64}$")
