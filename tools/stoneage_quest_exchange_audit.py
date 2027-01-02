@@ -402,7 +402,7 @@ def detail_index(blocks, scripts, *, include_world27=False):
                 and block["source_operations"].get("NpcWarp") == 1
                 and len(candidates) == 4 and all(len(v) == 3 for v in candidates),
                 "QUEST18 sink01 transfer section mismatch")
-        commands = {"NpcWarp": [",".join(map(str, v)) for v in candidates]}
+        commands = {"NpcWarp": [json.dumps(candidates, separators=(",", ":"))]}
         event = dict(type="ACCEPT", event_number=-1,
                      condition_sha256=block["condition_expression_decoded_cp950_UTF8_sha256"],
                      section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
