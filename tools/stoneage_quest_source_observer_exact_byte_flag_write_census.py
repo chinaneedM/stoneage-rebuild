@@ -157,6 +157,30 @@ def verify():
             and sum(row["accept_condition_has_endev"] for row in doc["priority_ten_flag_crosswalk"]) == 2,
             "priority ACCEPT predicate families changed")
 
+    classes = doc["flag_write_semantic_classes"]
+    class_rows = classes["event_number_minus_one"] + classes["positive_cross_only"] + classes["positive_mixed"]
+    require(classes["summary"] == dict(
+        total_blocks=76, total_numeric_operands=79,
+        eventno_minus_one_blocks=14, eventno_minus_one_operands=15,
+        positive_event_blocks=62, positive_event_operands=64,
+        same_number_operands=58, cross_number_operands=21,
+        positive_cross_only_blocks=4, positive_mixed_blocks=2,
+    ), "EndSetFlg EventNo/operand classes changed")
+    require(len(classes["event_number_minus_one"]) == 14
+            and len(classes["positive_cross_only"]) == 4
+            and len(classes["positive_mixed"]) == 2
+            and all(row["role"] == "ACCEPT" for row in classes["event_number_minus_one"])
+            and classes["fixed_descendant_comparison"]["mixed25_deployment_semantics_proven"] is False,
+            "EndSetFlg special class evidence limits changed")
+    for row in class_rows:
+        block = next(b for b in blocks if b["script_path"] == row["script"]
+                     and b["script_block_ordinal"] == row["ordinal"])
+        require(row["event_number"] == block["event_number"]
+                and row["role"] == block["raw_type"]
+                and row["section_sha256"] == block["source_section_decoded_cp950_normalized_UTF8_sha256"]
+                and row["condition_sha256"] == block["condition_expression_decoded_cp950_UTF8_sha256"],
+                "EndSetFlg special class source identity changed")
+
     require(doc["fixed_descendant_semantics_comparison"]["source_document_git_blob"]
             == "01f52554813b8c702e31b5b53c97266c5ab2e0af"
             and doc["fixed_descendant_semantics_comparison"]["mutation_model_git_blob"]
