@@ -24,7 +24,7 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         self.assertEqual(fn["lines"], [2890, 2949])
         self.assertIn("rand() % rand_j", fn["control_flow"][1])
         self.assertIn("replace it with rand_j", fn["control_flow"][1])
-        self.assertIn("destroy the created item", fn["control_flow"][4])
+        self.assertIn("destroy the created item", fn["control_flow"][5])
         self.assertIn("1..N", fn["selection_semantics"])
         self.assertFalse(self.doc["limits"]["original_mixed25_RandItemGet_body_static_verified"])
         self.assertFalse(self.doc["limits"]["actual_player_item_write_observed"])
@@ -64,7 +64,7 @@ class LaterSourceRandItemWarpNpcSemantics(unittest.TestCase):
         self.assertEqual(sum(x[2] == "ACCEPT" for x in source_sections), 51)
         self.assertEqual(sum(x[2] == "MESSAGE" for x in source_sections), 4)
         self.assertEqual(len({(x[0], x[1]) for x in source_sections}), 55)
-        self.assertEqual(sum(x[6] for x in source_sections), 1040)
+        self.assertEqual(sum(x[6] for x in source_sections), 1053)\n        self.assertEqual(census["numeric_candidate_occurrences"], 1040)\n        self.assertEqual(sum(x[6] for x in source_sections) - census["numeric_candidate_occurrences"], 13)
         self.assertEqual(sum(x[7] for x in source_sections), 1)
         import hashlib
         self.assertEqual(hashlib.sha256(json.dumps(source_sections, ensure_ascii=False,
