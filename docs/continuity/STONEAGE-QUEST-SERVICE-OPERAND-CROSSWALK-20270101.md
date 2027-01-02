@@ -437,3 +437,17 @@ GetRandItem 的完整原始声明普查仍为55段（51 ACCEPT、4 MESSAGE），
 本轮还新增 2753 首次发放的独立数值收据和测试，明确魁司 Event44 REQUEST 的 `GetItem:2753` 首次发放路径，与伊那多 Event44 接取和 Event47 补领分支分开。该静态发现不等于实际运行发放。
 
 **验收状态仍为待定。** GitHub Actions 目前仍有排队运行，尚未启动本轮 241 组专项 job；没有把本地复算或源码静态一致性写成 CI 通过。当前 PR #1599 head 为 `175f49b260ca7ca0dfe7946e3ebb6700f25b5c4a`，保持 OPEN，不合并。
+
+
+
+### 2027-01-03｜241组停点原操作数交叉索引最终验收（PR #1610）
+
+PR基线 e2469ee34629e0bbe3e1d37c8082c2299510e1c0，最终head cd7ead4a341f68cf187eb393aa05412238fe9d8。精确HEAD的来源交叉索引CI、观察多重性CI、治理、PET写权限及O11/O12检查全部success。
+
+- 241组全部唯一并精确回连：78 DelPet队伍检查、76 GetRandItem、70 NpcWarp、17 GetPet。
+- 来源目录覆盖295份脚本、1,349段；detail索引新增O70 23段、Hougyoku 1段、原始源回放77段，分别逐字段/哈希验证。
+- 76个随机物品停点连接39个ACCEPT段、859个候选操作数。另12个ACCEPT段和4个MESSAGE段不属于241组已观察停点。原55段行计数1,053与既有汇总1,040差13，保留为OPEN数据质量差异，不推定原因。选中itemset原表SHA a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688。
+- 观察多重性：241组/246条引用，236组单观察、5组双观察；重复source组0、重复trace组0。观察引用不等于独立实验。
+- 机器回执artifact quest-service-crosswalk-36381ff22d602544b56d201c40e3d0677d32cc07（55,669B）：operand rows SHA b7ff8900d936334bd694da10ddf68b9feaab44e66422fb7b44100a570f0e73c0；observation receipt SHA 6329f353b86004d530c543ab21d38e05140da81920f761ac240b746f79a9e3de。
+
+严格边界：本阶段只接受来源与观察索引；service_returns、destinations、player_writes、completed_tasks均为0。没有完整游戏运行、没有玩家存档读写，不证明任务完成；也不把混合25社区保存载体提升为大陆1.82官方部署。
