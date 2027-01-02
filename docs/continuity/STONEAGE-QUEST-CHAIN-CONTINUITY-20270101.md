@@ -227,3 +227,6 @@ R3启动回执容量修复验收：将R2活动入口压缩到约940字符并保�
 这给出一个静态两阶段候选：event7的标志写入编号7，与event8 REQUEST读取的ENDEV=7同号；event8 REQUEST发放的2426又出现在event8 ACCEPT条件与扣除动作中。仍缺客户端实测、处理器/返回证据和状态持久化验证，不能认定真实顺序已经发生。
 
 新增 `tools/stoneage_quest_reciprocal_request_accept_source_structure.py` 与回归测试，绑定四份脚本文件SHA及各事件段SHA，检查条件、物品操作、标志和SP原文，并接入专项CI。该报告只表达静态来源结构，不提升为运行配对、物品转移、服务返回或任务完成。
+
+
+补充原始标志字段：QUEST26两侧ACCEPT都明确写入 `EndSetFlg 2`；对应CLEAN条件读取字面 `ENDEV=2`，但不据此宣称两者在运行时等价。QUEST13 event7 ACCEPT写 `EndSetFlg 7`，event8 REQUEST条件读取 `ENDEV=7`，event8 ACCEPT写 `EndSetFlg 8`。现已把这三个原始写入及同号引用加入结构报告和测试；`EndSetFlg` 与 `ENDEV` 的底层运行语义仍未认证。
