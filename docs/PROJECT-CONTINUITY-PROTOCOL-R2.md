@@ -4,9 +4,9 @@ QUEST_STORY唯一活动模块；仅写入 chinaneedM/stoneage-rebuild main；PC�
 
 2027-01-02：241停点已精确绑定原脚本/参数及246条观察引用；27个未决ACCEPT、38个REQUEST候选和15开窗/26候选矩阵均按原SHA建档，详见任务链。
 
-已验收：OR分支/旗标矩阵、QUEST13/26原始itemset行、互补REQUEST/ACCEPT、同一保存GMSV的NPC_ExChangeManEventCheck与_NPC_SavePointCheck隔离回放、接受/CLEAN helper调用边界，以及7组谓词等价受控回复（7条trace/11个来源位置）。专项 run `53291926530` 与治理 run `53291926538` 均 success，代码验收HEAD `5a12cc20a417ca00d9784c41efc4d5cda51c8a40`。详见[任务链连续性记录](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)与[SP/GMSV交叉表](continuity/STONEAGE-QUEST26-SP-BIT-SEMANTICS-CROSSWALK-20270102.md)。
+已验收：OR分支/旗标矩阵、QUEST13/26原始itemset行、互补REQUEST/ACCEPT、同一保存GMSV的NPC_ExChangeManEventCheck与_NPC_SavePointCheck隔离回放、接受/CLEAN helper调用边界，以及7组谓词等价受控回复（7条trace/11个来源位置）。随后新增23个未决ACCEPT的私人NPC ZIP原字节复核（23/23文件与段SHA匹配）、64条REQUEST/ACCEPT来源候选边（36个唯一REQUEST段）及72组NPC CREATE位置绑定（24个REQUEST脚本、20个ACCEPT脚本/21个创建引用，0未解析）。source inventory run `53299851322` 15/15 success，治理run `53299851332` success。详见[任务链连续性记录](continuity/STONEAGE-QUEST-CHAIN-CONTINUITY-20270101.md)、[REQUEST/ACCEPT候选关系](../research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-SOURCE-RELATION-CANDIDATES-20270102.json)及[NPC来源绑定](../research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-NPC-SOURCE-BINDINGS-20270102.json)。
 
-下一工作包：继续27个未决开窗的直接回复/服务返回证据核验，优先使用已绑定原始条件、精确观察位置与7组谓词等价受控回复线索；不得将受控回复升级为历史玩家见证。当前仍是0新增直接回复见证、0任务完成证明；helper函数体、官方早期部署、真实玩家存档及四类服务handler仍有明确缺口。不得重复搜索已确认缺失handler的混合25载体；发现新来源/同版本二进制再按证据门槛复核。随后按工作包批量恢复有独立来源的任务剧情。保护原件、存档与回退，PET继续冻结。
+下一工作包：按10组“同事件号＋物品引用交集”高优先级边，逐组核验原始条件、旗标读写、物品操作及NPC来源位置；再核其余候选。此项仍是静态来源关系，不能升级为历史玩家直接回复。当前仍是0新增直接回复见证、0服务返回证明、0任务完成证明；本轮未取得新的同版本GMSV原二进制字节或历史玩家运行记录，helper函数体、官方早期部署、真实玩家存档及四类服务handler仍有明确缺口。不得重复搜索已确认缺失handler的混合25载体；有新原件或同版本二进制时再按证据门槛复核。保护原件、存档与回退，PET继续冻结。
 <!-- STONEAGE-WORK-MODE: RESTORATION_ALLOWED -->
 
 <!-- STONEAGE-ACTIVE-GOVERNANCE-END -->
