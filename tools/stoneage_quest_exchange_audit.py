@@ -345,11 +345,17 @@ def detail_index(blocks, scripts, *, include_world27=False):
             for branch in source["commands"]:
                 if branch["source_type_literals"] != ["ACCEPT"]:
                     continue
-                ordinal = 0
-                key = (path, ordinal)
-                block = blocks.get(key)
-                require(block is not None and block["raw_type"] == "ACCEPT",
-                        "WORLD21 branch has no exact ACCEPT catalogue section: " + path)
+                eventno_fields = [field for field in branch["raw_action_and_gate_fields"]
+                                   if field["field"] == "EventNo"]
+                require(len(eventno_fields) == 1, "WORLD21 EventNo line is ambiguous: " + path)
+                matches = [(key, block) for key, block in blocks.items()
+                           if key[0] == path and block["source_eventno_line"] == eventno_fields[0]["line"]]
+                require(len(matches) == 1, "WORLD21 branch has no unique catalogue section: " + path)
+                key, block = matches[0]
+                if key in index:
+                    continue
+                require(block["raw_type"] == "ACCEPT",
+                        "WORLD21 branch does not bind ACCEPT catalogue section: " + path)
                 condition, = branch["event_condition_literals"]
                 fields = {field["field"]: field["value"]
                           for field in branch["raw_action_and_gate_fields"]}
