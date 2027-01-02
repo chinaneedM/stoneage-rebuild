@@ -1,0 +1,30 @@
+name: Temporary Unicorn probe wheelhouse
+
+on:
+  push:
+    branches:
+      - agent/toolchain-unicorn-wheel-20270102
+    paths:
+      - ".github/workflows/toolchain-unicorn-wheel.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  wheels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download pinned binary wheels
+        run: |
+          python -m pip download --only-binary=:all: --dest /tmp/wheelhouse unicorn==2.1.4 pefile==2024.8.26
+          sha256sum /tmp/wheelhouse/*
+      - name: Upload temporary wheelhouse
+        uses: actions/upload-artifact@v4
+        with:
+          name: unicorn-pefile-wheelhouse-py312-linux
+          path: /tmp/wheelhouse/*
+          if-no-files-found: error
+          retention-days: 1
