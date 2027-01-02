@@ -3,8 +3,6 @@
 This is a source-branch join only. It does not add a direct reply witness or
 promote any opening to a completed task.
 """
-from hashlib import sha256
-
 from tools import stoneage_quest_nonstation_opening_coverage as coverage
 from tools.stoneage_quest_exchange_audit import frozen_catalogue, git_blob, require
 
@@ -29,8 +27,9 @@ def report():
     require(git_blob(raw) == QUEST11_BLOB, "QUEST11 report blob changed")
     q11 = json.loads(raw)
     cat = frozen_catalogue()
-    require(cat["git_blob_sha"] == CATALOGUE_BLOB
-            if "git_blob_sha" in cat else True, "catalogue identity changed")
+    require(len(cat["source_scripts"]) == 295
+            and len(cat["source_event_blocks"]) == 1349,
+            "frozen catalogue population changed")
 
     source_files = {row["path"]: row["sha256"] for row in q11["source_files"]}
     blocks = {(row["script_path"], row["script_block_ordinal"]): row
