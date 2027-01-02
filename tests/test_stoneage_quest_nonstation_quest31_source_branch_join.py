@@ -10,9 +10,11 @@ class Quest31SourceBranchJoin(unittest.TestCase):
         cls.rows = {row["opening_index"]: row for row in cls.doc["rows"]}
 
     def test_three_openings_bind_exact_accept_sections(self):
-        self.assertEqual(self.doc["openings"], 3)
+        self.assertEqual(self.doc["openings"], 5)
         expected = {
             51: ("sainasu/event/event09", 0, 9),
+            53: ("sainasu/event/event10", 1, 10),
+            54: ("sainasu/event/event11", 0, 11),
             52: ("sainasu/event/event10", 0, 10),
             55: ("sainasu/event/event11", 1, 11),
         }
