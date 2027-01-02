@@ -16,9 +16,11 @@ class RequestCandidateFamilyPinsTests(unittest.TestCase):
         self.assertTrue(all(row["accept_source_pinned_in_family_report"] for row in self.rows))
 
     def test_all_numbered_request_candidates_are_pinned_to_the_same_family_reports(self):
-        self.assertEqual(self.doc["summary"]["request_candidate_source_files"], 26)
-        self.assertEqual(self.doc["summary"]["request_candidate_source_file_pins"], 26)
-        self.assertEqual(self.doc["summary"]["openings_with_all_request_candidates_pinned"], 15)
+        self.assertEqual(self.doc["summary"]["request_candidate_source_files"], 38)
+        self.assertEqual(self.doc["summary"]["request_candidate_source_file_pins"], 38)
+        self.assertEqual(self.doc["summary"]["collision_request_candidate_source_files"], 26)
+        self.assertEqual(self.doc["summary"]["collision_request_candidate_source_pins"], 26)
+        self.assertEqual(self.doc["summary"]["openings_with_all_request_candidates_pinned"], 27)
         self.assertEqual(self.doc["summary"]["openings_with_unpinned_request_candidates"], 0)
         for row in self.rows:
             for candidate in row["request_candidates"]:
