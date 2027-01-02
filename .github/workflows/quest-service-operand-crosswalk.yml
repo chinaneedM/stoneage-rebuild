@@ -30,5 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install source replay dependency
+        run: python -m pip install Pillow==12.3.0
       - name: Verify exact 241 source-section and operand bindings
         run: python -m unittest tests.test_stoneage_quest_service_operand_crosswalk
