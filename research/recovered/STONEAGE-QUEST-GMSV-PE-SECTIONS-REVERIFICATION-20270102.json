@@ -1,0 +1,101 @@
+{
+  "schema": "stoneage.quest.gmsv_pe_section_reverification.r1",
+  "date": "2027-01-02",
+  "repository": "chinaneedM/stoneage-rebuild",
+  "source_scope": "Preserved later community mixed25 server archive; not authenticated as the same official JSS1999, Taiwan 1.0, or Mainland 1.82 deployment.",
+  "archive": {
+    "library_name": "stoneage-preserved-mixed25-original.rar",
+    "bytes": 361255180,
+    "sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "format": "RAR4",
+    "solid": false,
+    "current_full_archive_sha256_verified": true
+  },
+  "member": {
+    "path": "石器2.5客戶端+服務端+登入器/SA2.5服務端/gmsv/gmsv.exe",
+    "expected_bytes": 1897867,
+    "rar_header_crc32": "6e31b63a",
+    "compressed_bytes": 605893,
+    "compression_method": "0x35",
+    "historical_expected_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "historical_full_member_sha256_reverified_this_run": false
+  },
+  "extraction_attempt": {
+    "extractor": "libarchive 3.7.4 via archive_read_support_format_rar",
+    "locale": "C.UTF-8",
+    "emitted_bytes": 1835008,
+    "emitted_prefix_sha256": "363201c00f57bd1b12e777d0c30e47d4151cebab78239970b2ed8d25a615f72d",
+    "expected_member_bytes": 1897867,
+    "missing_tail_bytes": 62859,
+    "archive_read_data_result": -30,
+    "error": "File CRC error",
+    "complete_member": false
+  },
+  "pe": {
+    "machine": "IMAGE_FILE_MACHINE_I386",
+    "optional_header": "PE32",
+    "coff_symbol_table_pointer": 1742336,
+    "coff_symbol_count": 5210,
+    "coff_symbol_table_end": 1836116,
+    "missing_coff_symbol_table_tail_bytes": 1108,
+    "string_table_start": 1836116,
+    "string_table_available": false
+  },
+  "file_backed_sections": [
+    {
+      "name": ".text",
+      "virtual_address": "0x1000",
+      "virtual_size": 1418648,
+      "raw_offset": 1024,
+      "raw_size": 1418752,
+      "raw_end": 1419776,
+      "sha256": "2a42c0ce1951b0963898e2a5c95be920b8eb3b42bf329b012ba03a6d4ebcd11d",
+      "matches_prior_full_exe_section_receipt": true
+    },
+    {
+      "name": ".data",
+      "virtual_address": "0x15c000",
+      "virtual_size": 213100,
+      "raw_offset": 1419776,
+      "raw_size": 213504,
+      "raw_end": 1633280,
+      "sha256": "f30026ba6ed6212b59cdf580fed718610c70af47f03c6d41ac65f35fc5a5ae95",
+      "matches_prior_full_exe_section_receipt": true
+    },
+    {
+      "name": ".rdata",
+      "virtual_address": "0x191000",
+      "virtual_size": 105864,
+      "raw_offset": 1633280,
+      "raw_size": 105984,
+      "raw_end": 1739264,
+      "sha256": "c2740af5992a885b4d4ba14c988525ff7fa3b3329e973d87d628a28d6b5c0611",
+      "matches_prior_full_exe_section_receipt": true
+    },
+    {
+      "name": ".idata",
+      "virtual_address": "0x1c32000",
+      "virtual_size": 2704,
+      "raw_offset": 1739264,
+      "raw_size": 3072,
+      "raw_end": 1742336,
+      "sha256": "4838a3158456bd0a8eee76a8a666fa67222d5e3b432a87f50906f0b2c64ae0d4",
+      "matches_prior_full_exe_section_receipt": true
+    }
+  ],
+  "prior_receipt": {
+    "path": "research/recovered/STONEAGE-STAGE-A-WORLD37-R2A-ORIGINAL-COMPILED-CAPTURE-TAIL-STATIC-R1.json",
+    "git_blob": "1c375275ad814472de2b93182cd7bb56ffc7483d"
+  },
+  "qualification": {
+    "all_four_file_backed_pe_sections_reverified_from_current_parent_archive": true,
+    "complete_gmsv_file_verified": false,
+    "complete_coff_symbol_table_verified": false,
+    "complete_string_table_verified": false,
+    "objdump_symbol_table_available": false,
+    "native_gmsv_execution_performed": false,
+    "request_accept_runtime_trace_repeated": false,
+    "official_deployment_proven": false
+  },
+  "next": "Obtain a complete GMSV extraction through an independent RAR4-capable extractor (or a separately retained full binary), verify its full SHA-256 and archive CRC, then rerun the existing read-only REQUEST/ACCEPT and CLEAN helper probes. Do not use the truncated output as a full executable."
+}
