@@ -42,6 +42,14 @@ class NonstationOpeningCoverageTests(unittest.TestCase):
         self.assertTrue(all(row["reply_gap_review"]["expectations"] >= 0 for row in pending))
         self.assertTrue(all(row["reply_gap_review"]["other_selections"] >= 0 for row in pending))
 
+    def test_emit_independent_accept_target_prefix_for_ordinal_crosscheck(self):
+        from tools import stoneage_quest_request_accept_openings as openings
+        _, table = openings.index.collect()
+        targets = openings._targets(table)
+        prefix = list(openings._ordinary(targets))[:20]
+        print("QUEST_ACCEPT_TARGET_PREFIX " +
+              json.dumps([list(row) for row in prefix], separators=(",", ":")))
+
     def test_emit_compact_pending_source_targets_for_next_branch_audit(self):
         pending = [row for row in self.entries if row["status"] == "opening_only"]
         self.assertEqual(len(pending), 27)
