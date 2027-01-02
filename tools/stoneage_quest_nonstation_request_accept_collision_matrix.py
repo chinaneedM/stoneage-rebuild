@@ -22,12 +22,19 @@ def report():
         group = opening["numbered_request_group"]
         if group["status"] != "multiple":
             continue
-        accept_terms = _terms(opening["accept_condition_groups"])
+        accept_groups = opening["accept_condition_groups"]
+        accept_terms = _terms(accept_groups)
         accept_getitem = set(opening["accept_item_refs"].get("GetItem", []))
         accept_predicate = set(opening["accept_item_refs"].get("predicate_ITEM", []))
         accept_delitem = set(opening["accept_item_refs"].get("DelItem", []))
         for candidate in group["request_candidates"]:
-            request_terms = _terms(candidate["conditions"])
+            request_groups = candidate["conditions"]
+            request_terms = _terms(request_groups)
+            condition_comparison_status = (
+                "both_literal_extracted" if accept_groups is not None and request_groups is not None
+                else "accept_literal_not_extracted" if accept_groups is None
+                else "request_literal_not_extracted"
+            )
             request_getitem = set(candidate["item_refs"].get("GetItem", []))
             request_predicate = set(candidate["item_refs"].get("predicate_ITEM", []))
             request_flags = set(candidate["end_flags"])
@@ -43,14 +50,18 @@ def report():
                 same_script=candidate["path"] == opening["script"],
                 ordinal_delta=opening["ordinal"] - candidate["ordinal"]
                     if candidate["path"] == opening["script"] else None,
-                request_condition_terms=len(request_terms),
-                accept_condition_terms=len(accept_terms),
-                exact_shared_condition_terms=[list(term) for term in sorted(
-                    request_terms & accept_terms,
-                    key=lambda term: (term[0], term[1], term[2],
-                                      -1 if term[3] is None else term[3],
-                                      -1 if term[4] is None else term[4]),
-                )],
+                condition_comparison_status=condition_comparison_status,
+                request_condition_terms=len(request_terms) if request_groups is not None else None,
+                accept_condition_terms=len(accept_terms) if accept_groups is not None else None,
+                exact_shared_condition_terms=(
+                    [list(term) for term in sorted(
+                        request_terms & accept_terms,
+                        key=lambda term: (term[0], term[1], term[2],
+                                          -1 if term[3] is None else term[3],
+                                          -1 if term[4] is None else term[4]),
+                    )]
+                    if condition_comparison_status == "both_literal_extracted" else None
+                ),
                 request_getitem_ids=sorted(request_getitem),
                 request_predicate_item_ids=sorted(request_predicate),
                 accept_getitem_ids=sorted(accept_getitem),
@@ -61,14 +72,16 @@ def report():
                 request_flag_writers=sorted(request_flags),
                 accept_flag_writers=sorted(accept_flags),
                 shared_written_flags=sorted(request_flags & accept_flags),
-                accept_flag_tests=[
-                    list(term) for term in sorted(
-                        (term for term in accept_terms if term[0] in ("ENDEV", "NOWEV")),
-                        key=lambda term: (term[0], term[1], term[2],
-                                          -1 if term[3] is None else term[3],
-                                          -1 if term[4] is None else term[4]),
-                    )
-                ],
+                accept_flag_tests=(
+                    [
+                        list(term) for term in sorted(
+                            (term for term in accept_terms if term[0] in ("ENDEV", "NOWEV")),
+                            key=lambda term: (term[0], term[1], term[2],
+                                              -1 if term[3] is None else term[3],
+                                              -1 if term[4] is None else term[4]),
+                        )
+                    ] if accept_groups is not None else None
+                ),
                 candidate_is_unique_identity=False,
                 direct_reply_witness=False,
                 service_return_observed=False,
@@ -98,6 +111,9 @@ def report():
         ).items())),
         same_script_pairs=sum(row["same_script"] for row in rows),
         pairs_with_exact_shared_condition_terms=sum(bool(row["exact_shared_condition_terms"]) for row in rows),
+        pairs_with_unavailable_condition_text=sum(
+            row["condition_comparison_status"] != "both_literal_extracted" for row in rows
+        ),
         pairs_with_item_reference_overlap=sum(bool(row["request_getitem_vs_accept_predicate_overlap"] or
                                                     row["request_getitem_vs_accept_delitem_overlap"])
                                               for row in rows),
