@@ -265,3 +265,35 @@ R3启动回执容量修复验收：将R2活动入口压缩到约940字符并保�
 实现已并入既有回复差异专项，而非另设重复工具：[工具](../../tools/stoneage_quest_nonstation_reply_gap_priority.py)、[测试](../../tests/test_stoneage_quest_nonstation_reply_gap_priority.py)。测试锁定 7 组名单、7 条 trace、11 个来源位置、谓词字段、活动/终态分层及证据边界。此后继续以专项 CI 的最新 HEAD 结果为准。
 
 专项验收已通过：HEAD `5a12cc20a417ca00d9784c41efc4d5cda51c8a40` 的 QUEST_STORY 专项 Actions run `53291926530` 全部 31 个步骤成功；治理恢复 run `53291926538` 成功。回复差异报告摘要 SHA-256：`60c2a155bf18c7766b591215cae505e6498e9c9183e1bcf63d376cf3d27afecb`。本轮无玩家存档读写，未启用任务玩法。
+
+## 2027-01-02｜23个未决ACCEPT的私人原NPC字节复核与REQUEST关系图
+
+本轮从个人Library重新实际读取 StoneAge-CHAR01-mixed25-all-npc-original-private.zip：995,176B，SHA-256 c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f，2,205/2,205成员CRC通过。对23个待核ACCEPT目标覆盖的20个唯一脚本逐一核对完整文件SHA，并按原事件段SHA定位目标ACCEPT：**23/23文件SHA匹配、23/23 ACCEPT段SHA匹配**。这次只重读NPC ZIP，没有重拉361MB父RAR，也没有新取得GMSV原二进制字节。
+
+有一项重要的源格式细节：giiru/event/garunaev6 的第3号源段是原文拼写为 EvebtNo 的MESSAGE段，目录正确保留其 EventNo=null、TYPE行及段SHA。它仍占用源段ordinal 3，因此目标ACCEPT应保持ordinal 6；若简单按含 EventNo: 的行计数，会漏掉该段并把目标误报为ordinal 5。现有目标编号没有错，错误来自过于简单的独立扫描器。目标脚本内还发现24个REQUEST段，分布于16个脚本；同脚本存在REQUEST不等于它已派发给目标ACCEPT。
+
+随后以原来源目录81个REQUEST段、295个脚本文件、1,349个事件段为范围，逐项比较23个待核ACCEPT。纳入条件为：REQUEST与ACCEPT事件号相同，或REQUEST/ACCEPT六类数值物品引用有交集。得到**64条来源关系候选边**，涉及36个唯一REQUEST段，覆盖全部23个目标；其中32条事件号相同、42条存在至少一项物品引用交集、14条为同脚本关系。物品交集拆分为：REQUEST GetItem与ACCEPT ITEM条件29条、与ACCEPT DelItem 17条、与ACCEPT GetItem 7条；REQUEST DelItem与ACCEPT ITEM条件1条、与ACCEPT DelItem 1条、与ACCEPT GetItem 2条（分类可重叠）。这些数字是关系边数，不是独立任务数、执行次数或成功率。
+
+较强的同事件号＋物品交集候选包括：
+- #7：giiru/event/garunaev4 REQUEST给出2502，与 giiru/event/garunaev1 ACCEPT的ITEM条件/扣除2502相交。
+- #9：giiru/event/garunaev1 REQUEST给出2501，与 giiru/event/garunaev4 ACCEPT的ITEM条件/扣除2501相交。
+- #8/#10：garunaev2 的23号REQUEST与 garunaev3 ACCEPT、garunaev5 的24号REQUEST与 garunaev6 ACCEPT，均涉及2414。
+- #24：event07_1 的7号REQUEST给出2425，与 event07_2 ACCEPT的ITEM条件/扣除2425相交。
+- #41：ruri02 的39号REQUEST给出2699，与 ruri01 ACCEPT的ITEM条件/扣除2699相交。
+- #47：event02_2 的2号REQUEST给出2415，与 event02_1 ACCEPT的ITEM条件/扣除2415相交；另保留同脚本REQUEST给出2414及既有双站证据。
+- #57：event13_1 的13号REQUEST给出2431，目标ACCEPT会扣除2431，但2431不在该ACCEPT的显式ITEM条件内；不能把它误称为必要条件。
+- #59/#60：event01_1 的34/33号REQUEST给出2603，与 event01_2 相应ACCEPT的ITEM条件/扣除2603相交。
+- #14/#15：20501ev1/ev3的REQUEST、ACCEPT之间存在2463、2466、2465、2467、2484等多步物品引用交叉，保留为多段竞争假说，不压成单一线性任务链。
+
+再把64条候选关系连接到原NPC CREATE来源位置。24个REQUEST脚本均有且仅有一个CREATE来源引用；20个目标脚本对应21个CREATE引用（seimu/event/event01_2有两个创建位置）。因此展开为72组REQUEST—ACCEPT NPC来源绑定对：14组指向同一CREATE身份，15组位于同一楼层，57组位于不同楼层，14组坐标完全相同，未解析绑定为0。另有1组是同楼层不同CREATE/不同坐标。QUEST26/47的跨站候选在原CREATE来源中分别绑定floor1000与floor2000；Garuna #7的REQUEST/ACCEPT候选分别绑定floor31003与floor31103。这是静态来源位置关系，不证明NPC实际生成、可达、可交谈或任务派发。
+
+新增报告与复算：
+- research/recovered/STONEAGE-QUEST-NONSTATION-PRIVATE-ARCHIVE-SOURCE-RECHECK-20270102.json
+- research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-SOURCE-RELATION-CANDIDATES-20270102.json
+- research/recovered/STONEAGE-QUEST-NONSTATION-REQUEST-ACCEPT-NPC-SOURCE-BINDINGS-20270102.json
+- 对应工具/测试：stoneage_quest_nonstation_private_archive_source_recheck、stoneage_quest_nonstation_request_accept_source_relation_candidates、stoneage_quest_nonstation_request_accept_npc_source_bindings。
+
+专项CI HEAD 456b8f3238cb762c533e8791c117fe9181b876d2 的source branch inventory run 53299851322全部15/15步骤成功；治理run 53299851332成功。该轮通过的是来源哈希、REQUEST/ACCEPT数值关系和NPC CREATE位置复算，不是运行时回复验收。**直接回复见证仍为0，服务返回仍为0，任务完成仍为0。** 本轮没有读取/写入玩家存档，也没有启动游戏或服务端。
+
+下一步按高优先级候选逐组复核REQUEST与ACCEPT的原始条件、旗标读写和NPC位置；优先10组同事件号且有物品交集的边，再核其余只满足单一数值关系的候选。若无新取得的同版本GMSV原字节或历史玩家运行记录，只能把结论留在静态来源层，不以受控夹具代替直接回复/服务返回见证。
+
