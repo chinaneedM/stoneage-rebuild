@@ -5,6 +5,7 @@ its return, player state, inventory state, or task completion.
 """
 from collections import Counter
 from hashlib import sha256
+import json
 import re
 
 from tools import stoneage_quest_delivery_service_evidence as delivery
@@ -64,6 +65,26 @@ def _action_operands(q, event, name):
     raise ValueError("source report has no recognized command collection: " + q + " keys=" + repr(sorted(event)))
 
 
+def _operand_shape(value):
+    """Describe syntax only; never interpret a value as a successful service result."""
+    try:
+        parsed = json.loads(value)
+    except (TypeError, ValueError):
+        parsed = None
+        valid_json = False
+    else:
+        valid_json = True
+    if valid_json and isinstance(parsed, list):
+        return "json_nested_array" if any(isinstance(x, (list, dict)) for x in parsed) else "json_array"
+    if valid_json and isinstance(parsed, dict):
+        return "json_object"
+    if re.fullmatch(r"-?\\d+", value):
+        return "integer_literal"
+    if "," in value:
+        return "comma_delimited"
+    return "opaque_literal"
+
+
 def report():
     cat = audit.frozen_catalogue()
     blocks = {(b["script_path"], b["script_block_ordinal"]): b
@@ -116,12 +137,16 @@ def report():
             operand_utf8_bytes=sum(len(v.encode("utf-8")) for v in operands),
             operand_count=len(operands),
             operand_numeric_literals=[n for v in operands for n in _numbers(v)],
+            operand_shape=_operand_shape(operands[0]),
             prior_observation_count=len(stop["observations"]),
             observation_sources=[v["source"] for v in stop["observations"]],
             service_return_observed=False, destination_observed=False,
             player_write=False, task_completion=False,
         ))
     counts = dict(Counter(r["service"] for r in rows))
+    operand_shapes = dict(Counter(r["operand_shape"] for r in rows))
+    service_operand_shapes = {service: dict(Counter(r["operand_shape"] for r in rows if r["service"] == service))
+                              for service in sorted(counts)}
     audit.require(len(rows) == len(seen) == 241
                   and counts == {"roster_check": 78, "random_item": 76,
                                  "transfer": 70, "add_pet": 17},
@@ -131,7 +156,8 @@ def report():
                 catalogue_scripts=len(scripts), catalogue_sections=len(blocks),
                 matched_source_sections=len(details), detail_coverage=coverage,
                 additional_command_counts=extra, target_groups=len(rows),
-                services=counts, rows_sha256=delivery.digest(rows),
+                services=counts, operand_shapes=operand_shapes,
+                service_operand_shapes=service_operand_shapes, rows_sha256=delivery.digest(rows),
                 limits=dict(service_returns=0, destinations=0, player_writes=0,
                             completed_tasks=0, original_native_runtime=False),
                 rows=rows)
