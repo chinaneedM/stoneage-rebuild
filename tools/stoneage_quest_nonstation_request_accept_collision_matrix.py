@@ -36,6 +36,7 @@ def report():
                 else "request_literal_not_extracted"
             )
             request_getitem = set(candidate["item_refs"].get("GetItem", []))
+            request_delitem = set(candidate["item_refs"].get("DelItem", []))
             request_predicate = set(candidate["item_refs"].get("predicate_ITEM", []))
             request_flags = set(candidate["end_flags"])
             accept_flags = set(opening["accept_end_flags"])
@@ -70,12 +71,17 @@ def report():
                     if condition_comparison_status == "both_literal_extracted" else None
                 ),
                 request_getitem_ids=sorted(request_getitem),
+                request_delitem_ids=sorted(request_delitem),
                 request_predicate_item_ids=sorted(request_predicate),
                 accept_getitem_ids=sorted(accept_getitem),
                 accept_predicate_item_ids=sorted(accept_predicate),
                 accept_delitem_ids=sorted(accept_delitem),
                 request_getitem_vs_accept_predicate_overlap=sorted(request_getitem & accept_predicate),
                 request_getitem_vs_accept_delitem_overlap=sorted(request_getitem & accept_delitem),
+                request_delitem_vs_accept_predicate_overlap=sorted(request_delitem & accept_predicate),
+                request_delitem_vs_accept_getitem_overlap=sorted(request_delitem & accept_getitem),
+                request_predicate_vs_accept_getitem_overlap=sorted(request_predicate & accept_getitem),
+                request_predicate_vs_accept_delitem_overlap=sorted(request_predicate & accept_delitem),
                 request_flag_writers=sorted(request_flags),
                 accept_flag_writers=sorted(accept_flags),
                 shared_written_flags=sorted(request_flags & accept_flags),
@@ -121,9 +127,14 @@ def report():
         pairs_with_unavailable_condition_text=sum(
             row["condition_comparison_status"] != "both_literal_extracted" for row in rows
         ),
-        pairs_with_item_reference_overlap=sum(bool(row["request_getitem_vs_accept_predicate_overlap"] or
-                                                    row["request_getitem_vs_accept_delitem_overlap"])
-                                              for row in rows),
+        pairs_with_item_reference_overlap=sum(bool(
+            row["request_getitem_vs_accept_predicate_overlap"] or
+            row["request_getitem_vs_accept_delitem_overlap"] or
+            row["request_delitem_vs_accept_predicate_overlap"] or
+            row["request_delitem_vs_accept_getitem_overlap"] or
+            row["request_predicate_vs_accept_getitem_overlap"] or
+            row["request_predicate_vs_accept_delitem_overlap"]
+        ) for row in rows),
         pairs_with_shared_written_flags=sum(bool(row["shared_written_flags"]) for row in rows),
         direct_reply_witnesses=0,
         service_returns=0,
