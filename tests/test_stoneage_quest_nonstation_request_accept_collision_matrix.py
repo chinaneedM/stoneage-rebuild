@@ -1,0 +1,50 @@
+import unittest
+
+from tools import stoneage_quest_nonstation_request_accept_collision_matrix as audit
+from tools.stoneage_quest_request_probe import digest
+
+
+class RequestAcceptCollisionMatrixTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = audit.report()
+        cls.rows = cls.doc["entries"]
+
+    def test_matrix_covers_all_15_collisions_and_each_pending_request_candidate(self):
+        self.assertEqual(self.doc["summary"]["collision_openings"], 15)
+        self.assertEqual(self.doc["summary"]["pending_opening_request_candidate_comparisons"], 26)
+        self.assertEqual(self.doc["summary"]["request_candidates_per_opening"],
+                         {"1": 7, "2": 5, "3": 3})
+        self.assertEqual(len({row["opening_index"] for row in self.rows}), 15)
+
+    def test_candidate_comparison_fields_are_source_bound_and_non_promoting(self):
+        for row in self.rows:
+            self.assertRegex(row["accept_script"], r"^[a-z0-9_./-]+$")
+            self.assertRegex(row["request_script"], r"^[a-z0-9_./-]+$")
+            self.assertIsInstance(row["same_script"], bool)
+            self.assertIsInstance(row["exact_shared_condition_terms"], list)
+            self.assertIsInstance(row["request_getitem_vs_accept_predicate_overlap"], list)
+            self.assertIsInstance(row["shared_written_flags"], list)
+            self.assertFalse(row["candidate_is_unique_identity"])
+            self.assertFalse(row["direct_reply_witness"])
+            self.assertFalse(row["service_return_observed"])
+            self.assertFalse(row["task_completion_proven"])
+
+    def test_same_script_and_shared_metadata_are_not_runtime_proof(self):
+        self.assertGreater(self.doc["summary"]["same_script_pairs"], 0)
+        self.assertFalse(self.doc["limits"]["same_script_is_identity_proof"])
+        self.assertFalse(self.doc["limits"]["ordinal_proximity_is_identity_proof"])
+        self.assertFalse(self.doc["limits"]["shared_condition_is_execution_proof"])
+        self.assertFalse(self.doc["limits"]["item_reference_is_transfer"])
+        self.assertFalse(self.doc["limits"]["flag_reference_is_runtime_state"])
+        self.assertEqual(self.doc["summary"]["direct_reply_witnesses"], 0)
+        self.assertEqual(self.doc["summary"]["service_returns"], 0)
+        self.assertEqual(self.doc["summary"]["task_completions"], 0)
+
+    def test_document_digest(self):
+        body = {key: value for key, value in self.doc.items() if key != "sha256"}
+        self.assertEqual(self.doc["sha256"], digest(body))
+
+
+if __name__ == "__main__":
+    unittest.main()
