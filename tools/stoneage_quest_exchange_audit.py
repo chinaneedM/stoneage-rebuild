@@ -303,6 +303,33 @@ def detail_index(blocks, scripts, *, include_world27=False):
         if key not in index:
             index[key] = ("QUEST19+WORLD09", event, condition, q19)
             counts["QUEST19+WORLD09"] += 1
+        # WORLD09 carries exact source-file and normalized-section identities
+        # plus ordered GetRandItem candidates, but deliberately not EVENT text.
+        w09_blob = "0c0841b43cfb6b3964b7f1f2753fc8405b004bfb"
+        raw = (ROOT / REC / "STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-09-GETRANDITEM-SOURCE-SLOTS-R1.json").read_bytes()
+        require(git_blob(raw) == w09_blob, "WORLD09 source report blob changed")
+        w09 = json.loads(raw)
+        for row in w09["original_getranditem_blocks"]:
+            path, ordinal = row["script_path"], row["block_ordinal"]
+            key = (path, ordinal)
+            block = blocks.get(key)
+            if block is None or key in index:
+                continue
+            require(row["source_file_sha256"] == scripts[path]
+                    and row["source_type"] == block["raw_type"] == "ACCEPT"
+                    and row["source_section_sha256"] ==
+                        block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                    "WORLD09 source section identity mismatch")
+            candidates = row["original_item_candidates_ordered"]
+            require(candidates and all(type(v) is int and v > 0 for v in candidates),
+                    "WORLD09 candidate list invalid")
+            commands = {"GetRandItem": [",".join(map(str, candidates))]}
+            event = dict(type="ACCEPT", event_number=block["event_number"],
+                         condition_sha256=block["condition_expression_decoded_cp950_UTF8_sha256"],
+                         section_sha256=block["source_section_decoded_cp950_normalized_UTF8_sha256"],
+                         commands=commands)
+            index[key] = ("WORLD09", event, None, w09)
+            counts["WORLD09"] += 1
     return index, dict(counts), dict(extra)
 
 
