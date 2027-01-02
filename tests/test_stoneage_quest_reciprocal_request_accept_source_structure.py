@@ -205,6 +205,10 @@ class ReciprocalRequestAcceptSourceStructureTests(unittest.TestCase):
                  "pre_stop_changes": [], "callee_body_executed": False},
             ],
         )
+        self.assertEqual(
+            row["carrier_exe_sha256"],
+            self.doc["sp_bit_crosswalk"]["pinned_preserved_gmsv_field30_bitcheck"]["carrier_sha256"],
+        )
         interpretation = row["interpretation"]
         self.assertEqual(interpretation["nowevent_toggle_semantics"],
                          "FIXED_DESCENDANT_SOURCE_COMPARISON_ONLY")
