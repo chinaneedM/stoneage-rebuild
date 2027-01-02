@@ -176,7 +176,6 @@ def _sp_bit_crosswalk(q26):
             field30_is_original_deployment_savepoint_mask_proven=False,
             fixed_descendant_semantics_same_as_mixed25_server_proven=False,
             pinned_GMSV_live_server_started=False,
-            pinned_GMSV_native_savepoint_check_isolated_only=True,
             real_player_birth_observed=False, live_flag_reads_verified=False,
             original_client_or_server_execution_observed=False,
             gameplay_verified=False,
