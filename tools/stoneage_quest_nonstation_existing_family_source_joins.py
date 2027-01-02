@@ -6,14 +6,6 @@ from tools import stoneage_quest_nonstation_opening_coverage as coverage
 from tools.stoneage_quest_exchange_audit import frozen_catalogue, git_blob, require
 
 REPORTS = {
-    "hougyoku": ("STONEAGE-INTEGRATION64-HOUGYOKU-SIX-ITEMS-ORIGINAL-SOURCE-R1.json",
-                 "e30d42ef610f76b427777318bdc41261e663f7a7"),
-    "marju": ("STONEAGE-QUEST19-MARJU-POST-TREASUREBAG-SOURCE-R1.json",
-              "ea0dc007016e4857550b76a1073cdbbd7975f00c"),
-    "sink": ("STONEAGE-QUEST18-GIIRU-SINK-SOURCE-R1.json",
-             "3924e900e265a957429aff2fbc7d51ac3dd5d937"),
-    "herb": ("STONEAGE-QUEST28-HERB-MEDICINE-FOUR-SCENES-SOURCE-R1.json",
-             "0cdd6b8f63c9620e47259d8f0b74649e1efb25b0"),
     "dream": ("STONEAGE-QUEST09-DREAM-CAVE-ORIGINAL-CONTROLS-R1.json",
               "6e4606c26256f93875362326d2005cfa68a8d68e"),
     "event13": ("STONEAGE-INTEGRATION112-FOOTPRINT-NPC-EVENT13-SOURCE-R1.json",
@@ -22,10 +14,6 @@ REPORTS = {
               "6676bc788f897bfa42f6ad67220e700f4d106db5"),
 }
 TARGETS = {
-    0: ("extra/event/hougyoku", 0, 45, "hougyoku"),
-    1: ("extra/event/marju", 1, 38, "marju"),
-    13: ("giiru/event/sink/sink02", 0, 40, "sink"),
-    16: ("jaruga/event/event01_1", 0, 1, "herb"),
     59: ("seimu/event/event01_2", 1, 34, "dream"),
     60: ("seimu/event/event01_2", 2, 33, "dream"),
     57: ("sainasu/event/event13_1", 0, 13, "event13"),
