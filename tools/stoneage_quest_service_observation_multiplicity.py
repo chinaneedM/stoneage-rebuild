@@ -42,6 +42,15 @@ def report():
         source_totals.update(item["source"] for item in observations)
         sources = Counter(item["source"] for item in observations)
         traces = Counter(item["trace"] for item in observations)
+        normalized_observations = []
+        for item in observations:
+            index_field = "offset" if "offset" in item else "index" if "index" in item else None
+            require(index_field is not None and type(item[index_field]) is int,
+                    "observation reference has no numeric source index")
+            normalized_observations.append(dict(
+                source=item["source"], reference_field=index_field,
+                reference_index=item[index_field], stop_types=item["stops"],
+                trace_sha256=item["trace"]))
         row = dict(
             script=key[0], ordinal=key[1], group=key[2],
             section_sha256=stop["section"], service=service,
